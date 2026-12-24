@@ -126,8 +126,8 @@ def run_cost(
     force: bool = False,
 ) -> None:
     """One cut in this process. Each round uses different test images."""
-    from ciphercut.cost import measure_cost
-    from ciphercut.data import load_splits
+    from ciphercut.cost import CALIBRATION_IMAGES, measure_cost
+    from ciphercut.data import load_first
     from ciphercut.training import load_model
 
     if cut != FULL_CUT:
@@ -136,9 +136,10 @@ def run_cost(
     if store.has(name, config) and not force:
         print(f"{name}: already done")
         return
-    busy = wait_for_quiet()
     first = (round_number - 1) * images
-    report = measure_cost(load_model(), cut, load_splits(), mode, images, first)
+    splits = load_first(CALIBRATION_IMAGES, first + images)
+    busy = wait_for_quiet()
+    report = measure_cost(load_model(), cut, splits, mode, images, first)
     report["cpu_busy_percent_before"] = busy
     store.save(name, config, report)
     print(f"{name}: {report['median_online_s']:.2f} s per image", flush=True)
@@ -168,21 +169,21 @@ def run_cost_rounds(store: ResultStore, plan: StudyPlan) -> None:
 
 def run_plaintext_cost(store: ResultStore, force: bool = False) -> None:
     from ciphercut.cost import measure_plaintext
-    from ciphercut.data import load_splits
+    from ciphercut.data import load_first
     from ciphercut.training import load_model
 
     config = {"seed": SEED}
     if store.has("cost/plaintext", config) and not force:
         return
     busy = wait_for_quiet()
-    report = measure_plaintext(load_model(), load_splits())
+    report = measure_plaintext(load_model(), load_first(1, 1))
     store.save("cost/plaintext", config, {**report, "cpu_busy_percent_before": busy})
     print("cost/plaintext: done", flush=True)
 
 
 def run_microbenchmarks(store: ResultStore, force: bool = False) -> None:
     from ciphercut.cost import CALIBRATION_IMAGES
-    from ciphercut.data import load_splits
+    from ciphercut.data import load_first
     from ciphercut.folding import build_program
     from ciphercut.microbench import run_microbenchmark
     from ciphercut.training import load_model
@@ -191,7 +192,7 @@ def run_microbenchmarks(store: ResultStore, force: bool = False) -> None:
     if store.has("microbench", config) and not force:
         print("microbench: already done")
         return
-    model, calibration = load_model(), load_splits()["train"].images[:CALIBRATION_IMAGES]
+    model, calibration = load_model(), load_first(CALIBRATION_IMAGES, 1)["train"].images
     programs = {cut: build_program(model, cut, calibration) for cut in range(1, FULL_CUT + 1)}
     busy = wait_for_quiet()
     report = run_microbenchmark(programs, ARCHITECTURE.slots, FULL_CUT)

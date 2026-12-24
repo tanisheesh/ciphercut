@@ -34,12 +34,24 @@ def normalise(images: Tensor) -> Tensor:
     return (images - mean) / std
 
 
-def _load(train: bool) -> Split:
+def _read(train: bool) -> tuple[Tensor, Tensor]:
+    """Raw bytes with shape (n, 3, 32, 32), and labels."""
     from torchvision.datasets import CIFAR10  # imported late: slow and optional for the CLI
 
     raw = CIFAR10(root=str(data_dir()), train=train, download=True)
-    images = torch.from_numpy(np.asarray(raw.data)).permute(0, 3, 1, 2).float() / 255.0
-    return Split(images, torch.tensor(raw.targets, dtype=torch.long))
+    images = torch.from_numpy(np.asarray(raw.data)).permute(0, 3, 1, 2)
+    return images, torch.tensor(raw.targets, dtype=torch.long)
+
+
+def split_orders(training: int, testing: int) -> dict[str, Tensor]:
+    """Fixed index order of every split."""
+    generator = torch.Generator().manual_seed(SEED)
+    order = torch.randperm(training, generator=generator)
+    return {
+        "train": order[VALIDATION_IMAGES:],
+        "val": order[:VALIDATION_IMAGES],
+        "test": torch.randperm(testing, generator=generator),
+    }
 
 
 @lru_cache(maxsize=1)
@@ -51,17 +63,20 @@ def load_splits() -> dict[str, Split]:
     test image is ever used for training or for tuning. The test order is shuffled
     once so that "the first n test images" is a random sample.
     """
-    full = _load(train=True)
-    generator = torch.Generator().manual_seed(SEED)
-    order = torch.randperm(len(full), generator=generator)
-    train, val = order[VALIDATION_IMAGES:], order[:VALIDATION_IMAGES]
-    test = _load(train=False)
-    shuffled = torch.randperm(len(test), generator=generator)
-    return {
-        "train": Split(full.images[train], full.labels[train]),
-        "val": Split(full.images[val], full.labels[val]),
-        "test": Split(test.images[shuffled], test.labels[shuffled]),
-    }
+    return load_first(None, None)
+
+
+def load_first(train: int | None, test: int | None) -> dict[str, Split]:
+    """The first images of each split. Cost runs use this to keep their memory small."""
+    files = {"train": _read(train=True), "test": _read(train=False)}
+    orders = split_orders(len(files["train"][0]), len(files["test"][0]))
+
+    def pick(name: str, count: int | None) -> Split:
+        images, labels = files["test" if name == "test" else "train"]
+        index = orders[name][:count]
+        return Split(images[index].float() / 255.0, labels[index])
+
+    return {"train": pick("train", train), "val": pick("val", train), "test": pick("test", test)}
 
 
 def augment(images: Tensor, generator: torch.Generator) -> Tensor:

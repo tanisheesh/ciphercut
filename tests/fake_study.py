@@ -76,7 +76,11 @@ def fill(root: Path) -> ResultStore:
         store.save(f"leakage/cut{cut}", {}, leakage_report(cut, value, value - 0.1, value + 0.02))
         for defence in plan.defences:
             attacks = {k: {"ssim": interval(value - 0.1)} for k in ("decoder", "combined")}
-            row: dict[str, Any] = {"accuracy": 0.69, "accuracy_untuned": 0.6, "reconstruction": attacks}
+            row: dict[str, Any] = {
+                "accuracy": 0.69,
+                "accuracy_untuned": 0.6,
+                "reconstruction": attacks,
+            }
             store.save(f"defence/cut{cut}_{defence.name}", {}, row)
     for cut in range(1, FULL_CUT + 1):
         for mode in DecryptionMode:

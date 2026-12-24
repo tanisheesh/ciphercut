@@ -80,6 +80,7 @@ def measure_cost(
         "tolerance": TOLERANCE,
         "same_prediction": agree,
         "images": images,
+        "start_mib": memory.start_mib,
         "peak_mib": memory.peak_mib,
         "lowest_available_mib": memory.low_water_mib,
         "released_plaintext_mib": released,
