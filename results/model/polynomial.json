@@ -1,0 +1,156 @@
+{
+ "name": "model/polynomial",
+ "created": "2026-12-24T11:10:11+00:00",
+ "config": {
+  "epochs": 30,
+  "relu": false
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "threads": 8,
+  "memory_mib": 7944,
+  "load_average": [
+   7.2,
+   6.82,
+   5.75
+  ],
+  "openfhe": "1.6.2.0.24.4",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "ciphercut": "0.1.0",
+  "commit": "70e36fa",
+  "seed": 20261224
+ },
+ "data": {
+  "activation": "polynomial",
+  "epochs": 30,
+  "train_seconds": 1272.154141345,
+  "history": [
+   {
+    "loss": 1.7777172942903308,
+    "val_accuracy": 0.4702
+   },
+   {
+    "loss": 1.3857812839931911,
+    "val_accuracy": 0.5378
+   },
+   {
+    "loss": 1.2407418329662747,
+    "val_accuracy": 0.6042
+   },
+   {
+    "loss": 1.1574115455839369,
+    "val_accuracy": 0.6088
+   },
+   {
+    "loss": 1.0943217398325602,
+    "val_accuracy": 0.5998
+   },
+   {
+    "loss": 1.0185082244661119,
+    "val_accuracy": 0.6338
+   },
+   {
+    "loss": 0.967929289287991,
+    "val_accuracy": 0.6894
+   },
+   {
+    "loss": 0.9286806383026971,
+    "val_accuracy": 0.6674
+   },
+   {
+    "loss": 0.8722328153822158,
+    "val_accuracy": 0.7228
+   },
+   {
+    "loss": 0.8530822242101034,
+    "val_accuracy": 0.7372
+   },
+   {
+    "loss": 0.7846385070906745,
+    "val_accuracy": 0.7316
+   },
+   {
+    "loss": 0.7914915761735705,
+    "val_accuracy": 0.7418
+   },
+   {
+    "loss": 0.7376775078243679,
+    "val_accuracy": 0.7528
+   },
+   {
+    "loss": 0.7231545879046122,
+    "val_accuracy": 0.7742
+   },
+   {
+    "loss": 0.7021270856433445,
+    "val_accuracy": 0.786
+   },
+   {
+    "loss": 0.665510544596778,
+    "val_accuracy": 0.777
+   },
+   {
+    "loss": 0.6290764336162143,
+    "val_accuracy": 0.7814
+   },
+   {
+    "loss": 0.6298059259997474,
+    "val_accuracy": 0.7926
+   },
+   {
+    "loss": 0.5913274517271254,
+    "val_accuracy": 0.7974
+   },
+   {
+    "loss": 0.5823267653147379,
+    "val_accuracy": 0.814
+   },
+   {
+    "loss": 0.5664015583568149,
+    "val_accuracy": 0.8134
+   },
+   {
+    "loss": 0.5327207430362702,
+    "val_accuracy": 0.8176
+   },
+   {
+    "loss": 0.5176726755725013,
+    "val_accuracy": 0.8178
+   },
+   {
+    "loss": 0.5009654105822245,
+    "val_accuracy": 0.8242
+   },
+   {
+    "loss": 0.4844403695689307,
+    "val_accuracy": 0.825
+   },
+   {
+    "loss": 0.4617315928353204,
+    "val_accuracy": 0.83
+   },
+   {
+    "loss": 0.44966281757354737,
+    "val_accuracy": 0.8238
+   },
+   {
+    "loss": 0.4435526469018724,
+    "val_accuracy": 0.8322
+   },
+   {
+    "loss": 0.4380454122384389,
+    "val_accuracy": 0.8314
+   },
+   {
+    "loss": 0.44720472603903877,
+    "val_accuracy": 0.832
+   }
+  ],
+  "val_accuracy": 0.832,
+  "test_accuracy": 0.8205,
+  "parameters": 113770
+ }
+}

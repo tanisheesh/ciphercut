@@ -1,0 +1,156 @@
+{
+ "name": "model/relu",
+ "created": "2026-12-24T11:43:18+00:00",
+ "config": {
+  "epochs": 30,
+  "relu": true
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "threads": 8,
+  "memory_mib": 7944,
+  "load_average": [
+   5.67,
+   5.79,
+   6.97
+  ],
+  "openfhe": "1.6.2.0.24.4",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "ciphercut": "0.1.0",
+  "commit": "0f41f68",
+  "seed": 20261224
+ },
+ "data": {
+  "activation": "relu",
+  "epochs": 30,
+  "train_seconds": 2009.8164850109997,
+  "history": [
+   {
+    "loss": 1.6250965897666083,
+    "val_accuracy": 0.5174
+   },
+   {
+    "loss": 1.2917952301873101,
+    "val_accuracy": 0.5986
+   },
+   {
+    "loss": 1.1359389339764914,
+    "val_accuracy": 0.6382
+   },
+   {
+    "loss": 1.0482278720431857,
+    "val_accuracy": 0.6592
+   },
+   {
+    "loss": 0.9770027477794223,
+    "val_accuracy": 0.675
+   },
+   {
+    "loss": 0.9203238951471117,
+    "val_accuracy": 0.6588
+   },
+   {
+    "loss": 0.8657194392946032,
+    "val_accuracy": 0.707
+   },
+   {
+    "loss": 0.8179685294681125,
+    "val_accuracy": 0.7144
+   },
+   {
+    "loss": 0.7739384520424737,
+    "val_accuracy": 0.7374
+   },
+   {
+    "loss": 0.7298193383004931,
+    "val_accuracy": 0.7326
+   },
+   {
+    "loss": 0.6977938330862257,
+    "val_accuracy": 0.7688
+   },
+   {
+    "loss": 0.654797677093082,
+    "val_accuracy": 0.7632
+   },
+   {
+    "loss": 0.635687999036577,
+    "val_accuracy": 0.7924
+   },
+   {
+    "loss": 0.61062246254815,
+    "val_accuracy": 0.7736
+   },
+   {
+    "loss": 0.585092110909356,
+    "val_accuracy": 0.8042
+   },
+   {
+    "loss": 0.5626130421744453,
+    "val_accuracy": 0.8152
+   },
+   {
+    "loss": 0.545383117749956,
+    "val_accuracy": 0.811
+   },
+   {
+    "loss": 0.5233523052851359,
+    "val_accuracy": 0.8224
+   },
+   {
+    "loss": 0.49699324832492403,
+    "val_accuracy": 0.8204
+   },
+   {
+    "loss": 0.4841034444702996,
+    "val_accuracy": 0.838
+   },
+   {
+    "loss": 0.4674046017461353,
+    "val_accuracy": 0.8392
+   },
+   {
+    "loss": 0.4412399240122901,
+    "val_accuracy": 0.846
+   },
+   {
+    "loss": 0.4232585834450192,
+    "val_accuracy": 0.849
+   },
+   {
+    "loss": 0.41417106189197966,
+    "val_accuracy": 0.849
+   },
+   {
+    "loss": 0.3980796790599823,
+    "val_accuracy": 0.8536
+   },
+   {
+    "loss": 0.38653784166177113,
+    "val_accuracy": 0.8536
+   },
+   {
+    "loss": 0.378958900642395,
+    "val_accuracy": 0.8564
+   },
+   {
+    "loss": 0.3642302089320289,
+    "val_accuracy": 0.859
+   },
+   {
+    "loss": 0.3641475468794505,
+    "val_accuracy": 0.859
+   },
+   {
+    "loss": 0.36477891253365413,
+    "val_accuracy": 0.8622
+   }
+  ],
+  "val_accuracy": 0.8622,
+  "test_accuracy": 0.8537,
+  "parameters": 113002
+ }
+}
