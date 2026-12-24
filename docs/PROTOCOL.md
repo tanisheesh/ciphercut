@@ -1,0 +1,68 @@
+# Measurement protocol
+
+Written before the main run. Later changes are listed at the end with their reason.
+
+## Setting
+
+The client owns the image and the secret key. The server owns the model, follows the protocol and is
+curious. The server evaluates blocks 1 to k under CKKS, the client decrypts `a_k` and returns it, and the
+server finishes in plaintext. Leakage means what the server learns about the image from `a_k`.
+
+## Model and data
+
+- CIFAR-10. 45,000 training and 5,000 validation images from the training files, 10,000 test images.
+- Five blocks of 3x3 convolution, batch norm and `a(x + b)^2 + c`, then one dense layer. No skip
+  connections. Channels 32, 32, 64, 64, 64 and strides 2, 1, 2, 1, 2.
+- Cuts 1 to 5 are the activations after each block. "Cut 6" is the whole network under encryption.
+- The ReLU twin has the same layers, recipe, seed and epochs.
+
+## Leakage
+
+- Attackers train on the 45,000 training images. This includes the model's own training data, because the
+  server owns it. No test image is used for training or tuning an attack.
+- Reconstruction is scored on the first 500 images of the shuffled test split, attributes on all 10,000.
+- Attacks: (1) a decoder trained for 12 epochs on `5 MSE + 1 - SSIM`; (2) optimisation from the average
+  image, 1,500 Adam steps, matching `a_k` with a small total-variation term; (3) the same optimisation
+  started from the decoder's output ("combined"). The budget is the same at every cut.
+- Attributes: the class label, and the quartile of the brightness of the four-pixel image border.
+- Main metric: mean SSIM (11x11 Gaussian window, sigma 1.5, RGB in [0, 1]). PSNR is also reported.
+- Intervals: 95% percentile bootstrap over images, 2,000 resamples. They do not cover retraining the model
+  or the decoder with another seed.
+- Baseline: the average training image.
+- **Worst case at cut k**: the highest mean SSIM of any attack at cut k or later. The server can compute
+  later activations from `a_k`, so those attacks are available to it.
+- If one attack does better at a deeper cut and the intervals do not overlap, the earlier attack was too
+  weak. It gets a larger budget at every cut and is rerun.
+
+## Cost
+
+- 128-bit classical security from OpenFHE's table. Noise flooding is on whenever the client returns a
+  decrypted value. Full encryption returns nothing to the server and runs without it.
+- Three rounds over all cuts, interleaved, four test images each, one process per cut and round. We report
+  the median and quartiles over 12 images. Before each process we wait up to 10 minutes for the CPU to be
+  under 25% busy and record the reading.
+- Online time is encryption, evaluation and decryption. Weight encoding and key generation are separate.
+- Network time is modelled, not measured: 100 Mbit/s and a 40 ms round trip.
+- **Tolerance**: the largest absolute difference between encrypted and plaintext values must be at most 1%
+  of the root mean square of the plaintext activation, for every image. One failure stops the run.
+
+## Choosing a cut
+
+`choose` uses the upper end of the worst attack's interval and returns the option with the lowest median
+online time. Limits reported: SSIM 0.9 down to 0.3 in steps of 0.1. The value 0.3 is C2PI's.
+
+## RQ4
+
+- Noise of 0.5, 1 and 2 channel deviations, or keeping 1/2, 1/4 or 1/8 of the channels, at every cut.
+- The server tunes its plaintext layers for 3 epochs on the defended activation.
+- The decoder is retrained on the defended activation (6 epochs) and then refined (500 steps). The
+  undefended case is rerun with this smaller budget, so the comparison is fair.
+- "Same accuracy" means within 2 percentage points of the undefended test accuracy.
+
+## Exclusions
+
+None. No image, cut or run is dropped. Failed or interrupted runs are reported.
+
+## Changes after the start
+
+None so far.
