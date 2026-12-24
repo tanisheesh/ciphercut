@@ -1,0 +1,25 @@
+{
+  "title": "ciphercut: measured leakage and CKKS cost of encrypted neural-network prefixes",
+  "description": "Encrypt only the first layers of a neural network and measure, for each cut, how much input leaks and how much time encryption costs. A small polynomial CNN on CIFAR-10 is evaluated with OpenFHE at five cuts and as a whole, next to trained-decoder, optimisation-based and attribute-inference attacks. Leakage numbers are lower bounds.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "GPL-3.0-or-later",
+  "creators": [
+    {
+      "name": "Poddar, Tanish",
+      "orcid": "0009-0008-3809-4192"
+    }
+  ],
+  "keywords": [
+    "homomorphic encryption",
+    "split inference",
+    "model inversion"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tanisheesh/ciphercut",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
