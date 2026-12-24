@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+import pytest
+import torch
+
+from ciphercut.data import Split
+from ciphercut.defences import Defence, Release, evaluate_defence
+from ciphercut.leakage import AttackBudget, attack_cut
+from ciphercut.model import CutNet
+
+BUDGET = AttackBudget(1, 64, 1, 5, 8)
+
+
+@pytest.fixture(scope="module")
+def splits() -> dict[str, Split]:
+    generator = torch.Generator().manual_seed(3)
+
+    def split(count: int) -> Split:
+        return Split(
+            torch.rand(count, 3, 32, 32, generator=generator),
+            torch.randint(0, 10, (count,), generator=generator),
+        )
+
+    return {"train": split(64), "test": split(40)}
+
+
+def test_attack_report_has_every_attack(tiny_model: CutNet, splits: dict[str, Split]) -> None:
+    report, _, outputs = attack_cut(tiny_model, 1, splits, BUDGET)
+    assert set(report["reconstruction"]) == {"average_image", "decoder", "inversion", "combined"}
+    assert report["reconstruction"]["decoder"]["ssim"]["count"] == 8
+    assert report["attributes"]["class"]["model_output"]["count"] == 40
+    assert outputs["combined"].shape == (8, 3, 32, 32)
+
+
+def test_noise_is_fresh_and_channels_are_dropped(tiny_model: CutNet, images: torch.Tensor) -> None:
+    noisy = Release(tiny_model, 1, Defence("noise", 1.0), images)
+    assert not torch.equal(noisy(images), noisy(images))
+    kept = Release(tiny_model, 1, Defence("keep", 0.25), images)
+    varies = kept(images).flatten(2).std(dim=(0, 2)) > 1e-5
+    assert int(varies.sum()) == 1
+    last = Release(tiny_model, 2, Defence("keep", 0.5), images)
+    assert int(last.mask.sum()) == 4
+
+
+def test_no_defence_releases_the_exact_activation(tiny_model: CutNet, images: torch.Tensor) -> None:
+    release = Release(tiny_model, 1, Defence("none", 0), images)
+    with torch.no_grad():
+        torch.testing.assert_close(release(images), tiny_model.prefix(images, 1))
+
+
+@pytest.mark.parametrize(("kind", "strength"), [("blur", 1.0), ("noise", 0.0), ("keep", 1.0)])
+def test_invalid_defences_are_rejected(kind: str, strength: float) -> None:
+    with pytest.raises(ValueError, match=r"defence|strength|share"):
+        Defence(kind, strength)
+
+
+def test_tuning_never_changes_the_encrypted_prefix(
+    tiny_model: CutNet, splits: dict[str, Split]
+) -> None:
+    before = {k: v.clone() for k, v in tiny_model.state_dict().items()}
+    report = evaluate_defence(tiny_model, 1, Defence("noise", 0.5), splits, BUDGET, 1)
+    assert 0 <= report["accuracy"] <= 1
+    assert set(report["reconstruction"]) == {"decoder", "combined"}
+    for name, value in tiny_model.state_dict().items():
+        assert torch.equal(before[name], value)

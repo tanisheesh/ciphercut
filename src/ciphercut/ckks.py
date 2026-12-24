@@ -125,6 +125,10 @@ class CkksSession:
         self.keygen_s = time.perf_counter() - start
 
     @property
+    def context_public_key(self) -> Any:
+        return self._keys.publicKey
+
+    @property
     def ring_dimension(self) -> int:
         return int(self.context.GetRingDimension())
 

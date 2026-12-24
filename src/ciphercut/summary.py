@@ -1,0 +1,174 @@
+"""Combine saved results into one table per question. Nothing is measured here."""
+
+from __future__ import annotations
+
+from statistics import median, quantiles
+from typing import Any
+
+from ciphercut.choose import CutPoint, choose_cut
+from ciphercut.ckks import DecryptionMode
+from ciphercut.config import ARCHITECTURE
+from ciphercut.leakage import (
+    BASELINE,
+    RECONSTRUCTION_ATTACKS,
+    depth_violations,
+    worst_case,
+)
+from ciphercut.results import MissingResultError, ResultStore
+from ciphercut.study import FULL_CUT, StudyPlan, cost_name
+
+LEAKAGE_LIMITS = (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3)
+# RQ4 calls accuracy "the same" when it is within this many points of the undefended model.
+ACCURACY_MARGIN = 0.02
+
+
+def summarise_cost(store: ResultStore, cut: int, mode: DecryptionMode) -> dict[str, Any]:
+    """Pool every saved round of one cut."""
+    rounds, number = [], 1
+    while store.path(cost_name(cut, mode, number)).exists():
+        rounds.append(store.load(cost_name(cut, mode, number)))
+        number += 1
+    if not rounds:
+        raise MissingResultError(f"no saved cost for cut {cut} in {mode} mode; run 'cost' first")
+    runs = [run for r in rounds for run in r["runs"]]
+    online = [run["online_s"] for run in runs]
+    spread = quantiles(online, n=4) if len(online) > 1 else [online[0]] * 3
+    layers = [
+        {
+            "layer": index + 1,
+            "seconds": median(
+                run["layers"][index]["evaluate_s"] + run["layers"][index]["square_s"]
+                for run in runs
+            ),
+            "rotations": runs[0]["layers"][index]["rotations"],
+            "plain_mults": runs[0]["layers"][index]["plain_mults"],
+        }
+        for index in range(len(runs[0]["layers"]))
+    ]
+    client = median(run["encrypt_s"] + run["decrypt_s"] for run in runs)
+    return {
+        "cut": cut,
+        "mode": str(mode),
+        "images": len(runs),
+        "online_s": median(online),
+        "online_low_s": spread[0],
+        "online_high_s": spread[2],
+        "client_s": client,
+        "encode_s": median(run["encode_s"] for run in runs),
+        "keygen_s": median(r["setup"]["keygen_s"] for r in rounds),
+        "network_s": rounds[0]["network_s"],
+        "peak_mib": max(r["peak_mib"] for r in rounds),
+        "max_relative_error": max(r["max_relative_error"] for r in rounds),
+        "same_prediction": sum(r["same_prediction"] for r in rounds),
+        "layers": layers,
+        "setup": rounds[0]["setup"],
+    }
+
+
+def summarise_leakage(store: ResultStore) -> dict[str, Any]:
+    reports = {cut: store.load(f"leakage/cut{cut}") for cut in ARCHITECTURE.cuts}
+    rows = {}
+    for cut, report in reports.items():
+        reconstruction = report["reconstruction"]
+        rows[str(cut)] = {
+            "worst": worst_case(reports, cut),
+            "attacks": {
+                name: {key: reconstruction[name][key] for key in ("ssim", "psnr_db")}
+                for name in (*RECONSTRUCTION_ATTACKS, BASELINE)
+            },
+            "attributes": report["attributes"],
+            "activation_shape": report["activation_shape"],
+        }
+    return {
+        "cuts": rows,
+        "rises_with_depth": {a: depth_violations(reports, a) for a in RECONSTRUCTION_ATTACKS},
+    }
+
+
+def cut_points(leakage: dict[str, Any], costs: dict[int, dict[str, Any]]) -> list[CutPoint]:
+    points = [
+        CutPoint(cut, leakage["cuts"][str(cut)]["worst"]["high"], costs[cut]["online_s"])
+        for cut in ARCHITECTURE.cuts
+    ]
+    return [*points, CutPoint(FULL_CUT, 0.0, costs[FULL_CUT]["online_s"], full_encryption=True)]
+
+
+def choose_table(points: list[CutPoint]) -> list[dict[str, Any]]:
+    """RQ3: the cheapest cut for each leakage limit and its saving over full encryption."""
+    full = next(p for p in points if p.full_encryption)
+    rows = []
+    for limit in LEAKAGE_LIMITS:
+        chosen = choose_cut(points, limit)
+        rows.append(
+            {
+                "limit": limit,
+                "cut": chosen.cut,
+                "full_encryption": chosen.full_encryption,
+                "seconds": chosen.seconds,
+                "speedup": full.seconds / chosen.seconds,
+            }
+        )
+    return rows
+
+
+def summarise_defences(store: ResultStore, plan: StudyPlan, base_accuracy: float) -> dict[str, Any]:
+    """RQ4: for each limit, the earliest cut that meets it with and without a defence."""
+    rows = []
+    for cut in plan.defence_cuts:
+        for defence in plan.defences:
+            data = store.load(f"defence/cut{cut}_{defence.name}")
+            attacks = data["reconstruction"]
+            attack = max(attacks, key=lambda name: attacks[name]["ssim"]["mean"])
+            rows.append(
+                {
+                    "cut": cut,
+                    "defence": defence.name,
+                    "accuracy": data["accuracy"],
+                    "accuracy_untuned": data["accuracy_untuned"],
+                    "worst_ssim": attacks[attack]["ssim"],
+                    "attack": attack,
+                    "keeps_accuracy": data["accuracy"] >= base_accuracy - ACCURACY_MARGIN,
+                }
+            )
+    # The server can always run its own layers forward, so a defended early cut leaks at
+    # least as much as was measured for the same row; no envelope is taken across cuts here.
+    earliest = []
+    for limit in LEAKAGE_LIMITS:
+        meets = [r for r in rows if r["worst_ssim"]["high"] <= limit and r["keeps_accuracy"]]
+        plain = [r["cut"] for r in meets if r["defence"] == "none"]
+        defended = [r for r in meets if r["defence"] != "none"]
+        best = min(defended, key=lambda r: (r["cut"], -r["accuracy"]), default=None)
+        earliest.append(
+            {
+                "limit": limit,
+                "undefended_cut": min(plain, default=None),
+                "defended_cut": best["cut"] if best else None,
+                "defence": best["defence"] if best else None,
+                "accuracy": best["accuracy"] if best else None,
+            }
+        )
+    return {"rows": rows, "earliest": earliest, "accuracy_margin": ACCURACY_MARGIN}
+
+
+def build_summary(store: ResultStore, plan: StudyPlan) -> dict[str, Any]:
+    flooding = {c: summarise_cost(store, c, DecryptionMode.FLOODING) for c in ARCHITECTURE.cuts}
+    standard = {
+        c: summarise_cost(store, c, DecryptionMode.STANDARD) for c in (*ARCHITECTURE.cuts, FULL_CUT)
+    }
+    leakage = summarise_leakage(store)
+    points = cut_points(leakage, {**flooding, FULL_CUT: standard[FULL_CUT]})
+    models = {name: store.load(f"model/{name}") for name in ("polynomial", "relu")}
+    accuracy = models["polynomial"]["test_accuracy"]
+    return {
+        "models": {
+            name: {k: m[k] for k in ("test_accuracy", "val_accuracy", "epochs", "parameters")}
+            for name, m in models.items()
+        },
+        "leakage": leakage,
+        "cost": {str(c): row for c, row in {**flooding, FULL_CUT: standard[FULL_CUT]}.items()},
+        "cost_without_flooding": {str(c): row for c, row in standard.items() if c != FULL_CUT},
+        "plaintext": store.load("cost/plaintext"),
+        "predictions": store.load("microbench"),
+        "choices": choose_table(points),
+        "defences": summarise_defences(store, plan, accuracy),
+    }
