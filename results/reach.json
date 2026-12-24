@@ -1,0 +1,77 @@
+{
+ "name": "reach",
+ "created": "2026-12-24T21:02:30+00:00",
+ "config": {
+  "calibration_images": 2000
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "threads": 8,
+  "memory_mib": 7944,
+  "load_average": [
+   4.91,
+   5.0,
+   4.42
+  ],
+  "openfhe": "1.6.2.0.24.4",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "ciphercut": "0.1.0",
+  "commit": "eb839f0",
+  "seed": 20261224
+ },
+ "data": {
+  "cuts": {
+   "1": {
+    "calibration_max": 38.41737747192383,
+    "limit": 614.6780395507812,
+    "test_median": 10.408288955688477,
+    "test_max": 43.93303298950195,
+    "beyond_limit": 0,
+    "images": 10000
+   },
+   "2": {
+    "calibration_max": 23.346633911132812,
+    "limit": 373.546142578125,
+    "test_median": 4.964038372039795,
+    "test_max": 32.938148498535156,
+    "beyond_limit": 0,
+    "images": 10000
+   },
+   "3": {
+    "calibration_max": 16.777629852294922,
+    "limit": 268.44207763671875,
+    "test_median": 5.995265483856201,
+    "test_max": 55.94295883178711,
+    "beyond_limit": 0,
+    "images": 10000
+   },
+   "4": {
+    "calibration_max": 17.210844039916992,
+    "limit": 275.3735046386719,
+    "test_median": 5.401244163513184,
+    "test_max": 92.33821868896484,
+    "beyond_limit": 0,
+    "images": 10000
+   },
+   "5": {
+    "calibration_max": 9.058042526245117,
+    "limit": 144.92868041992188,
+    "test_median": 1.513319492340088,
+    "test_max": 192.57521057128906,
+    "beyond_limit": 1,
+    "images": 10000
+   },
+   "6": {
+    "calibration_max": 32.73214340209961,
+    "limit": 523.7142944335938,
+    "test_median": 7.252568244934082,
+    "test_max": 206.59751892089844,
+    "beyond_limit": 0,
+    "images": 10000
+   }
+  }
+ }
+}
