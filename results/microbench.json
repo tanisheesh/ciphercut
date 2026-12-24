@@ -1,0 +1,100 @@
+{
+ "name": "microbench",
+ "created": "2026-12-24T12:11:20+00:00",
+ "config": {
+  "seed": 20261224
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "threads": 8,
+  "memory_mib": 7944,
+  "load_average": [
+   2.41,
+   3.28,
+   4.93
+  ],
+  "openfhe": "1.6.2.0.24.4",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "ciphercut": "0.1.0",
+  "commit": "521ebb7",
+  "seed": 20261224
+ },
+ "data": {
+  "layers": {
+   "ring_dimension": 16384,
+   "convolution": {
+    "evaluate_s": 0.15083999800208403,
+    "encode_s": 0.1744377509912738,
+    "rotations": 22,
+    "plain_mults": 128,
+    "max_error": 2.5585450424969736e-10
+   },
+   "dense": {
+    "evaluate_s": 0.6203623820083521,
+    "encode_s": 1.1103452409706733,
+    "rotations": 63,
+    "plain_mults": 1033,
+    "max_error": 7.773264254495871e-10
+   },
+   "activation": {
+    "evaluate_s": 0.004385799000374391,
+    "max_error": 1.9412860208234406e-10
+   }
+  },
+  "cuts": {
+   "1": {
+    "ring_dimension": 16384,
+    "depth": 2,
+    "predicted_evaluate_s": 0.10519497706991388,
+    "predicted_encode_s": 0.1282872318988666,
+    "rotation_key_mib": 66.04227638244629,
+    "predicted_peak_mib": 416.0422763824463
+   },
+   "2": {
+    "ring_dimension": 16384,
+    "depth": 4,
+    "predicted_evaluate_s": 0.41841442785516847,
+    "predicted_encode_s": 0.5359946800672333,
+    "rotation_key_mib": 316.4011564254761,
+    "predicted_peak_mib": 666.4011564254761
+   },
+   "3": {
+    "ring_dimension": 32768,
+    "depth": 6,
+    "predicted_evaluate_s": 1.6462113690540718,
+    "predicted_encode_s": 1.7553155041459831,
+    "rotation_key_mib": 690.2057504653931,
+    "predicted_peak_mib": 1040.205750465393
+   },
+   "4": {
+    "ring_dimension": 32768,
+    "depth": 8,
+    "predicted_evaluate_s": 3.906048864252625,
+    "predicted_encode_s": 5.450416270909045,
+    "rotation_key_mib": 1322.8520936965942,
+    "predicted_peak_mib": 1672.8520936965942
+   },
+   "5": {
+    "ring_dimension": 32768,
+    "depth": 10,
+    "predicted_evaluate_s": 6.946566115586393,
+    "predicted_encode_s": 8.18609525078864,
+    "rotation_key_mib": 2970.6107778549194,
+    "predicted_peak_mib": 3320.6107778549194
+   },
+   "6": {
+    "ring_dimension": 32768,
+    "depth": 11,
+    "predicted_evaluate_s": 8.228262375346276,
+    "predicted_encode_s": 9.570673505022569,
+    "rotation_key_mib": 2077.561514854431,
+    "predicted_peak_mib": 2427.561514854431
+   }
+  },
+  "peak_mib": 1607.24609375,
+  "cpu_busy_percent_before": 0.0
+ }
+}

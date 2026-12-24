@@ -1,0 +1,37 @@
+{
+ "name": "cost/plaintext",
+ "created": "2026-12-24T12:11:23+00:00",
+ "config": {
+  "seed": 20261224
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "threads": 8,
+  "memory_mib": 7944,
+  "load_average": [
+   2.22,
+   3.22,
+   4.91
+  ],
+  "openfhe": "1.6.2.0.24.4",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "ciphercut": "0.1.0",
+  "commit": "521ebb7",
+  "seed": 20261224
+ },
+ "data": {
+  "prefix_s": {
+   "1": 0.00014806800027145073,
+   "2": 0.0002530164997551765,
+   "3": 0.00046971749998192536,
+   "4": 0.0006797064997954294,
+   "5": 0.0006608634998883645
+  },
+  "full_s": 0.0007074055001794477,
+  "repeats": 200,
+  "cpu_busy_percent_before": 2.3
+ }
+}
