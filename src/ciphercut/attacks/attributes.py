@@ -1,0 +1,87 @@
+"""Attack 3: infer a property of the image from the activation."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import cast
+
+import torch
+from torch import Tensor, nn
+
+BORDER = 4
+QUARTILES = 4
+
+
+def border_brightness(images: Tensor) -> Tensor:
+    """Mean luminance of the four-pixel frame: a background property, not the task label."""
+    luminance = (images * torch.tensor([0.299, 0.587, 0.114]).view(1, 3, 1, 1)).sum(1)
+    mask = torch.ones(images.shape[2:], dtype=torch.bool)
+    mask[BORDER:-BORDER, BORDER:-BORDER] = False
+    return luminance[:, mask].mean(1)
+
+
+def quartile_edges(images: Tensor) -> Tensor:
+    """Quartile limits taken from the attacker's training images only."""
+    return torch.quantile(border_brightness(images), torch.tensor([0.25, 0.5, 0.75]))
+
+
+def brightness_label(images: Tensor, edges: Tensor) -> Tensor:
+    return torch.bucketize(border_brightness(images), edges)
+
+
+class Probe(nn.Module):
+    """A small CNN classifier over the revealed activation."""
+
+    def __init__(self, channels: int, size: int, classes: int, width: int = 64) -> None:
+        super().__init__()
+        self.body = nn.Sequential(
+            nn.BatchNorm2d(channels),
+            nn.Conv2d(channels, width, 3, padding=1),
+            nn.GELU(),
+            nn.MaxPool2d(2),
+            nn.Conv2d(width, width, 3, padding=1),
+            nn.GELU(),
+            nn.Flatten(),
+            nn.Dropout(0.2),
+            nn.Linear(width * (size // 2) ** 2, classes),
+        )
+
+    def forward(self, activation: Tensor) -> Tensor:
+        return cast(Tensor, self.body(activation))
+
+
+def train_probe(
+    reveal: Callable[[Tensor], Tensor],
+    images: Tensor,
+    labels: Tensor,
+    classes: int,
+    epochs: int,
+    seed: int,
+    batch: int = 256,
+) -> Probe:
+    if len(images) != len(labels):
+        raise ValueError("images and labels differ in number")
+    torch.manual_seed(seed)
+    generator = torch.Generator().manual_seed(seed)
+    with torch.no_grad():
+        shape = reveal(images[:2]).shape
+    probe = Probe(shape[1], shape[2], classes)
+    optimiser = torch.optim.AdamW(probe.parameters(), lr=2e-3, weight_decay=1e-3)
+    steps = epochs * -(-len(images) // batch)
+    schedule = torch.optim.lr_scheduler.OneCycleLR(optimiser, 2e-3, total_steps=steps)
+    for _ in range(epochs):
+        probe.train()
+        for index in torch.split(torch.randperm(len(images), generator=generator), batch):
+            with torch.no_grad():
+                activation = reveal(images[index])
+            loss = nn.functional.cross_entropy(probe(activation), labels[index])
+            optimiser.zero_grad()
+            loss.backward()  # type: ignore[no-untyped-call]
+            optimiser.step()
+            schedule.step()
+    return probe.eval()
+
+
+@torch.no_grad()
+def predict(probe: nn.Module, activation: Tensor, batch: int = 1000) -> Tensor:
+    return torch.cat([probe(part).argmax(1) for part in torch.split(activation, batch)])

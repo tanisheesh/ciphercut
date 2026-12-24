@@ -1,0 +1,29 @@
+# Local-only working files
+prompt.md
+PROGRESS.md
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data and checkpoints live in the WSL home folder, never here
+data/
+*.pt
+*.npz
+brag-output/
