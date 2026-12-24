@@ -33,7 +33,7 @@ BASELINE = "average_image"
 class AttackBudget:
     """Attacker effort. The same budget is used at every cut."""
 
-    decoder_epochs: int = 12
+    decoder_epochs: int = 8
     decoder_images: int = 45000
     probe_epochs: int = 6
     inversion_steps: int = 1500

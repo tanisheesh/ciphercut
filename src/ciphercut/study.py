@@ -27,7 +27,9 @@ class StudyPlan:
 
     budget: AttackBudget = field(default_factory=AttackBudget)
     defence_budget: AttackBudget = field(
-        default_factory=lambda: AttackBudget(decoder_epochs=6, inversion_steps=500)
+        default_factory=lambda: AttackBudget(
+            decoder_epochs=3, decoder_images=20000, inversion_steps=500
+        )
     )
     defence_tune_epochs: int = 3
     defence_cuts: tuple[int, ...] = tuple(ARCHITECTURE.cuts)

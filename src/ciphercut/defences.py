@@ -138,7 +138,8 @@ def evaluate_defence(
     truth = splits["test"].images[: budget.evaluation_images]
     model.requires_grad_(False)
     release = Release(model, cut, defence, train.images)
-    tuned = tune_suffix(model, release, train, tune_epochs)
+    # The server tunes on all its data, also when the attacker's budget is smaller.
+    tuned = tune_suffix(model, release, splits["train"], tune_epochs)
     decoder = train_decoder(release, train.images, budget.decoder_epochs, SEED + cut)
     torch.manual_seed(SEED)
     with torch.no_grad():

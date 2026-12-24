@@ -21,7 +21,7 @@ server finishes in plaintext. Leakage means what the server learns about the ima
 - Attackers train on the 45,000 training images. This includes the model's own training data, because the
   server owns it. No test image is used for training or tuning an attack.
 - Reconstruction is scored on the first 500 images of the shuffled test split, attributes on all 10,000.
-- Attacks: (1) a decoder trained for 12 epochs on `5 MSE + 1 - SSIM`; (2) optimisation from the average
+- Attacks: (1) a decoder trained for 8 epochs on `5 MSE + 1 - SSIM`; (2) optimisation from the average
   image, 1,500 Adam steps, matching `a_k` with a small total-variation term; (3) the same optimisation
   started from the decoder's output ("combined"). The budget is the same at every cut.
 - Attributes: the class label, and the quartile of the brightness of the four-pixel image border.
@@ -55,7 +55,8 @@ online time. Limits reported: SSIM 0.9 down to 0.3 in steps of 0.1. The value 0.
 
 - Noise of 0.5, 1 and 2 channel deviations, or keeping 1/2, 1/4 or 1/8 of the channels, at every cut.
 - The server tunes its plaintext layers for 3 epochs on the defended activation.
-- The decoder is retrained on the defended activation (6 epochs) and then refined (500 steps). The
+- The decoder is retrained on the defended activation (20,000 images, 3 epochs) and its output is then
+  refined (500 steps). The
   undefended case is rerun with this smaller budget, so the comparison is fair.
 - "Same accuracy" means within 2 percentage points of the undefended test accuracy.
 
@@ -65,7 +66,16 @@ None. No image, cut or run is dropped. Failed or interrupted runs are reported.
 
 ## Changes after the start
 
-None so far.
+- **2026-12-24, before any leakage, cost or defence result was saved.** Decoder training was cut from 12 to
+  8 epochs, and for RQ4 from 45,000 images and 6 epochs to 20,000 images and 3 epochs. Reason: a timing
+  pilot predicted about 80 hours for the first plan. Faster code and the smaller budget bring it to under
+  a day. The new budget was chosen from run times only. The pilot also printed test SSIM for barely
+  trained decoders at cuts 1, 3 and 5. Those values did not influence the choice.
+  Effect: the attacker is weaker, above all in RQ4, so leakage may be underestimated more. The undefended
+  RQ4 case uses the same budget, so comparisons within RQ4 stay fair.
+- **Same date.** The whole experiment runs at low process priority (`nice 10`), so that other work on the
+  machine goes first. On a quiet CPU this should not change the timings.
+- **Same date.** The server's tuning in RQ4 uses all 45,000 training images, whatever the attacker's budget.
 
 ---
 
