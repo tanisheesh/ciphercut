@@ -8,16 +8,20 @@ from typing import cast
 import torch
 from torch import Tensor, nn
 
+from ciphercut.data import to_float
+
 BORDER = 4
 QUARTILES = 4
 
 
 def border_brightness(images: Tensor) -> Tensor:
     """Mean luminance of the four-pixel frame: a background property, not the task label."""
-    luminance = (images * torch.tensor([0.299, 0.587, 0.114]).view(1, 3, 1, 1)).sum(1)
+    weights = torch.tensor([0.299, 0.587, 0.114]).view(1, 3, 1, 1)
     mask = torch.ones(images.shape[2:], dtype=torch.bool)
     mask[BORDER:-BORDER, BORDER:-BORDER] = False
-    return luminance[:, mask].mean(1)
+    # In parts, because all training images as floats would need another 500 MB.
+    parts = torch.split(images, 1000)
+    return torch.cat([(to_float(p) * weights).sum(1)[:, mask].mean(1) for p in parts])
 
 
 def quartile_edges(images: Tensor) -> Tensor:
@@ -64,7 +68,7 @@ def train_probe(
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
     with torch.no_grad():
-        shape = reveal(images[:2]).shape
+        shape = reveal(to_float(images[:2])).shape
     probe = Probe(shape[1], shape[2], classes)
     optimiser = torch.optim.AdamW(probe.parameters(), lr=2e-3, weight_decay=1e-3)
     steps = epochs * -(-len(images) // batch)
@@ -73,7 +77,7 @@ def train_probe(
         probe.train()
         for index in torch.split(torch.randperm(len(images), generator=generator), batch):
             with torch.no_grad():
-                activation = reveal(images[index])
+                activation = reveal(to_float(images[index]))
             loss = nn.functional.cross_entropy(probe(activation), labels[index])
             optimiser.zero_grad()
             loss.backward()  # type: ignore[no-untyped-call]

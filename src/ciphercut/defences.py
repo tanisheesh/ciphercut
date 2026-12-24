@@ -14,7 +14,7 @@ from torch import Tensor, nn
 from ciphercut.attacks.decoder import reconstruct, train_decoder
 from ciphercut.attacks.inversion import InversionSettings, invert
 from ciphercut.config import SEED
-from ciphercut.data import Split, augment
+from ciphercut.data import Split, augment, to_float
 from ciphercut.leakage import AttackBudget, score_images
 from ciphercut.model import Block, CutNet
 
@@ -50,7 +50,7 @@ class Release:
     def __init__(self, model: CutNet, cut: int, defence: Defence, public: Tensor) -> None:
         self.model, self.cut, self.defence = model, cut, defence
         with torch.no_grad():
-            sample = model.prefix(public[:STATISTICS_IMAGES], cut)
+            sample = model.prefix(to_float(public[:STATISTICS_IMAGES]), cut)
         self.mean = sample.mean(dim=(0, 2, 3)).view(1, -1, 1, 1)
         self.deviation = sample.std(dim=(0, 2, 3)).view(1, -1, 1, 1)
         self.mask = torch.ones_like(self.mean)
@@ -88,7 +88,7 @@ def defended_accuracy(model: CutNet, release: Release, split: Split) -> float:
     torch.manual_seed(SEED)
     correct = 0
     for start in range(0, len(split), 1000):
-        images = split.images[start : start + 1000]
+        images = to_float(split.images[start : start + 1000])
         logits = model.suffix(release(images), release.cut)
         correct += int((logits.argmax(1) == split.labels[start : start + 1000]).sum())
     return correct / len(split)
@@ -109,7 +109,7 @@ def tune_suffix(model: CutNet, release: Release, train: Split, epochs: int) -> C
         order = torch.randperm(len(train), generator=generator)
         for index in torch.split(order, 128):
             with torch.no_grad():
-                released = release(augment(train.images[index], generator))
+                released = release(augment(to_float(train.images[index]), generator))
             loss = nn.functional.cross_entropy(
                 tuned.suffix(released, release.cut), train.labels[index]
             )

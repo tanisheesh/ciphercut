@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 import torch
 
@@ -30,6 +32,40 @@ def test_decoder_learns_to_invert_an_easy_activation() -> None:
     output = reconstruct(decoder, reveal(held_out))
     average = train.mean(0, keepdim=True).expand_as(held_out)
     assert psnr(output, held_out).mean() > psnr(average, held_out).mean() + 3
+
+
+def _halve(x: torch.Tensor) -> torch.Tensor:
+    return torch.nn.functional.avg_pool2d(x, 4)
+
+
+def _stop_at_epoch_two(line: str) -> None:
+    if "epoch 2/" in line:
+        raise KeyboardInterrupt
+
+
+def test_an_interrupted_decoder_ends_the_same(tmp_path: Path) -> None:
+    images, path = smooth_images(64, 0), tmp_path / "partial.pt"
+    whole = train_decoder(_halve, images, epochs=3, seed=0, batch=32)
+    with pytest.raises(KeyboardInterrupt):
+        train_decoder(
+            _halve, images, epochs=3, seed=0, batch=32, log=_stop_at_epoch_two, resume=path
+        )
+    lines: list[str] = []
+    resumed = train_decoder(
+        _halve, images, epochs=3, seed=0, batch=32, log=lines.append, resume=path
+    )
+    assert lines[0] == "decoder resumes after epoch 1/3"
+    observed = _halve(images)
+    assert torch.allclose(reconstruct(whole, observed), reconstruct(resumed, observed), atol=1e-4)
+
+
+def test_a_partial_decoder_from_other_settings_is_ignored(tmp_path: Path) -> None:
+    images, path = smooth_images(64, 0), tmp_path / "partial.pt"
+    train_decoder(_halve, images, epochs=1, seed=0, batch=32, resume=path)
+    lines: list[str] = []
+    train_decoder(_halve, images, epochs=1, seed=1, batch=32, log=lines.append, resume=path)
+    assert len(lines) == 1
+    assert "loss" in lines[0]
 
 
 def test_decoder_rejects_unknown_sizes() -> None:

@@ -79,14 +79,21 @@ def run_leakage(store: ResultStore, cut: int, budget: AttackBudget, force: bool 
         print(f"{name}: already done")
         return
     splits = load_splits()
+    partial = checkpoint_dir() / f"decoder_cut{cut}_partial.pt"
     report, decoder, outputs = attack_cut(
-        load_model(), cut, splits, budget, log=lambda line: print(f"cut {cut}: {line}", flush=True)
+        load_model(),
+        cut,
+        splits,
+        budget,
+        log=lambda line: print(f"cut {cut}: {line}", flush=True),
+        resume=partial,
     )
     torch.save(decoder.state_dict(), checkpoint_dir() / f"decoder_cut{cut}.pt")
     gallery = {key: value[:GALLERY_IMAGES].clone() for key, value in outputs.items()}
     gallery["original"] = splits["test"].images[:GALLERY_IMAGES].clone()
     torch.save(gallery, checkpoint_dir() / f"gallery_cut{cut}.pt")
     store.save(name, config, report)
+    partial.unlink(missing_ok=True)
     print(f"{name}: done in {report['total_seconds']:.0f} s", flush=True)
 
 

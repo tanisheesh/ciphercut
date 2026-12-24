@@ -16,7 +16,10 @@ VALIDATION_IMAGES = 5000
 
 @dataclass(frozen=True)
 class Split:
-    """Images are floats in [0, 1] with shape (n, 3, 32, 32)."""
+    """Images have shape (n, 3, 32, 32): floats in [0, 1], or raw bytes to save memory.
+
+    Pass batches through ``to_float`` before using them.
+    """
 
     images: Tensor
     labels: Tensor
@@ -26,6 +29,11 @@ class Split:
 
     def take(self, count: int) -> Split:
         return Split(self.images[:count], self.labels[:count])
+
+
+def to_float(images: Tensor) -> Tensor:
+    """Bytes become floats in [0, 1]. Floats are returned unchanged."""
+    return images.float() / 255.0 if images.dtype == torch.uint8 else images
 
 
 def normalise(images: Tensor) -> Tensor:
@@ -63,18 +71,24 @@ def load_splits() -> dict[str, Split]:
     test image is ever used for training or for tuning. The test order is shuffled
     once so that "the first n test images" is a random sample.
     """
-    return load_first(None, None)
+    splits = _first(None, None)
+    return {**splits, "test": Split(to_float(splits["test"].images), splits["test"].labels)}
 
 
 def load_first(train: int | None, test: int | None) -> dict[str, Split]:
-    """The first images of each split. Cost runs use this to keep their memory small."""
+    """The first images of each split as floats, for runs that need only a few."""
+    splits = _first(train, test)
+    return {name: Split(to_float(split.images), split.labels) for name, split in splits.items()}
+
+
+def _first(train: int | None, test: int | None) -> dict[str, Split]:
     files = {"train": _read(train=True), "test": _read(train=False)}
     orders = split_orders(len(files["train"][0]), len(files["test"][0]))
 
     def pick(name: str, count: int | None) -> Split:
         images, labels = files["test" if name == "test" else "train"]
         index = orders[name][:count]
-        return Split(images[index].float() / 255.0, labels[index])
+        return Split(images[index], labels[index])
 
     return {"train": pick("train", train), "val": pick("val", train), "test": pick("test", test)}
 

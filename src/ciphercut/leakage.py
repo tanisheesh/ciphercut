@@ -6,6 +6,7 @@ import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from itertools import pairwise
+from pathlib import Path
 from typing import Any
 
 import torch
@@ -21,7 +22,7 @@ from ciphercut.attacks.attributes import (
 from ciphercut.attacks.decoder import Decoder, Reveal, reconstruct, train_decoder
 from ciphercut.attacks.inversion import InversionSettings, invert
 from ciphercut.config import CLASSES, SEED
-from ciphercut.data import Split
+from ciphercut.data import Split, to_float
 from ciphercut.metrics import bootstrap, psnr, ssim
 from ciphercut.model import CutNet
 
@@ -76,6 +77,11 @@ def reconstruction_attacks(
     return {name: score_images(image, truth) for name, image in outputs.items()}, outputs
 
 
+def average_image(images: Tensor) -> Tensor:
+    total = sum(to_float(p).double().sum(0, keepdim=True) for p in torch.split(images, 1000))
+    return (torch.as_tensor(total) / len(images)).float()
+
+
 def attribute_attacks(
     model: CutNet, cut: int, splits: dict[str, Split], decoder: Decoder, budget: AttackBudget
 ) -> dict[str, Any]:
@@ -121,8 +127,12 @@ def attack_cut(
     splits: dict[str, Split],
     budget: AttackBudget,
     log: Callable[[str], None] | None = None,
+    resume: Path | None = None,
 ) -> tuple[dict[str, Any], Decoder, dict[str, Tensor]]:
-    """All attacks at one cut. Test images are used only to score the attacks."""
+    """All attacks at one cut. Test images are used only to score the attacks.
+
+    ``resume`` is where an interrupted decoder training is kept.
+    """
     start = time.perf_counter()
     train = splits["train"].take(budget.decoder_images)
     truth = splits["test"].images[: budget.evaluation_images]
@@ -131,11 +141,14 @@ def attack_cut(
         return model.prefix(x, cut)
 
     model.requires_grad_(False)
-    decoder = train_decoder(reveal, train.images, budget.decoder_epochs, SEED + cut, log=log)
+    resumed = resume is not None and resume.exists()
+    decoder = train_decoder(
+        reveal, train.images, budget.decoder_epochs, SEED + cut, log=log, resume=resume
+    )
     decoder_seconds = time.perf_counter() - start
     with torch.no_grad():
         observed = reveal(truth)
-    average = train.images.mean(0, keepdim=True)
+    average = average_image(train.images)
     scores, outputs = reconstruction_attacks(
         reveal, observed, truth, average, decoder, budget.inversion_steps
     )
@@ -146,6 +159,8 @@ def attack_cut(
         "reconstruction": scores,
         "attributes": attributes,
         "decoder_parameters": sum(p.numel() for p in decoder.parameters()),
+        # After an interruption, both times cover only the last process.
+        "decoder_resumed": resumed,
         "decoder_seconds": decoder_seconds,
         "total_seconds": time.perf_counter() - start,
     }

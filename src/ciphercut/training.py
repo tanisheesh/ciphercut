@@ -10,7 +10,7 @@ import torch
 from torch import nn
 
 from ciphercut.config import ARCHITECTURE, SEED, Architecture, checkpoint_dir
-from ciphercut.data import Split, augment, load_splits
+from ciphercut.data import Split, augment, load_splits, to_float
 from ciphercut.model import CutNet
 
 BATCH = 128
@@ -27,7 +27,7 @@ def accuracy(model: nn.Module, split: Split, batch: int = 1000) -> float:
     for images, labels in zip(
         torch.split(split.images, batch), torch.split(split.labels, batch), strict=True
     ):
-        correct += int((model(images).argmax(1) == labels).sum())
+        correct += int((model(to_float(images)).argmax(1) == labels).sum())
     return correct / len(split)
 
 
@@ -53,7 +53,7 @@ def train_model(
         model.train()
         total = 0.0
         for index in torch.split(torch.randperm(len(train), generator=generator), BATCH):
-            images = augment(train.images[index], generator)
+            images = augment(to_float(train.images[index]), generator)
             loss = nn.functional.cross_entropy(model(images), train.labels[index])
             optimiser.zero_grad()
             loss.backward()  # type: ignore[no-untyped-call]
