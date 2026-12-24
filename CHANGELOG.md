@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to **ciphercut** are documented here.
+
+This format is based on [Keep a Changelog](https://keepachangelog.com), and releases follow [Semantic Versioning](https://semver.org).
+
+---
+
+## [Unreleased]
+
+First version, not released yet.
+
+### ✨ Added
+- `ciphercut train`: a small CIFAR-10 network with square activations, and a ReLU twin for comparison
+- `ciphercut leak`: decoder, inversion, combined and attribute attacks on the activation at a cut
+- `ciphercut cost`: the encrypted prefix under CKKS, with time, memory, sizes and a check against plaintext
+- `ciphercut choose`: the cheapest measured cut under a leakage limit
+- `ciphercut experiment`: the whole study, resumable after an interruption
+- `ciphercut report`: tables and figures rebuilt from the saved results
+- Noise and channel-reduction defences, tested against an attacker that adapts to them
+
+### 🔒 Security
+- Noise flooding is on whenever a decrypted value goes back to the server
+- OpenFHE's 128-bit security check is always on
+
+---
+
+<div align="center">
+
+<h3>Tanish Poddar</h3>
+
+<a href="https://tanisheesh.in"><img src="https://img.shields.io/badge/Website-tanisheesh.in-111111?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
+<a href="https://linkedin.com/in/tanisheesh"><img src="https://img.shields.io/badge/LinkedIn-tanisheesh-0A66C2?style=flat-square" alt="LinkedIn"></a>
+<a href="https://github.com/tanisheesh"><img src="https://img.shields.io/badge/GitHub-tanisheesh-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="mailto:hi@tanisheesh.in"><img src="https://img.shields.io/badge/Email-hi%40tanisheesh.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+
+</div>
