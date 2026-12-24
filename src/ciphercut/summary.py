@@ -12,6 +12,7 @@ from ciphercut.leakage import (
     BASELINE,
     RECONSTRUCTION_ATTACKS,
     depth_violations,
+    weaker_than_average,
     worst_case,
 )
 from ciphercut.results import MissingResultError, ResultStore
@@ -82,6 +83,7 @@ def summarise_leakage(store: ResultStore) -> dict[str, Any]:
     return {
         "cuts": rows,
         "rises_with_depth": {a: depth_violations(reports, a) for a in RECONSTRUCTION_ATTACKS},
+        "below_average_image": {a: weaker_than_average(reports, a) for a in RECONSTRUCTION_ATTACKS},
     }
 
 
@@ -169,6 +171,7 @@ def build_summary(store: ResultStore, plan: StudyPlan) -> dict[str, Any]:
         "cost_without_flooding": {str(c): row for c, row in standard.items() if c != FULL_CUT},
         "plaintext": store.load("cost/plaintext"),
         "predictions": store.load("microbench"),
+        "reach": store.load("reach")["cuts"],
         "choices": choose_table(points),
         "defences": summarise_defences(store, plan, accuracy),
     }

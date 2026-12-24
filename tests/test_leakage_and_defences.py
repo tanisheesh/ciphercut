@@ -5,8 +5,10 @@ import torch
 
 from ciphercut.data import Split
 from ciphercut.defences import Defence, Release, evaluate_defence
-from ciphercut.leakage import AttackBudget, attack_cut
+from ciphercut.leakage import AttackBudget, attack_cut, weaker_than_average
 from ciphercut.model import CutNet
+from ciphercut.reach import measure_reach
+from tests.fake_study import leakage_report
 
 BUDGET = AttackBudget(1, 64, 1, 5, 8)
 
@@ -63,3 +65,49 @@ def test_tuning_never_changes_the_encrypted_prefix(
     assert set(report["reconstruction"]) == {"decoder", "combined"}
     for name, value in tiny_model.state_dict().items():
         assert torch.equal(before[name], value)
+
+
+def test_noise_size_ignores_a_few_extreme_images(
+    tiny_model: CutNet, images: torch.Tensor, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    public = images.repeat(8, 1, 1, 1)
+    calm = Release(tiny_model, 1, Defence("noise", 1.0), public).deviation
+    prefix = tiny_model.prefix
+
+    def with_an_outlier(x: torch.Tensor, cut: int) -> torch.Tensor:
+        result = prefix(x, cut).clone()
+        result[0] *= 1000
+        return result
+
+    monkeypatch.setattr(tiny_model, "prefix", with_an_outlier)
+    wild = Release(tiny_model, 1, Defence("noise", 1.0), public).deviation
+    assert float((wild / calm).max()) < 2
+
+
+def test_an_attack_below_the_average_image_is_flagged() -> None:
+    reports = {4: leakage_report(4, 0.8, 0.5, 0.9), 5: leakage_report(5, 0.05, 0.095, 0.3)}
+    assert weaker_than_average(reports, "decoder") == [5]
+    assert weaker_than_average(reports, "inversion") == []
+
+
+def test_reach_counts_images_beyond_the_limit(
+    tiny_model: CutNet, splits: dict[str, Split], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    normal = measure_reach(tiny_model, 1, splits["train"], splits["test"])
+    assert normal["beyond_limit"] == 0
+    assert normal["limit"] == pytest.approx(16 * normal["calibration_max"])
+    prefix = tiny_model.prefix
+
+    def with_an_outlier(x: torch.Tensor, cut: int) -> torch.Tensor:
+        result = prefix(x, cut).clone()
+        if len(x) == len(splits["test"]):
+            result[3] *= 1000
+        return result
+
+    monkeypatch.setattr(tiny_model, "prefix", with_an_outlier)
+    assert measure_reach(tiny_model, 1, splits["train"], splits["test"])["beyond_limit"] == 1
+
+
+def test_reach_needs_images(tiny_model: CutNet, splits: dict[str, Split]) -> None:
+    with pytest.raises(ValueError, match="at least one"):
+        measure_reach(tiny_model, 1, splits["train"].take(0), splits["test"])

@@ -210,11 +210,31 @@ def run_microbenchmarks(store: ResultStore, force: bool = False) -> None:
         print(f"cut {cut}: predicted {row['predicted_evaluate_s']:.2f} s", flush=True)
 
 
+def run_reach(store: ResultStore, force: bool = False) -> None:
+    from ciphercut.cost import CALIBRATION_IMAGES
+    from ciphercut.data import load_splits
+    from ciphercut.reach import measure_reach
+    from ciphercut.training import load_model
+
+    config = {"calibration_images": CALIBRATION_IMAGES}
+    if store.has("reach", config) and not force:
+        return
+    model, splits = load_model(), load_splits()
+    calibration = splits["train"].take(CALIBRATION_IMAGES)
+    cuts = {
+        str(cut): measure_reach(model, cut, calibration, splits["test"])
+        for cut in range(1, FULL_CUT + 1)
+    }
+    store.save("reach", config, {"cuts": cuts})
+    print("reach: done", flush=True)
+
+
 def run_experiment(store: ResultStore, plan: StudyPlan) -> None:
     """Everything after training. Finished units are skipped, so it can be restarted."""
     run_microbenchmarks(store)
     run_plaintext_cost(store)
     run_cost_rounds(store, plan)
+    run_reach(store)
     for cut in ARCHITECTURE.cuts:
         run_leakage(store, cut, plan.budget)
     run_defences(store, plan)

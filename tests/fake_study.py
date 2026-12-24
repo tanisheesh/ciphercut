@@ -90,4 +90,13 @@ def fill(root: Path) -> ResultStore:
     store.save("cost/plaintext", {}, {"prefix_s": prefix, "full_s": 0.006})
     guess = {"predicted_evaluate_s": 1.0, "predicted_peak_mib": 900.0}
     store.save("microbench", {}, {"cuts": {str(c): guess for c in range(1, FULL_CUT + 1)}})
+    reach = {
+        "calibration_max": 2.0,
+        "limit": 32.0,
+        "test_median": 1.0,
+        "test_max": 40.0,
+        "beyond_limit": 1,
+        "images": 10000,
+    }
+    store.save("reach", {}, {"cuts": {str(c): reach for c in range(1, FULL_CUT + 1)}})
     return store

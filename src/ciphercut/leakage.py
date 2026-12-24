@@ -28,6 +28,8 @@ from ciphercut.model import CutNet
 
 RECONSTRUCTION_ATTACKS = ("decoder", "inversion", "combined")
 BASELINE = "average_image"
+# Raise when an attack changes, so results from the older attack are measured again.
+ATTACK_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -41,7 +43,7 @@ class AttackBudget:
     evaluation_images: int = 500
 
     def as_config(self, cut: int) -> dict[str, Any]:
-        return {"cut": cut, **asdict(self)}
+        return {"cut": cut, "attack_version": ATTACK_VERSION, **asdict(self)}
 
 
 QUICK_BUDGET = AttackBudget(1, 2000, 1, 100, 32)
@@ -195,3 +197,13 @@ def depth_violations(reports: dict[int, dict[str, Any]], attack: str) -> list[in
         if after["low"] > before["high"]:
             found.append(later)
     return found
+
+
+def weaker_than_average(reports: dict[int, dict[str, Any]], attack: str) -> list[int]:
+    """Cuts where an attack loses to the average image: it failed, the cut did not protect."""
+    return [
+        cut
+        for cut, report in sorted(reports.items())
+        if report["reconstruction"][attack]["ssim"]["high"]
+        < report["reconstruction"][BASELINE]["ssim"]["mean"]
+    ]

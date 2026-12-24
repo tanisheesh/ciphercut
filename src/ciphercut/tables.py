@@ -155,6 +155,22 @@ def prediction_table(summary: dict[str, Any]) -> str:
     return table(header, rows)
 
 
+def reach_table(summary: dict[str, Any]) -> str:
+    rows = [
+        [
+            _cut_label(cut),
+            f"{r['calibration_max']:.1f}",
+            f"{r['test_median']:.1f}",
+            f"{r['test_max']:.1f}",
+            f"{r['limit']:.0f}",
+            f"{r['beyond_limit']} of {r['images']:,}",
+        ]
+        for cut, r in ((c, summary["reach"][str(c)]) for c in range(1, FULL_CUT + 1))
+    ]
+    header = ["Cut", "Largest on calibration images", "Median test image", "Largest test image"]
+    return table([*header, "Limit", "Test images beyond it"], rows)
+
+
 def flooding_table(summary: dict[str, Any]) -> str:
     rows = []
     for cut in ARCHITECTURE.cuts:

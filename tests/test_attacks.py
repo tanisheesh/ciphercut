@@ -14,6 +14,7 @@ from ciphercut.attacks.attributes import (
 )
 from ciphercut.attacks.decoder import Decoder, reconstruct, train_decoder
 from ciphercut.attacks.inversion import InversionSettings, invert, total_variation
+from ciphercut.attacks.scaling import RobustScale, channel_quartiles
 from ciphercut.metrics import psnr
 from ciphercut.model import CutNet
 
@@ -66,6 +67,40 @@ def test_a_partial_decoder_from_other_settings_is_ignored(tmp_path: Path) -> Non
     train_decoder(_halve, images, epochs=1, seed=1, batch=32, log=lines.append, resume=path)
     assert len(lines) == 1
     assert "loss" in lines[0]
+
+
+def test_decoder_survives_extreme_training_images() -> None:
+    """Regression: two images with huge activations used to flatten every reconstruction."""
+
+    def reveal(x: torch.Tensor) -> torch.Tensor:
+        result = torch.nn.functional.avg_pool2d(x, 4)
+        spike = x[:, :1, :1, :1] > 0.999
+        return torch.where(spike, result * 1e4, result)
+
+    train, held_out = smooth_images(512, 0), smooth_images(32, 1).clamp(max=0.99)
+    train[[7, 300], 0, 0, 0] = 1.0
+    decoder = train_decoder(reveal, train, epochs=4, seed=0, batch=64)
+    average = train.mean(0, keepdim=True).expand_as(held_out)
+    output = reconstruct(decoder, reveal(held_out))
+    assert psnr(output, held_out).mean() > psnr(average, held_out).mean() + 3
+
+
+def test_robust_scale_ignores_outliers_and_constant_channels() -> None:
+    activation = torch.randn(200, 2, 8, 8, generator=torch.Generator().manual_seed(0))
+    activation[:, 1] = 3.0
+    activation[0, 0] = 1e6
+    center, spread = channel_quartiles(activation)
+    assert abs(float(center[0, 0])) < 0.05
+    assert float(spread[0, 0]) == pytest.approx(1.0, abs=0.05)
+    assert (float(center[0, 1]), float(spread[0, 1])) == (3.0, 1.0)
+
+
+def test_robust_scale_rejects_wrong_shapes() -> None:
+    scale = RobustScale(4)
+    with pytest.raises(ValueError, match="another number of channels"):
+        scale.fit(torch.zeros(2, 3, 8, 8))
+    with pytest.raises(ValueError, match="expected activations"):
+        channel_quartiles(torch.zeros(3, 8))
 
 
 def test_decoder_rejects_unknown_sizes() -> None:

@@ -13,6 +13,7 @@ from torch import Tensor, nn
 
 from ciphercut.attacks.decoder import reconstruct, train_decoder
 from ciphercut.attacks.inversion import InversionSettings, invert
+from ciphercut.attacks.scaling import channel_quartiles
 from ciphercut.config import SEED
 from ciphercut.data import Split, augment, to_float
 from ciphercut.leakage import AttackBudget, score_images
@@ -52,7 +53,8 @@ class Release:
         with torch.no_grad():
             sample = model.prefix(to_float(public[:STATISTICS_IMAGES]), cut)
         self.mean = sample.mean(dim=(0, 2, 3)).view(1, -1, 1, 1)
-        self.deviation = sample.std(dim=(0, 2, 3)).view(1, -1, 1, 1)
+        # From quartiles: a few extreme images would inflate an ordinary deviation.
+        _, self.deviation = channel_quartiles(sample)
         self.mask = torch.ones_like(self.mean)
         if defence.kind == "keep":
             kept = max(1, round(sample.shape[1] * defence.strength))

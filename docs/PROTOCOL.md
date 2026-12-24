@@ -76,6 +76,23 @@ None. No image, cut or run is dropped. Failed or interrupted runs are reported.
 - **Same date.** The whole experiment runs at low process priority (`nice 10`), so that other work on the
   machine goes first. On a quiet CPU this should not change the timings.
 - **Same date.** The server's tuning in RQ4 uses all 45,000 training images, whatever the attacker's budget.
+- **2026-12-25, after the first leakage run (all five cuts) and 15 of 35 RQ4 runs.** The attack was repaired and
+  everything in RQ1 and RQ4 is measured again, at every cut.
+  - *What went wrong.* At cut 5 the decoder scored SSIM 0.110, below the average image (0.126). It had learned,
+    but the square activations give a few images values hundreds of deviations from the rest. They inflated
+    the stored variance of the decoder's first batch norm, so in evaluation it saw almost no signal. With
+    the statistics of the evaluated batch, the same decoder reached 0.53 on validation images. The first run
+    would have made cut 5 look far less leaky than it is.
+  - *Change.* Decoders and probes now scale each channel by its median and quartiles on 1,000 training images and
+    clip at 10 deviations. The choice was made on validation images in a short pilot at cut 5, where three
+    robust variants scored 0.382 to 0.384 and the old one 0.278.
+  - *RQ4.* A "channel deviation" is now estimated from quartiles, for the same reason. This makes the noise
+    smaller than in the first runs.
+  - *Added check.* The report names every attack that scores below the average image. Such an attack failed and
+    says nothing about the cut.
+  - *Record.* The first results are in commit `370b0d5`. The budget is unchanged. The fault was found by looking at
+    test scores, so the decision to repair was not blind to them.
+- **Same date.** Added a plaintext count of test images whose released values exceed the encrypted range.
 
 ---
 

@@ -14,6 +14,7 @@ from ciphercut.packing import FloatArray, Layout, LinearMap, conv_map, dense_map
 # The largest released value is mapped to this. The decrypted ciphertext has about one
 # bit of headroom, so inputs up to 16x beyond the calibration range still decode.
 RELEASE_TARGET = 1.0 / 16.0
+RELEASE_LIMIT = 1.0
 
 
 @dataclass(frozen=True)

@@ -9,6 +9,7 @@ from typing import Any
 import torch
 from torch import Tensor, nn
 
+from ciphercut.attacks.scaling import RobustScale
 from ciphercut.config import IMAGE_CHANNELS, IMAGE_SIZE
 from ciphercut.data import to_float
 from ciphercut.metrics import ssim
@@ -16,6 +17,7 @@ from ciphercut.metrics import ssim
 # Channel width of the decoder at each spatial resolution.
 WIDTHS = {4: 256, 8: 160, 16: 96, 32: 48}
 Reveal = Callable[[Tensor], Tensor]
+SCALING_IMAGES = 1000
 
 
 class Residual(nn.Module):
@@ -40,7 +42,7 @@ class Decoder(nn.Module):
         super().__init__()
         if size not in WIDTHS:
             raise ValueError(f"unsupported activation size {size}")
-        self.scale = nn.BatchNorm2d(channels)
+        self.scale = RobustScale(channels)
         layers: list[nn.Module] = [nn.Conv2d(channels, WIDTHS[size], 3, padding=1), nn.GELU()]
         while True:
             layers += [Residual(WIDTHS[size]) for _ in range(residuals)]
@@ -94,9 +96,10 @@ def train_decoder(
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
     with torch.no_grad():
-        probe = reveal(to_float(images[:2]))
+        probe = reveal(to_float(images[:SCALING_IMAGES]))
     # Channels-last roughly doubles the speed of these convolutions on a CPU.
     decoder = Decoder(probe.shape[1], probe.shape[2]).to(memory_format=torch.channels_last)
+    decoder.scale.fit(probe)
     optimiser = torch.optim.AdamW(decoder.parameters(), lr=learning_rate, weight_decay=1e-4)
     steps = epochs * -(-len(images) // batch)
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimiser, learning_rate, total_steps=steps)

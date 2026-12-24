@@ -8,10 +8,12 @@ from typing import cast
 import torch
 from torch import Tensor, nn
 
+from ciphercut.attacks.scaling import RobustScale
 from ciphercut.data import to_float
 
 BORDER = 4
 QUARTILES = 4
+SCALING_IMAGES = 1000
 
 
 def border_brightness(images: Tensor) -> Tensor:
@@ -38,8 +40,8 @@ class Probe(nn.Module):
 
     def __init__(self, channels: int, size: int, classes: int, width: int = 64) -> None:
         super().__init__()
+        self.scale = RobustScale(channels)
         self.body = nn.Sequential(
-            nn.BatchNorm2d(channels),
             nn.Conv2d(channels, width, 3, padding=1),
             nn.GELU(),
             nn.MaxPool2d(2),
@@ -51,7 +53,7 @@ class Probe(nn.Module):
         )
 
     def forward(self, activation: Tensor) -> Tensor:
-        return cast(Tensor, self.body(activation))
+        return cast(Tensor, self.body(self.scale(activation)))
 
 
 def train_probe(
@@ -68,8 +70,9 @@ def train_probe(
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
     with torch.no_grad():
-        shape = reveal(to_float(images[:2])).shape
-    probe = Probe(shape[1], shape[2], classes)
+        sample = reveal(to_float(images[:SCALING_IMAGES]))
+    probe = Probe(sample.shape[1], sample.shape[2], classes)
+    probe.scale.fit(sample)
     optimiser = torch.optim.AdamW(probe.parameters(), lr=2e-3, weight_decay=1e-3)
     steps = epochs * -(-len(images) // batch)
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimiser, 2e-3, total_steps=steps)

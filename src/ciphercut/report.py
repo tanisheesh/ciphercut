@@ -33,6 +33,8 @@ def _figure(name: str, caption: str) -> str:
 def render(summary: dict[str, Any], environment: dict[str, Any], gallery: bool) -> str:
     rises = summary["leakage"]["rises_with_depth"]
     flagged = "; ".join(f"{name} at cut {cuts}" for name, cuts in rises.items() if cuts)
+    lost = summary["leakage"]["below_average_image"]
+    failed = "; ".join(f"{name} at cut {cuts}" for name, cuts in lost.items() if cuts)
     machine = (
         f"Machine: {environment['cpu']}, {environment['threads']} threads, "
         f"{environment['memory_mib']:,} MiB visible to WSL. OpenFHE {environment['openfhe']}, "
@@ -45,6 +47,7 @@ def render(summary: dict[str, Any], environment: dict[str, Any], gallery: bool) 
         + (flagged or "none")
         + ". The worst case at a cut includes every deeper cut, because the server can compute "
         "later activations from an earlier one.",
+        f"Attacks that did worse than the average image, so failed: {failed or 'none'}.",
     ]
     if gallery:
         leakage.append(_figure("gallery", "Reconstructions by the combined attack"))
@@ -66,6 +69,13 @@ def render(summary: dict[str, Any], environment: dict[str, Any], gallery: bool) 
             "Online time is encryption, server evaluation and decryption for one image. Encoding "
             "the weights is a one-off server cost. Network time is modelled for 100 Mbit/s and a "
             "40 ms round trip, without the key upload.",
+        ),
+        _section(
+            "Images outside the encrypted range",
+            "The square activation gives a few images very large values. The output scale is set "
+            "on 2,000 training images and leaves room for values 16 times larger. Beyond that a "
+            "decrypted value can be wrong. Counted in plaintext over the whole test split.",
+            tables.reach_table(summary),
         ),
         _section("Predicted against measured", tables.prediction_table(summary)),
         _section("Price of noise flooding", tables.flooding_table(summary)),
