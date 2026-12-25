@@ -24,6 +24,7 @@ ATTACK_STYLE = {
     "decoder": ("Trained decoder", ORANGE),
     "inversion": ("Optimisation only", AQUA),
 }
+SECOND_TICKS = (0.2, 0.5, 1, 2, 5, 10)
 BLOCK_LABELS = [f"cut {cut}" for cut in ARCHITECTURE.cuts]
 
 
@@ -66,10 +67,11 @@ def combined_curve(summary: dict[str, Any], path: Path) -> Path:
     full = summary["cost"][str(FULL_CUT)]["online_s"]
     axes.scatter([full], [0], s=80, marker="s", color=ORANGE, edgecolor=SURFACE, zorder=3)
     axes.annotate(
-        "full encryption\n(no activation revealed)",
+        "full encryption (no activation revealed)",
         (full, 0),
-        (-8, 10),
+        (-10, 0),
         ha="right",
+        va="center",
         textcoords="offset points",
         color=INK,
     )
@@ -84,6 +86,8 @@ def combined_curve(summary: dict[str, Any], path: Path) -> Path:
         color=MUTED,
     )
     axes.set_xscale("log")
+    axes.set_xticks(SECOND_TICKS, [f"{tick:g}" for tick in SECOND_TICKS])
+    axes.minorticks_off()
     axes.set_ylim(-0.03, 1.05)
     _style(
         axes,
@@ -130,7 +134,7 @@ def attack_curves(summary: dict[str, Any], path: Path) -> Path:
     )
     axes.set_xticks(x, BLOCK_LABELS)
     axes.set_ylim(0, 1.02)
-    axes.legend(frameon=False, labelcolor=INK, loc="lower left")
+    axes.legend(frameon=False, labelcolor=INK, loc="lower left", bbox_to_anchor=(0, 0.14))
     _style(
         axes,
         "Last encrypted block",
