@@ -18,6 +18,8 @@ First version, not released yet.
 - `ciphercut experiment`: the whole study, resumable after an interruption
 - `ciphercut report`: tables and figures rebuilt from the saved results
 - Noise and channel-reduction defences, tested against an attacker that adapts to them
+- A count of test images whose values leave the encrypted range
+- The saving over full encryption within each round, next to the pooled one
 
 ### 🔒 Security
 - Noise flooding is on whenever a decrypted value goes back to the server
