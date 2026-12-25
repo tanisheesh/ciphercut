@@ -54,6 +54,7 @@ flowchart LR
   model --> leakage
   attacks --> leakage
   leakage --> defences
+  model --> reach --> study
   cost --> study
   leakage --> study
   defences --> study
@@ -68,10 +69,11 @@ flowchart LR
 | `ckks.py` | The only module that calls OpenFHE: parameters, keys, linear maps, squaring |
 | `folding.py` | Folds batch norm and activation gains into convolutions |
 | `prefix.py` | Runs one cut, times each layer, checks the tolerance |
-| `attacks/` | Trained decoder, optimisation-based inversion, attribute probes |
+| `attacks/` | Trained decoder, optimisation-based inversion, attribute probes, outlier-proof scaling |
 | `leakage.py` | Runs the attacks at a cut and picks the worst case |
 | `defences.py` | RQ4: noise and fewer channels, with a retrained attacker |
-| `study.py` | Resumable units of work and their order |
+| `reach.py` | Counts test images whose released values exceed the encrypted range |
+| `study.py` | Resumable units of work and their order. Decoder training also resumes after each epoch |
 | `summary.py`, `tables.py`, `figures.py`, `report.py` | Saved results to documents |
 | `guard.py` | Peak memory and a clean stop before memory runs out |
 
@@ -106,6 +108,7 @@ question is one cut point and not a set of layers.
    is the power of two with the fewest weighted rotations.
 4. **Output scaling.** The last block also multiplies by a public constant, so that the largest calibration
    value becomes 1/16. The final modulus leaves about one bit of headroom, and values beyond it would wrap.
+   `reach.py` counts how many test images go that far.
 5. **Parameters.** Depth is exactly what the cut needs. OpenFHE picks the ring for 128-bit security.
    ciphercut picks the smallest ring any valid digit count allows, then the fewest digits.
 6. **Rotation keys** are generated at the level where they are first used, which makes them smaller.

@@ -11,7 +11,7 @@ Follow these rules on every file you create or modify in **ciphercut**.
 - **Layers, lowest first.** A module may import from the ones above it in this list, never below:
   - `config`, `guard`, `metrics`, `packing`, `results`: no model or encryption knowledge.
   - `data`, `model`, `training`, `folding`, `ckks`, `prefix`: the network and its encrypted form.
-  - `attacks/`, `leakage`, `defences`, `cost`, `microbench`: one measurement each.
+  - `attacks/`, `leakage`, `defences`, `cost`, `reach`, `microbench`: one measurement each.
   - `study`, `choose`, `summary`, `tables`, `figures`, `report`, `cli`: orchestration and output.
 - **OpenFHE is imported only in `ckks.py`** (and in tests). Do not write cryptography here.
 

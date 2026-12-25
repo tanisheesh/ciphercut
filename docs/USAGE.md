@@ -65,7 +65,8 @@ uv run ciphercut experiment
 uv run ciphercut report
 ```
 
-`experiment` saves each unit of work as it finishes. If it stops, run it again and it continues.
+`experiment` saves each unit of work as it finishes, and decoder training after each epoch. If it stops, run
+it again and it continues.
 
 ---
 
@@ -93,7 +94,7 @@ uv run ciphercut report
 
 Each JSON file in `results/` has `config`, `environment` (versions, CPU, memory, load, seed, commit) and
 `data`. Names are `leakage/cutK`, `cost/cutK_MODE_roundN`, `defence/cutK_NAME`, `model/NAME`,
-`microbench` and `cost/plaintext`.
+`microbench`, `reach` and `cost/plaintext`.
 
 ---
 

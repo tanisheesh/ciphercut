@@ -117,6 +117,22 @@ glibc 2.39.
 
 ---
 
+## ADR-10 — Scale activations by quartiles in the attacks
+
+**Context:** Square activations give a few images values hundreds of deviations from the rest. A decoder that
+starts with batch norm learns a distorted variance from them, and at cut 5 it scored below the average image.
+
+**Decision:** Decoders and probes scale each channel by its median and quartiles, then clip at 10 deviations.
+The report names any attack that scores below the average image.
+
+**Alternatives:** A wider clip (30 deviations) and an `asinh` scale did equally well on validation images.
+Clipping at 10 is the simplest to explain. [PROTOCOL.md](PROTOCOL.md) has the numbers and the effect on the
+earlier runs.
+
+**Revisit when:** the network uses an activation with bounded output.
+
+---
+
 ## Deferred
 
 | Item | Why | When to add it |
