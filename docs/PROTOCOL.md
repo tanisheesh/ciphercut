@@ -93,6 +93,9 @@ None. No image, cut or run is dropped. Failed or interrupted runs are reported.
   - *Record.* The first results are in commit `370b0d5`. The budget is unchanged. The fault was found by looking at
     test scores, so the decision to repair was not blind to them.
 - **Same date.** Added a plaintext count of test images whose released values exceed the encrypted range.
+- **2026-12-26, after the cost results.** The report also gives the saving over full encryption within each round.
+  Full encryption was about twice as slow in round 1 as in round 2, so the pooled ratio alone would overstate how
+  sure the saving is. No run was dropped.
 
 ---
 

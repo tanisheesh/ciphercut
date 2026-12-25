@@ -209,6 +209,18 @@ def choice_table(summary: dict[str, Any]) -> str:
     return table(["SSIM limit", "Cheapest cut", "Online s", "Faster than full encryption"], rows)
 
 
+def savings_table(summary: dict[str, Any]) -> str:
+    rows = [
+        [
+            str(row["cut"]),
+            f"{row['speedup']:.1f}x",
+            ", ".join(f"{ratio:.2f}x" for ratio in row["by_round"]),
+        ]
+        for row in summary["savings"]
+    ]
+    return table(["Cut", "Faster than full encryption, pooled", "Within each round"], rows)
+
+
 def defence_table(summary: dict[str, Any]) -> str:
     rows = [
         [

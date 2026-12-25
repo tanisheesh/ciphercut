@@ -75,7 +75,12 @@ def _cost(args: argparse.Namespace) -> int:
 
 def _choose(args: argparse.Namespace) -> int:
     from ciphercut.choose import choose_cut
-    from ciphercut.summary import cut_points, summarise_cost, summarise_leakage
+    from ciphercut.summary import (
+        cut_points,
+        savings_by_round,
+        summarise_cost,
+        summarise_leakage,
+    )
 
     store = ResultStore(args.results)
     costs = {cut: summarise_cost(store, cut, DecryptionMode.FLOODING) for cut in ARCHITECTURE.cuts}
@@ -86,10 +91,11 @@ def _choose(args: argparse.Namespace) -> int:
         print(f"full encryption: {chosen.seconds:.2f} s per image")
         print(f"No measured cut both stays under SSIM {args.max_leakage:g} and costs less.")
     else:
-        full = costs[FULL_CUT]["online_s"]
+        saving = next(row for row in savings_by_round(costs) if row["cut"] == chosen.cut)
+        low, high = min(saving["by_round"]), max(saving["by_round"])
         print(
-            f"cut {chosen.cut}: {chosen.seconds:.2f} s per image, "
-            f"{full / chosen.seconds:.1f}x faster than full encryption"
+            f"cut {chosen.cut}: {chosen.seconds:.2f} s per image, {saving['speedup']:.1f}x faster "
+            f"than full encryption ({low:.1f}x to {high:.1f}x by round)"
         )
         print(f"upper end of the worst attack's 95% interval: SSIM {chosen.leakage:.3f}")
     print(NOTE)

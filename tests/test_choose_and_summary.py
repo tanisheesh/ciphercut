@@ -10,7 +10,7 @@ from ciphercut.leakage import depth_violations, worst_case
 from ciphercut.report import author_footer, write_report
 from ciphercut.results import MissingResultError, ResultStore
 from ciphercut.study import FULL_CUT, StudyPlan
-from ciphercut.summary import build_summary, summarise_cost
+from ciphercut.summary import build_summary, savings_by_round, summarise_cost
 from ciphercut.tables import table
 from tests.fake_study import fill, leakage_report
 
@@ -61,6 +61,26 @@ def test_summary_joins_every_stage(tmp_path: Path) -> None:
     assert by_limit[0.3]["cut"] == 5
     earliest = {row["limit"]: row for row in summary["defences"]["earliest"]}
     assert earliest[0.8]["undefended_cut"] == earliest[0.8]["defended_cut"] == 1
+
+
+def test_savings_show_a_slow_round() -> None:
+    costs = {cut: {"online_s": 5.0, "round_online_s": [5.0, 5.0, 5.0]} for cut in range(1, 6)}
+    costs[FULL_CUT] = {"online_s": 6.0, "round_online_s": [15.0, 6.0, 5.5]}
+    row = savings_by_round(costs)[4]
+    assert row["cut"] == 5
+    assert row["speedup"] == pytest.approx(1.2)
+    assert row["by_round"] == pytest.approx([3.0, 1.2, 1.1])
+
+
+def test_savings_compare_only_rounds_that_both_have() -> None:
+    costs = {cut: {"online_s": 2.0, "round_online_s": [2.0]} for cut in range(1, 6)}
+    costs[FULL_CUT] = {"online_s": 4.0, "round_online_s": [4.0, 9.0]}
+    assert savings_by_round(costs)[0]["by_round"] == [2.0]
+
+
+def test_savings_need_full_encryption() -> None:
+    with pytest.raises(KeyError):
+        savings_by_round({cut: {"online_s": 1.0, "round_online_s": [1.0]} for cut in range(1, 6)})
 
 
 def test_missing_cost_is_reported(tmp_path: Path) -> None:

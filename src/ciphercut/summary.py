@@ -54,6 +54,7 @@ def summarise_cost(store: ResultStore, cut: int, mode: DecryptionMode) -> dict[s
         "online_s": median(online),
         "online_low_s": spread[0],
         "online_high_s": spread[2],
+        "round_online_s": [median(run["online_s"] for run in r["runs"]) for r in rounds],
         "client_s": client,
         "encode_s": median(run["encode_s"] for run in runs),
         "keygen_s": median(r["setup"]["keygen_s"] for r in rounds),
@@ -113,6 +114,26 @@ def choose_table(points: list[CutPoint]) -> list[dict[str, Any]]:
     return rows
 
 
+def savings_by_round(costs: dict[int, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Speed-up over full encryption, pooled and within each round.
+
+    Rounds ran at different times on a laptop, so one slow round can move the pooled ratio.
+    """
+    full = costs[FULL_CUT]
+    rows = []
+    for cut in ARCHITECTURE.cuts:
+        cost = costs[cut]
+        pairs = zip(full["round_online_s"], cost["round_online_s"], strict=False)
+        rows.append(
+            {
+                "cut": cut,
+                "speedup": full["online_s"] / cost["online_s"],
+                "by_round": [whole / part for whole, part in pairs],
+            }
+        )
+    return rows
+
+
 def summarise_defences(store: ResultStore, plan: StudyPlan, base_accuracy: float) -> dict[str, Any]:
     """RQ4: for each limit, the earliest cut that meets it with and without a defence."""
     rows = []
@@ -158,7 +179,8 @@ def build_summary(store: ResultStore, plan: StudyPlan) -> dict[str, Any]:
         c: summarise_cost(store, c, DecryptionMode.STANDARD) for c in (*ARCHITECTURE.cuts, FULL_CUT)
     }
     leakage = summarise_leakage(store)
-    points = cut_points(leakage, {**flooding, FULL_CUT: standard[FULL_CUT]})
+    compared = {**flooding, FULL_CUT: standard[FULL_CUT]}
+    points = cut_points(leakage, compared)
     models = {name: store.load(f"model/{name}") for name in ("polynomial", "relu")}
     accuracy = models["polynomial"]["test_accuracy"]
     return {
@@ -167,11 +189,12 @@ def build_summary(store: ResultStore, plan: StudyPlan) -> dict[str, Any]:
             for name, m in models.items()
         },
         "leakage": leakage,
-        "cost": {str(c): row for c, row in {**flooding, FULL_CUT: standard[FULL_CUT]}.items()},
+        "cost": {str(c): row for c, row in compared.items()},
         "cost_without_flooding": {str(c): row for c, row in standard.items() if c != FULL_CUT},
         "plaintext": store.load("cost/plaintext"),
         "predictions": store.load("microbench"),
         "reach": store.load("reach")["cuts"],
         "choices": choose_table(points),
+        "savings": savings_by_round(compared),
         "defences": summarise_defences(store, plan, accuracy),
     }

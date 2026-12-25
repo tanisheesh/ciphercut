@@ -79,7 +79,13 @@ def render(summary: dict[str, Any], environment: dict[str, Any], gallery: bool) 
         ),
         _section("Predicted against measured", tables.prediction_table(summary)),
         _section("Price of noise flooding", tables.flooding_table(summary)),
-        _section("RQ3: cheapest cut under a limit", tables.choice_table(summary)),
+        _section(
+            "RQ3: cheapest cut under a limit",
+            tables.choice_table(summary),
+            "Timings differ between rounds, so the pooled saving can mislead. The ratio of the "
+            "medians within each round shows how stable it is.",
+            tables.savings_table(summary),
+        ),
         _section(
             "RQ4: noise and fewer channels",
             _figure("defences", "Leakage by cut for each defence"),
