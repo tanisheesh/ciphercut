@@ -43,7 +43,7 @@ export default function HomePage() {
       <section aria-label="Try each cut" className="pb-14 sm:pb-20">
         <CutExplorer />
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="#install">Run it yourself</ButtonLink>
+          <ButtonLink href="#reproduce">Reproduce the results</ButtonLink>
           <ButtonLink href={REPO_URL} variant="secondary">
             Source on GitHub
           </ButtonLink>
@@ -113,20 +113,20 @@ export default function HomePage() {
       </Section>
 
       <Section
-        id="install"
-        title="How do I run it?"
-        intro={
-          <>
-            You need 64-bit Linux with glibc 2.39, such as Ubuntu 24.04, also under WSL 2, and{" "}
-            <TextLink href="https://docs.astral.sh/uv/">uv</TextLink>. The last command reads the
-            saved results and prints the cheapest cut whose similarity stays under 0.6.
-          </>
-        }
+        id="reproduce"
+        title="How can I reproduce the results?"
+        intro="ciphercut is a research project, not a product. To see what it found, the demo at the top of this page is enough. The steps below are for people who want to check the numbers themselves."
       >
+        <p className={`mb-6 ${PARAGRAPH}`}>
+          You need 64-bit Linux with glibc 2.39, such as Ubuntu 24.04, and{" "}
+          <TextLink href="https://docs.astral.sh/uv/">uv</TextLink>. On Windows, use Ubuntu 24.04
+          under WSL 2.
+        </p>
         <TerminalBlock label="Install and query the results" commands={INSTALL_COMMANDS} />
         <p className={`mt-6 ${PARAGRAPH}`}>
-          The <TextLink href={docUrl("docs/USAGE.md")}>usage guide</TextLink> explains how to repeat
-          the whole study.
+          The last command only reads the saved results. It prints the cheapest cut whose similarity
+          stays under 0.6. To train the network and run the encryption and the attacks again, follow
+          the <TextLink href={docUrl("docs/USAGE.md")}>usage guide</TextLink>.
         </p>
       </Section>
     </main>

@@ -16,8 +16,8 @@ export function SiteHeader() {
           <Link href="/#results" className={`${LINK} max-sm:hidden`}>
             Results
           </Link>
-          <Link href="/#install" className={`${LINK} max-sm:hidden`}>
-            Install
+          <Link href="/#reproduce" className={`${LINK} max-sm:hidden`}>
+            Reproduce
           </Link>
           <a href={docUrl("docs/paper/draft.md")} className={LINK}>
             Paper draft
