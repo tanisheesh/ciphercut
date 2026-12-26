@@ -62,6 +62,22 @@ uv run pytest            # everything, including small OpenFHE runs
 uv run pytest -m fhe     # only the OpenFHE smoke tests
 ```
 
+For the website you need Node.js 24 and [pnpm](https://pnpm.io). It also runs on Windows and macOS. In `web/`:
+
+```bash
+pnpm install
+pnpm exec playwright install chromium   # once, for the browser tests
+pnpm lint && pnpm format:check && pnpm typecheck
+pnpm build && pnpm test && pnpm test:e2e
+```
+
+`pnpm dev` starts it at `http://localhost:3000`. Two optional variables are explained in `web/.env.example`. After
+`ciphercut report` has changed the results, update the website's copy from the root of the repository:
+
+```bash
+uv run python web/scripts/export_data.py
+```
+
 ---
 
 ## 5. Troubleshooting

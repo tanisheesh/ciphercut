@@ -52,7 +52,8 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF", "PT"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "web/scripts"]
+exclude = ["^web/node_modules/"]
 
 [[tool.mypy.overrides]]
 module = ["openfhe.*", "torchvision.*", "skimage.*"]

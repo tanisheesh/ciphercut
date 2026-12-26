@@ -69,11 +69,12 @@ run in one process, so there is no network protocol, authentication, or protecti
 ### In Scope
 
 - Source code and build/workflow configuration in this repository
+- The website at [ciphercut.tanisheesh.in](https://ciphercut.tanisheesh.in)
 - CKKS parameter choices, noise flooding, and key handling in `src/ciphercut/ckks.py`
 
 ### Out of Scope
 
-- Vulnerabilities solely in upstream projects (OpenFHE, PyTorch) — report those to the project
+- Vulnerabilities solely in upstream projects (OpenFHE, PyTorch) or hosting (GitHub, Vercel) — report those to them
 - Stronger reconstruction attacks. They are welcome as normal issues, because the published numbers are lower bounds
 - Social engineering, phishing, or physical attacks
 - Unverified scanner output without a concrete, demonstrated exploit or impact

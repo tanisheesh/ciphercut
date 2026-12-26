@@ -1,0 +1,72 @@
+{
+  "cuts": [
+    {
+      "cut": 1,
+      "ssim": 0.9999727714061737,
+      "seconds": 0.20979677399964203,
+      "peakMib": 892.40625,
+      "relativeError": 0.0020620536948390044,
+      "checkedImages": 12
+    },
+    {
+      "cut": 2,
+      "ssim": 0.9990925681591034,
+      "seconds": 0.4674768100062465,
+      "peakMib": 1150.15234375,
+      "relativeError": 0.0014533362616469718,
+      "checkedImages": 12
+    },
+    {
+      "cut": 3,
+      "ssim": 0.9844423059225083,
+      "seconds": 2.4640451280042726,
+      "peakMib": 1438.0703125,
+      "relativeError": 0.0016749814302769925,
+      "checkedImages": 12
+    },
+    {
+      "cut": 4,
+      "ssim": 0.8952476737946272,
+      "seconds": 5.207331807475384,
+      "peakMib": 2194.80078125,
+      "relativeError": 0.0017626890202677241,
+      "checkedImages": 12
+    },
+    {
+      "cut": 5,
+      "ssim": 0.5532486936673522,
+      "seconds": 8.666435710003952,
+      "peakMib": 4046.6171875,
+      "relativeError": 0.00364410374856738,
+      "checkedImages": 12
+    }
+  ],
+  "full": {
+    "seconds": 11.315347713456504,
+    "peakMib": 3217.62109375,
+    "relativeError": 6.208066357068702e-07,
+    "checkedImages": 12
+  },
+  "averageImageSsim": 0.12562436611764133,
+  "scoredImages": 500,
+  "deepestCutSpeedups": [
+    2.062025327766759,
+    1.1168898767579913,
+    1.0745938535563162
+  ],
+  "plainPrefixSeconds": 0.0006608634998883645,
+  "accuracy": {
+    "polynomial": 0.8205,
+    "relu": 0.8537
+  },
+  "noise": {
+    "cut": 4,
+    "ssim": 0.775803160071373,
+    "ssimWithout": 0.8952476737946272,
+    "accuracy": 0.8018
+  },
+  "beyondRange": {
+    "images": 1,
+    "of": 10000
+  }
+}

@@ -1,0 +1,63 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  ENCRYPTION_FACTOR,
+  INSTALL_COMMANDS,
+  LIMITS,
+  NOISE,
+  OPTIONS,
+  SPEEDUP,
+} from "@/data/content";
+import { formatSeconds, formatSsim } from "@/lib/format";
+
+const read = (path: string) =>
+  readFileSync(resolve(process.cwd(), "..", path), "utf8").replaceAll("\r\n", "\n");
+
+const resultsDoc = read("docs/RESULTS.md");
+
+function comparisonRow(option: string): string[] {
+  const row = resultsDoc.split("\n").find((line) => line.startsWith(`| ${option} |`)) ?? "";
+  return row.split("|").map((cell) => cell.trim());
+}
+
+describe("the numbers on the page", () => {
+  it.each(OPTIONS)("match docs/RESULTS.md for $blocks", ({ id, ssim, seconds }) => {
+    const name = id === "all" ? "Full encryption (measured)" : `Encrypted prefix, cut ${id}`;
+    const [, , , time, worst] = comparisonRow(name);
+    expect(time).toBe(formatSeconds(seconds));
+    expect(worst).toBe(ssim === null ? "none revealed" : formatSsim(ssim));
+  });
+
+  it("match the saving within each round", () => {
+    const section = resultsDoc.split("Within each round")[1] ?? "";
+    const row = section.split("\n").find((line) => line.startsWith("| 5 |")) ?? "";
+    const rounds = [...(row.split("|")[3] ?? "").matchAll(/([\d.]+)x/g)].map((m) => Number(m[1]));
+    expect(rounds).toHaveLength(3);
+    expect(Number(SPEEDUP.lowest)).toBeCloseTo(Math.min(...rounds), 1);
+    expect(Number(SPEEDUP.highest)).toBeCloseTo(Math.max(...rounds), 1);
+  });
+
+  it("match the full-budget check of the noise defence", () => {
+    const row = resultsDoc.split("\n").find((line) => /^\| 4 \| noise_0.5 \| 0/.test(line)) ?? "";
+    expect(row).toContain(`| ${NOISE.ssim} [`);
+    expect(row).toContain(`| ${NOISE.ssimWithout} [`);
+  });
+
+  it("match the paper draft", () => {
+    expect(read("docs/paper/draft.md")).toContain(`about ${ENCRYPTION_FACTOR},000 times`);
+    expect(LIMITS.join(" ")).toContain("82.05%");
+  });
+});
+
+it("has a picture for every cut", () => {
+  for (const { id, picture } of OPTIONS) {
+    if (id === "all") expect(picture).toBeNull();
+    else expect(existsSync(resolve(process.cwd(), `public${picture}`))).toBe(true);
+  }
+});
+
+it("shows install commands that the docs also have", () => {
+  const docs = read("docs/SETUP.md") + read("docs/USAGE.md");
+  for (const command of INSTALL_COMMANDS) expect(docs).toContain(command);
+});
