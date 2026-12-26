@@ -298,23 +298,48 @@ next to every reconstruction score.
 
 ---
 
+## Use of AI
+
+The code, the experiments and the text of this paper were produced largely by an AI coding assistant (Claude
+Code), working under the author's direction. The author is responsible for the content.
+
+---
+
+## Code and data
+
+The code, every saved measurement and the scripts that rebuild the tables and figures are at
+[github.com/tanisheesh/ciphercut](https://github.com/tanisheesh/ciphercut) under GPL-3.0.
+
+---
+
 ## References
 
-1. Zhang et al. C2PI. [arXiv 2304.13266](https://arxiv.org/abs/2304.13266), 2023.
-2. Ryffel et al. [arXiv 1905.10214](https://arxiv.org/abs/1905.10214), 2019. *Read up to Section 4.*
-3. Li et al. [arXiv 2608.01148](https://arxiv.org/abs/2608.01148), 2026. *Abstract, threat model and problem
+1. Y. Zhang, D. Chen, S. Kundu, H. Liu, R. Peng and P. A. Beerel. C2PI: An Efficient Crypto-Clear Two-Party Neural
+   Network Private Inference. [arXiv 2304.13266](https://arxiv.org/abs/2304.13266), 2023.
+2. T. Ryffel, E. Dufour-Sans, R. Gay, F. Bach and D. Pointcheval. Partially Encrypted Machine Learning using
+   Functional Encryption. [arXiv 1905.10214](https://arxiv.org/abs/1905.10214), 2019. *Read up to Section 4.*
+3. Y. Li, P. Zhang and M. H. Au. Latency-Optimal Adaptive Split Inference for Privacy-Preserving Cloud-Edge-End
+   Collaboration. [arXiv 2608.01148](https://arxiv.org/abs/2608.01148), 2026. *Abstract, threat model and problem
    formulation read.*
-4. CURE. [arXiv 2407.08977](https://arxiv.org/abs/2407.08977). *Abstract and threat model read.*
-5. Safhire. [arXiv 2509.01253](https://arxiv.org/abs/2509.01253). *Abstract and threat model read.*
-6. He, Zhang and Lee. Model inversion attacks against collaborative inference. ACSAC, 2019. *Not read; cited
-   through [1].*
-7. SIMBA. [ECCV 2024](https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/9762_ECCV_2024_paper.php).
-   *Sections 1 and 2 read.*
-8. Orion. [arXiv 2311.03470](https://arxiv.org/abs/2311.03470).
-9. Lee et al. [ePrint 2021/1688](https://eprint.iacr.org/2021/1688). *Abstract only.*
-10. OpenFHE. [github.com/openfheorg/openfhe-development](https://github.com/openfheorg/openfhe-development).
-11. Li and Micciancio. [ePrint 2020/1533](https://eprint.iacr.org/2020/1533). *Abstract only.*
-12. Li et al. [ePrint 2022/816](https://eprint.iacr.org/2022/816). *Abstract only.*
+4. H. I. Kanpak, A. Shabbir, E. Genç, A. Küpçü and S. Sav. CURE: Privacy-Preserving Split Learning Done Right.
+   [arXiv 2407.08977](https://arxiv.org/abs/2407.08977), 2024. *Abstract and threat model read.*
+5. S. Biswas et al. Practical and Private Hybrid ML Inference with Fully Homomorphic Encryption (Safhire).
+   [arXiv 2509.01253](https://arxiv.org/abs/2509.01253), 2025. *Abstract and threat model read.*
+6. Z. He, T. Zhang and R. B. Lee. Model inversion attacks against collaborative inference. ACSAC, 2019.
+   [doi:10.1145/3359789.3359824](https://doi.org/10.1145/3359789.3359824). *Not read; cited through [1].*
+7. A. Singh et al. SIMBA: Split Inference - Mechanisms, Benchmarks and Attacks. ECCV, 2024.
+   [doi:10.1007/978-3-031-73116-7_13](https://doi.org/10.1007/978-3-031-73116-7_13). *Sections 1 and 2 read.*
+8. A. Ebel, K. Garimella and B. Reagen. Orion: A Fully Homomorphic Encryption Framework for Deep Learning.
+   [arXiv 2311.03470](https://arxiv.org/abs/2311.03470), 2023.
+9. E. Lee et al. Low-Complexity Deep Convolutional Neural Networks on Fully Homomorphic Encryption Using Multiplexed
+   Parallel Convolutions. [ePrint 2021/1688](https://eprint.iacr.org/2021/1688), 2021. *Abstract only.*
+10. A. Al Badawi et al. OpenFHE: Open-Source Fully Homomorphic Encryption Library.
+    [ePrint 2022/915](https://eprint.iacr.org/2022/915), 2022. *Not read; we used the
+    [software](https://github.com/openfheorg/openfhe-development).*
+11. B. Li and D. Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers.
+    [ePrint 2020/1533](https://eprint.iacr.org/2020/1533), 2020. *Abstract only.*
+12. B. Li, D. Micciancio, M. Schultz and J. Sorrell. Securing Approximate Homomorphic Encryption Using Differential
+    Privacy. [ePrint 2022/816](https://eprint.iacr.org/2022/816), 2022. *Abstract only.*
 
 ---
 

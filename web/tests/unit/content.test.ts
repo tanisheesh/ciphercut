@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ENCRYPTION_FACTOR, LIMITS, NOISE, OPTIONS, SPEEDUP } from "@/data/content";
+import { PAPER } from "@/data/paper";
 import { formatSeconds, formatSsim } from "@/lib/format";
 import { RELEASE_VERSION } from "@/lib/site";
 
@@ -55,4 +56,10 @@ it("offers the version that the tool, the citation and the changelog name", () =
   expect(read("pyproject.toml")).toContain(`\nversion = "${RELEASE_VERSION}"\n`);
   expect(read("CITATION.cff")).toContain(`\nversion: "${RELEASE_VERSION}"\n`);
   expect(read("CHANGELOG.md")).toContain(`## [${RELEASE_VERSION}] - `);
+});
+
+it("shows the title and the abstract of the paper itself", () => {
+  const draft = read("docs/paper/draft.md").replaceAll(/\s+/g, " ");
+  expect(draft).toContain(`# ${PAPER.title} `);
+  expect(draft).toContain(`**Abstract.** ${PAPER.abstract} `);
 });

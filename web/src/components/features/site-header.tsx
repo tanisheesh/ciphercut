@@ -19,9 +19,9 @@ export function SiteHeader() {
           <Link href="/#release" className={`${LINK} max-sm:hidden`}>
             Release
           </Link>
-          <a href={docUrl("docs/paper/draft.md")} className={LINK}>
-            Paper draft
-          </a>
+          <Link href="/paper" className={LINK}>
+            Paper
+          </Link>
           <a href={REPO_URL} className={LINK}>
             GitHub
           </a>

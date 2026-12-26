@@ -112,7 +112,7 @@ export default function HomePage() {
           ))}
         </ul>
         <p className={`mt-6 ${PARAGRAPH}`}>
-          The <TextLink href={docUrl("docs/paper/draft.md")}>paper draft</TextLink> and the{" "}
+          The <TextLink href="/paper">paper</TextLink> and the{" "}
           <TextLink href={docUrl("docs/research/PRIOR_ART.md")}>prior-art check</TextLink> go into
           detail.
         </p>

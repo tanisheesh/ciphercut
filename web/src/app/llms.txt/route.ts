@@ -35,6 +35,7 @@ The cut after block 5 was ${SPEEDUP.lowest} to ${SPEEDUP.highest} times faster t
 ## Pages
 
 - [Home](${SITE_URL}/): interactive comparison of the cuts, results, method and limits
+- [Paper](${SITE_URL}/paper): preprint with abstract, PDF, DOI and citation
 - [API Docs](${SITE_URL}/api-docs): the health endpoint of this website
 - [Privacy Policy](${SITE_URL}/privacy): what the website processes
 - [Terms of Use](${SITE_URL}/terms): terms and licence
