@@ -89,7 +89,11 @@ def render(summary: dict[str, Any], environment: dict[str, Any], gallery: bool) 
         _section(
             "RQ4: noise and fewer channels",
             _figure("defences", "Leakage by cut for each defence"),
+            "The attacker here is weaker than in RQ1: fewer training images, epochs and steps.",
             tables.earliest_table(summary),
+            "The two cases that decide this table were repeated with RQ1's full attack budget. "
+            "Worst SSIM:",
+            tables.check_table(summary),
             tables.defence_table(summary),
         ),
     ]

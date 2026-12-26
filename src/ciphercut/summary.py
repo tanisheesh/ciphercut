@@ -16,7 +16,7 @@ from ciphercut.leakage import (
     worst_case,
 )
 from ciphercut.results import MissingResultError, ResultStore
-from ciphercut.study import FULL_CUT, StudyPlan, cost_name
+from ciphercut.study import FULL_CUT, StudyPlan, cost_name, defence_name
 
 LEAKAGE_LIMITS = (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3)
 # RQ4 calls accuracy "the same" when it is within this many points of the undefended model.
@@ -134,21 +134,46 @@ def savings_by_round(costs: dict[int, dict[str, Any]]) -> list[dict[str, Any]]:
     return rows
 
 
+def strongest(attacks: dict[str, Any]) -> tuple[str, dict[str, float]]:
+    name = max(attacks, key=lambda attack: attacks[attack]["ssim"]["mean"])
+    return name, attacks[name]["ssim"]
+
+
+def full_budget_checks(
+    store: ResultStore, plan: StudyPlan, leakage: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """The deciding RQ4 cases under the smaller and the full attack budget."""
+    rows = []
+    for cut, defence in plan.full_budget_checks:
+        small = store.load(defence_name(cut, defence))
+        full = store.load(defence_name(cut, defence, full_budget=True))
+        rows.append(
+            {
+                "cut": cut,
+                "defence": defence.name,
+                "small_budget": strongest(small["reconstruction"])[1],
+                "full_budget": strongest(full["reconstruction"])[1],
+                "attack": strongest(full["reconstruction"])[0],
+                "undefended": leakage["cuts"][str(cut)]["worst"],
+            }
+        )
+    return rows
+
+
 def summarise_defences(store: ResultStore, plan: StudyPlan, base_accuracy: float) -> dict[str, Any]:
     """RQ4: for each limit, the earliest cut that meets it with and without a defence."""
     rows = []
     for cut in plan.defence_cuts:
         for defence in plan.defences:
-            data = store.load(f"defence/cut{cut}_{defence.name}")
-            attacks = data["reconstruction"]
-            attack = max(attacks, key=lambda name: attacks[name]["ssim"]["mean"])
+            data = store.load(defence_name(cut, defence))
+            attack, worst = strongest(data["reconstruction"])
             rows.append(
                 {
                     "cut": cut,
                     "defence": defence.name,
                     "accuracy": data["accuracy"],
                     "accuracy_untuned": data["accuracy_untuned"],
-                    "worst_ssim": attacks[attack]["ssim"],
+                    "worst_ssim": worst,
                     "attack": attack,
                     "keeps_accuracy": data["accuracy"] >= base_accuracy - ACCURACY_MARGIN,
                 }
@@ -197,4 +222,5 @@ def build_summary(store: ResultStore, plan: StudyPlan) -> dict[str, Any]:
         "choices": choose_table(points),
         "savings": savings_by_round(compared),
         "defences": summarise_defences(store, plan, accuracy),
+        "defence_checks": full_budget_checks(store, plan, leakage),
     }

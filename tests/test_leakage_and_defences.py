@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 import torch
 
@@ -65,6 +67,18 @@ def test_tuning_never_changes_the_encrypted_prefix(
     assert set(report["reconstruction"]) == {"decoder", "combined"}
     for name, value in tiny_model.state_dict().items():
         assert torch.equal(before[name], value)
+
+
+def test_a_defence_run_can_resume(
+    tiny_model: CutNet, splits: dict[str, Split], tmp_path: Path
+) -> None:
+    noise, partial, lines = Defence("noise", 0.5), tmp_path / "partial.pt", list[str]()
+    first = evaluate_defence(tiny_model, 1, noise, splits, BUDGET, 1, resume=partial)
+    again = evaluate_defence(
+        tiny_model, 1, noise, splits, BUDGET, 1, log=lines.append, resume=partial
+    )
+    assert lines == ["decoder resumes after epoch 1/1"]
+    assert again["reconstruction"] == first["reconstruction"]
 
 
 def test_noise_size_ignores_a_few_extreme_images(

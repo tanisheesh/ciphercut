@@ -96,6 +96,9 @@ None. No image, cut or run is dropped. Failed or interrupted runs are reported.
 - **2026-12-26, after the cost results.** The report also gives the saving over full encryption within each round.
   Full encryption was about twice as slow in round 1 as in round 2, so the pooled ratio alone would overstate how
   sure the saving is. No run was dropped.
+- **2026-12-26, after all RQ4 runs.** Two cases decide the RQ4 answer: noise of 0.5 deviations at cuts 3 and 4. Both
+  are repeated with the full RQ1 attack budget, because the smaller attacker could make the defence look better
+  than it is. The original runs stay in the tables.
 
 ---
 

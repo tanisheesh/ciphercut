@@ -8,7 +8,7 @@ from typing import Any
 from ciphercut.ckks import DecryptionMode
 from ciphercut.config import ARCHITECTURE
 from ciphercut.results import ResultStore
-from ciphercut.study import FULL_CUT, StudyPlan, cost_config, cost_name
+from ciphercut.study import FULL_CUT, StudyPlan, cost_config, cost_name, defence_name
 
 
 def interval(mean: float) -> dict[str, float | int]:
@@ -82,6 +82,9 @@ def fill(root: Path) -> ResultStore:
                 "reconstruction": attacks,
             }
             store.save(f"defence/cut{cut}_{defence.name}", {}, row)
+    for cut, defence in plan.full_budget_checks:
+        stronger = {k: {"ssim": interval(0.9 - 0.1 * cut)} for k in ("decoder", "combined")}
+        store.save(defence_name(cut, defence, True), {}, {"reconstruction": stronger})
     for cut in range(1, FULL_CUT + 1):
         for mode in DecryptionMode:
             name = cost_name(cut, mode, 1)

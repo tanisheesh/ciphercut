@@ -190,7 +190,7 @@ def defence_curves(summary: dict[str, Any], path: Path) -> Path:
                 )
         axes.set_xticks(list(ARCHITECTURE.cuts), BLOCK_LABELS)
         axes.set_ylim(0, 1.02)
-        axes.legend(frameon=False, labelcolor=INK, loc="upper right")
+        axes.legend(frameon=False, labelcolor=INK, loc="lower left")
         _style(axes, "Last encrypted block", "SSIM of the best reconstruction", title)
     figure.text(
         0.5,

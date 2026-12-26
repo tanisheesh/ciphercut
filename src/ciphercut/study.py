@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from dataclasses import asdict, dataclass, field
+from functools import partial
 from typing import Any
 
 import psutil
@@ -44,6 +45,11 @@ class StudyPlan:
             Defence("keep", 0.125),
         )
     )
+    # The two cases that decide RQ4, repeated with the full attack budget.
+    full_budget_checks: tuple[tuple[int, Defence], ...] = (
+        (3, Defence("noise", 0.5)),
+        (4, Defence("noise", 0.5)),
+    )
     cost_rounds: int = 3
     images_per_round: int = 4
 
@@ -79,22 +85,30 @@ def run_leakage(store: ResultStore, cut: int, budget: AttackBudget, force: bool 
         print(f"{name}: already done")
         return
     splits = load_splits()
-    partial = checkpoint_dir() / f"decoder_cut{cut}_partial.pt"
+    saved = checkpoint_dir() / f"decoder_cut{cut}_partial.pt"
     report, decoder, outputs = attack_cut(
         load_model(),
         cut,
         splits,
         budget,
-        log=lambda line: print(f"cut {cut}: {line}", flush=True),
-        resume=partial,
+        log=partial(_progress, f"cut {cut}"),
+        resume=saved,
     )
     torch.save(decoder.state_dict(), checkpoint_dir() / f"decoder_cut{cut}.pt")
     gallery = {key: value[:GALLERY_IMAGES].clone() for key, value in outputs.items()}
     gallery["original"] = splits["test"].images[:GALLERY_IMAGES].clone()
     torch.save(gallery, checkpoint_dir() / f"gallery_cut{cut}.pt")
     store.save(name, config, report)
-    partial.unlink(missing_ok=True)
+    saved.unlink(missing_ok=True)
     print(f"{name}: done in {report['total_seconds']:.0f} s", flush=True)
+
+
+def _progress(name: str, line: str) -> None:
+    print(f"{name}: {line}", flush=True)
+
+
+def defence_name(cut: int, defence: Defence, full_budget: bool = False) -> str:
+    return f"defence/cut{cut}_{defence.name}" + ("_full_budget" if full_budget else "")
 
 
 def run_defences(store: ResultStore, plan: StudyPlan, force: bool = False) -> None:
@@ -102,28 +116,34 @@ def run_defences(store: ResultStore, plan: StudyPlan, force: bool = False) -> No
     from ciphercut.defences import evaluate_defence
     from ciphercut.training import load_model
 
-    for cut in plan.defence_cuts:
-        for defence in plan.defences:
-            name = f"defence/cut{cut}_{defence.name}"
-            config = {
-                **plan.defence_budget.as_config(cut),
-                "defence": asdict(defence),
-                "tune_epochs": plan.defence_tune_epochs,
-            }
-            if store.has(name, config) and not force:
-                continue
-            start = time.perf_counter()
-            report = evaluate_defence(
-                load_model(),
-                cut,
-                defence,
-                load_splits(),
-                plan.defence_budget,
-                plan.defence_tune_epochs,
-            )
-            report["total_seconds"] = time.perf_counter() - start
-            store.save(name, config, report)
-            print(f"{name}: done in {report['total_seconds']:.0f} s", flush=True)
+    cases = [(cut, defence, False) for cut in plan.defence_cuts for defence in plan.defences]
+    cases += [(cut, defence, True) for cut, defence in plan.full_budget_checks]
+    for cut, defence, full_budget in cases:
+        name = defence_name(cut, defence, full_budget)
+        budget = plan.budget if full_budget else plan.defence_budget
+        config = {
+            **budget.as_config(cut),
+            "defence": asdict(defence),
+            "tune_epochs": plan.defence_tune_epochs,
+        }
+        if store.has(name, config) and not force:
+            continue
+        saved = checkpoint_dir() / f"{name.replace('/', '_')}_partial.pt"
+        start = time.perf_counter()
+        report = evaluate_defence(
+            load_model(),
+            cut,
+            defence,
+            load_splits(),
+            budget,
+            plan.defence_tune_epochs,
+            log=partial(_progress, name) if full_budget else None,
+            resume=saved if full_budget else None,
+        )
+        report["total_seconds"] = time.perf_counter() - start
+        store.save(name, config, report)
+        saved.unlink(missing_ok=True)
+        print(f"{name}: done in {report['total_seconds']:.0f} s", flush=True)
 
 
 def run_cost(

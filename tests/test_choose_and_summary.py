@@ -61,6 +61,18 @@ def test_summary_joins_every_stage(tmp_path: Path) -> None:
     assert by_limit[0.3]["cut"] == 5
     earliest = {row["limit"]: row for row in summary["defences"]["earliest"]}
     assert earliest[0.8]["undefended_cut"] == earliest[0.8]["defended_cut"] == 1
+    check = summary["defence_checks"][0]
+    assert check["cut"] == 3
+    assert check["small_budget"]["mean"] == pytest.approx(0.45)
+    assert check["full_budget"]["mean"] == pytest.approx(0.6)
+    assert check["undefended"]["mean"] == pytest.approx(0.57)
+
+
+def test_a_missing_full_budget_check_is_reported(tmp_path: Path) -> None:
+    store = fill(tmp_path)
+    store.path("defence/cut3_noise_0.5_full_budget").unlink()
+    with pytest.raises(MissingResultError, match="full_budget"):
+        build_summary(store, StudyPlan())
 
 
 def test_savings_show_a_slow_round() -> None:

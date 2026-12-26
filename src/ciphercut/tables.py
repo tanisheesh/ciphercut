@@ -238,6 +238,21 @@ def defence_table(summary: dict[str, Any]) -> str:
     )
 
 
+def check_table(summary: dict[str, Any]) -> str:
+    rows = [
+        [
+            str(row["cut"]),
+            row["defence"],
+            _interval(row["small_budget"]),
+            f"{_interval(row['full_budget'])} ({row['attack']})",
+            _interval(row["undefended"]),
+        ]
+        for row in summary["defence_checks"]
+    ]
+    header = ["Cut", "Defence", "Smaller budget", "Full budget", "No defence, full budget"]
+    return table(header, rows)
+
+
 def earliest_table(summary: dict[str, Any]) -> str:
     rows = [
         [

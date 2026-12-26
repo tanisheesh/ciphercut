@@ -5,7 +5,9 @@ Both act on the decrypted activation, so they cost no extra encrypted work.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import torch
@@ -130,6 +132,8 @@ def evaluate_defence(
     splits: dict[str, Split],
     budget: AttackBudget,
     tune_epochs: int,
+    log: Callable[[str], None] | None = None,
+    resume: Path | None = None,
 ) -> dict[str, Any]:
     """Accuracy and adaptive reconstruction for one defence at one cut.
 
@@ -142,7 +146,9 @@ def evaluate_defence(
     release = Release(model, cut, defence, train.images)
     # The server tunes on all its data, also when the attacker's budget is smaller.
     tuned = tune_suffix(model, release, splits["train"], tune_epochs)
-    decoder = train_decoder(release, train.images, budget.decoder_epochs, SEED + cut)
+    decoder = train_decoder(
+        release, train.images, budget.decoder_epochs, SEED + cut, log=log, resume=resume
+    )
     torch.manual_seed(SEED)
     with torch.no_grad():
         observed = release(truth)
