@@ -22,6 +22,11 @@ results:
       - any-glob-to-any-file:
           - "results/**"
 
+website:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "web/**"
+
 tests:
   - changed-files:
       - any-glob-to-any-file:

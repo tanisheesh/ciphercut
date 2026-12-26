@@ -45,6 +45,9 @@ reviews:
         - The library's 128-bit security check must stay on, and noise flooding must stay on when a decrypted value returns to the server.
         - Test images must never be used to train or tune an attack.
         - Never describe a result as safe or private. Leakage numbers are lower bounds.
+    - path: "web/**"
+      instructions: |
+        - Check the website rules in AGENTS.md: pnpm, App Router, colour variables, numbers only from web/src/data/results.json, and accessibility at 375 px and 1280 px.
     - path: "**/{tests,test,e2e,__tests__}/**"
       instructions: |
         - Verify real assertions on behavior, edge cases, and failure cases.
