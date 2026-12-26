@@ -50,6 +50,12 @@ uv run ciphercut --help
    uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run pytest
    ```
 
+   For changes in `web/`, run this in that folder:
+
+   ```bash
+   pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e
+   ```
+
 4. **Open a pull request** targeting `main`:
    - Use the commit format for the PR title too, because the squash merge turns it into the commit on `main` (e.g. `✨ attacks: add a diffusion prior`).
    - Fill out the PR template explaining **what** changed, **why**, and **how** it was verified.
@@ -63,7 +69,7 @@ Every pull request runs automated checks before it can be squash-merged into `ma
 
 | Check | What it enforces |
 |---|---|
-| **CI** | Linting, typechecking, a compile check, and tests, including small OpenFHE runs |
+| **CI** | For the tool: linting, typechecking, a compile check, and tests with small OpenFHE runs. For the website: linting, formatting, typechecking, build, unit and browser tests |
 | **CodeQL** | Static security analysis across application code |
 | **Secret Scan** | Gitleaks check blocking committed tokens or credentials |
 | **Dependency Review** | Blocks new high/critical CVEs and incompatible licenses |
@@ -114,7 +120,7 @@ Breaking changes add `🚨 BREAKING CHANGE: <what breaks>` in the commit body.
 - [ ] Branch is up to date with `main`
 - [ ] Lint, format, typecheck, and tests pass locally
 - [ ] New logic/bugfixes include corresponding unit, integration, or regression tests
-- [ ] Changes follow [`AGENTS.md`](AGENTS.md) (file structure, security, and honesty rules)
+- [ ] Changes follow [`AGENTS.md`](AGENTS.md) (file structure, security, honesty, and website rules)
 - [ ] Docs, saved results, and `CHANGELOG.md` updated where relevant
 - [ ] PR title follows the commit format and the description explains **what** and **why**
 

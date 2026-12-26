@@ -69,7 +69,11 @@ If the `coderabbit` CLI is installed: `coderabbit review --agent --uncommitted`.
 - Use **pnpm**, never npm, yarn or bun. Pin exact versions.
 - App Router only. Server components by default, `"use client"` only for state or browser APIs. Files are
   `kebab-case`, exports are named, except where Next.js needs a default export.
-- No `any` and no `@ts-ignore`.
+- No `any`, `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck`. Use `===`, and `async/await` instead of `.then()`.
+- `components/ui/` holds plain primitives, `components/features/` composes them. Anything used twice becomes one.
+- **Routes:** a new or changed route is also described in `api/openapi.json`. `/api/health` stays uncached and never
+  shows secrets. No secret gets a `NEXT_PUBLIC_` name, and new variables go into `.env.example` without a value.
+- **States:** a view that loads data handles loading, empty, error and populated.
 - **Colours** come from the variables in `web/src/app/globals.css`: neutral surfaces and one accent. No gradients,
   glows, glass effects or decorative cards.
 - **Numbers** come from `web/src/data/results.json`, which `web/scripts/export_data.py` writes. Never edit that file
@@ -90,7 +94,8 @@ pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && p
 
 - **Atomic commits:** `<emoji> [#issue] [scope:] <present tense lowercase message>` (see `CONTRIBUTING.md`).
 - **PRs:** titles follow the commit format. Include docs, results and tests in the same PR.
-- **Safety:** never force-push or run `git reset --hard` on `main`.
+- **Safety:** never force-push or run `git reset --hard` on `main`. Record the commit and reason of a website
+  rollback in a commit or PR.
 - Never commit data, checkpoints, `.env` files or keys.
 
 ---

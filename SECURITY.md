@@ -7,7 +7,7 @@
 
 ## Supported Versions
 
-Only the latest code on `main` receives security updates.
+Only the latest code on `main` and the website at [ciphercut.tanisheesh.in](https://ciphercut.tanisheesh.in) receive security updates.
 
 | Branch / Release | Security Updates |
 |---|---|
@@ -25,7 +25,7 @@ Report suspected vulnerabilities through either private channel:
 
 Include enough detail to reproduce and verify the issue quickly:
 
-- Affected file path, command, or parameter set
+- Affected file path, command, parameter set, or website address
 - Clear step-by-step reproduction instructions or minimal proof of concept
 - Assessed impact (data exposed, auth bypassed, privilege escalated, or execution achieved)
 - Suggested remediation or patch, if you have one (optional)
@@ -52,7 +52,8 @@ This repository runs continuous automated checks to reduce attack surface before
 | **Static Analysis (SAST)** | GitHub CodeQL scans on pull requests, pushes to `main`, and weekly schedule |
 | **Secret Prevention** | Gitleaks workflow + GitHub Secret Scanning & Push Protection |
 | **Supply Chain** | Dependency Review PR gate (blocking high/critical CVEs & incompatible licenses) + automated Renovate security updates |
-| **Runtime Hardening** | OpenFHE's 128-bit security check is always on, checkpoints load with `weights_only=True`, and no secrets or network services are used |
+| **Runtime Hardening** | OpenFHE's 128-bit security check is always on, checkpoints load with `weights_only=True`, and the tool uses no secrets and opens no network port |
+| **Website Hardening** | Static pages without login, forms or database, a content security policy, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, and one pinned third-party script on the API Docs page |
 
 ---
 
@@ -75,6 +76,7 @@ run in one process, so there is no network protocol, authentication, or protecti
 ### Out of Scope
 
 - Vulnerabilities solely in upstream projects (OpenFHE, PyTorch) or hosting (GitHub, Vercel) — report those to them
+- Denial-of-service, volumetric load testing, or resource exhaustion against the website
 - Stronger reconstruction attacks. They are welcome as normal issues, because the published numbers are lower bounds
 - Social engineering, phishing, or physical attacks
 - Unverified scanner output without a concrete, demonstrated exploit or impact

@@ -78,9 +78,7 @@ flowchart LR
 | `summary.py`, `tables.py`, `figures.py`, `report.py` | Saved results to documents |
 | `guard.py` | Peak memory and a clean stop before memory runs out |
 
-`web/` holds the website: static pages and one dynamic endpoint, `/api/health`. It has no database and no login.
-It shows saved results only. `web/scripts/export_data.py` writes its numbers from `results/summary.json` and its
-photos from the galleries of the leakage runs. A test compares the numbers with `docs/RESULTS.md`.
+The website in `web/` is described in [section 9](#9-website).
 
 ---
 
@@ -161,6 +159,50 @@ returns nothing to the server, so it runs without flooding, with 50-bit primes.
 | Depth | 11 levels for the whole network | Bootstrapping, which is not implemented |
 | Activation | Degree 2 with positive gain | Another folding rule and more levels per block |
 | Images per run | One per ciphertext | Batching would raise throughput, not lower latency |
+
+---
+
+## 9. Website
+
+```mermaid
+flowchart LR
+  summary[(results/summary.json)] --> export[web/scripts/export_data.py]
+  galleries[(galleries of the leakage runs)] --> export
+  export --> data[web/src/data/results.json] --> pages[Static pages]
+  export --> photos[web/public/rebuilt] --> pages
+  browser[Browser] --> pages
+  browser -->|status in the footer| health["/api/health"]
+```
+
+```text
+web/
+  scripts/               export_data.py, the only writer of the numbers and photos
+  src/app/               pages and routes
+  src/components/ui/     primitives without data
+  src/components/features/  header, footer, cut explorer, results table
+  src/data/, src/lib/    saved numbers and texts, formatting, site constants
+  tests/                 unit and browser tests
+```
+
+It shows saved results only. There is no login, form, upload or database, so nothing needs a session, a cache store or
+input validation. A unit test compares its numbers with `docs/RESULTS.md`.
+
+| Route (all `GET`, public) | Answer | Caching |
+|---|---|---|
+| `/api/health` | `200` with `status`, `service`, `uptimeSeconds`, `timestamp`, `checks`, or `503` | None |
+| `/api/openapi.json` | The OpenAPI 3.1 description, shown at `/api-docs` | 5 minutes |
+| `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Files for crawlers | Static |
+| `/indexnow-key.txt` | The key, or `404` if none is set | 1 hour |
+
+**Security:** the content security policy allows only the site's own files. The API Docs page also loads one script
+from jsDelivr, pinned by version and hash. `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and
+`Permissions-Policy` are set as well.
+
+**Failure:** if the health check fails or takes over 5 seconds, the footer says "System Degraded" and the page keeps
+working. An error in a page shows a retry button.
+
+**Load:** the pages are static files on a CDN, so more visitors do not reach any code of ours. Only the health check
+runs as a function, once per page view.
 
 ---
 

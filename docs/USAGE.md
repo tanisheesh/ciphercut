@@ -1,7 +1,7 @@
 # Using ciphercut
 
 Install first: [SETUP.md](SETUP.md). Every command accepts `--results FOLDER` before the command name. The
-default is `results/`, which holds the published measurements.
+default is `results/`, which holds the published measurements. There is no account or key.
 
 ---
 
@@ -14,8 +14,23 @@ uv run ciphercut choose --max-leakage 0.6
 uv run pytest -m fhe
 ```
 
-The first command prints the cheapest cut whose measured leakage stays under the limit. The second runs a
-small network under OpenFHE and checks it against plaintext.
+The first command prints the cheapest cut whose measured leakage stays under the limit:
+
+```text
+cut 5: 8.67 s per image, 1.3x faster than full encryption (1.1x to 2.1x by round)
+upper end of the worst attack's 95% interval: SSIM 0.565
+Measured leakage under these attacks: a lower bound, not proof of privacy.
+```
+
+With `--max-leakage 0.4`, no cut qualifies and it answers with full encryption:
+
+```text
+full encryption: 11.32 s per image
+No measured cut both stays under SSIM 0.4 and costs less.
+Measured leakage under these attacks: a lower bound, not proof of privacy.
+```
+
+The second command runs a small network under OpenFHE and checks it against plaintext.
 
 ---
 

@@ -4,6 +4,7 @@
 |---|---|
 | **Status** | Research prototype |
 | **Owner** | Tanish Poddar |
+| **Live URL** | [https://ciphercut.tanisheesh.in](https://ciphercut.tanisheesh.in) |
 | **One-liner** | Encrypt only the first layers of a neural network and measure, for each cut, how much input leaks and how much time encryption costs |
 
 ---
@@ -17,6 +18,13 @@ choosing where to stop needs both numbers for the same model on the same machine
 [C2PI](https://arxiv.org/abs/2304.13266) answered this for interactive two-party protocols, with costs at its
 chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 
+| Question | Before | With ciphercut |
+|---|---|---|
+| What does CKKS cost at each cut of one network? | Costs at chosen boundaries, for interactive protocols | Time, memory and sizes at five cuts and for the whole network |
+| What leaks at the same cuts? | C2PI uses one inversion attack to choose a boundary | The worst of several attacks, with intervals and a baseline |
+| Which cut fits a leakage limit? | Train, attack and measure it yourself | One command on the saved results |
+| How do I look at it? | Read tables | Choose a cut on the website and see the rebuilt photos |
+
 ---
 
 ## 2. Goals
@@ -25,6 +33,7 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 2. Measure encrypted time, memory, ciphertext size and error at the same cuts and for the whole network.
 3. Show both on one figure, and return the cheapest cut under a leakage limit.
 4. Regenerate every published number with one command from saved results.
+5. Show the results on a website that passes automated accessibility checks at 375 px and 1280 px.
 
 ---
 
@@ -42,6 +51,7 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 
 - Researchers comparing partial-encryption designs.
 - Engineers who need a feel for what CKKS costs per layer on a laptop.
+- Visitors of the website who want to see the tradeoff without installing anything.
 
 ---
 
@@ -62,6 +72,12 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 - **Given** an interrupted experiment, **when** I run `ciphercut experiment` again, **then** finished units are
   skipped.
 
+**See the tradeoff in the browser**
+- **Given** the home page, **when** I choose a cut by mouse or keyboard, **then** its rebuilt photos, similarity and
+  time appear.
+- **Given** "All" is chosen, **when** the page updates, **then** it says that there is nothing to attack and shows no
+  photos.
+
 ---
 
 ## 6. Edge cases
@@ -74,6 +90,8 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 | Saved result made with other settings | Measured again |
 | ReLU network given to the encrypted path | `TypeError`: only polynomial activations are supported |
 | An attack that improves with depth | Flagged in the report |
+| Unknown address on the website | A real `404` page with a way back |
+| The website's health check fails or times out | The footer says "System Degraded", the page keeps working |
 
 ---
 
@@ -82,6 +100,17 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 - 128-bit classical security, checked by OpenFHE.
 - A laptop with about 8 GB visible to Linux and no GPU.
 - CI uses no paid service, special hardware or dataset download.
+- The website collects no input, sets no cookies and shows only saved results.
+
+### Resource budget
+
+| Resource | Use | Source |
+|---|---|---|
+| Time for one image | 0.21 s at cut 1 to 11.32 s for full encryption | [RESULTS.md](RESULTS.md) |
+| Peak memory | 4.0 GiB at cut 5, the highest of all | [RESULTS.md](RESULTS.md) |
+| Running time of the study | About 0.9 h training, 3.9 h leakage and 8.2 h defences on the laptop used | Times saved in `results/` |
+| Download | 170 MB for CIFAR-10 | [SETUP.md](SETUP.md) |
+| Money | None for the tool, since everything runs on your own CPU | |
 
 ---
 
@@ -92,6 +121,7 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 | Encrypted against plaintext | Within 1% of the RMS on every image | [RESULTS.md](RESULTS.md), cost table |
 | Coverage | Five cuts plus the whole network | [RESULTS.md](RESULTS.md) |
 | Repeatable report | `ciphercut report` gives the same tables | `git diff` after running it |
+| Website | No accessibility violations and no console errors in the browser tests | CI |
 
 ---
 
@@ -103,6 +133,16 @@ chosen boundaries. ciphercut measures every cut for non-interactive CKKS.
 | The idea is not new | [PRIOR_ART.md](research/PRIOR_ART.md) says what already exists |
 | Timing noise on a laptop | Interleaved rounds, medians and quartiles, recorded CPU load |
 | Key leakage from returned decryptions | Noise flooding, with its limits stated in [ARCHITECTURE.md](ARCHITECTURE.md) |
+
+---
+
+## 10. Later
+
+- Several training seeds and a second network.
+- A stronger generative attacker.
+- Batching several images in one ciphertext, for throughput.
+
+The reasons are in [DECISIONS.md](DECISIONS.md).
 
 ---
 

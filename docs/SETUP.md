@@ -1,5 +1,7 @@
 # Local Setup — ciphercut
 
+> **Just want to look?** The [live demo](https://ciphercut.tanisheesh.in) shows the results without any setup.
+
 This guide covers installing ciphercut, running the checks, and fixing common problems. For the commands
 themselves, see [USAGE.md](USAGE.md).
 
@@ -41,6 +43,13 @@ No key or secret is needed. There is one optional variable:
 
 The program reads the process environment. It does not load `.env` files.
 
+The website has two of its own. Next.js reads them from `web/.env.local`:
+
+| Variable | Required | Scope | Purpose |
+|---|---|---|---|
+| `NEXT_PUBLIC_APP_URL` | No | Public | Address in canonical links and the sitemap. The default is the live site |
+| `INDEXNOW_KEY` | No | Server | Served at `/indexnow-key.txt`. Without it, that route answers with 404 |
+
 ---
 
 ## 3. Data
@@ -52,9 +61,10 @@ The program reads the process environment. It does not load `.env` files.
 
 ## 4. Checks
 
-These are the same checks as CI:
+CI runs these checks, apart from the formatter and the last line:
 
 ```bash
+uv run ruff format --check .
 uv run ruff check .
 uv run mypy
 uv run python -m compileall -q src tests
@@ -71,12 +81,14 @@ pnpm lint && pnpm format:check && pnpm typecheck
 pnpm build && pnpm test && pnpm test:e2e
 ```
 
-`pnpm dev` starts it at `http://localhost:3000`. Two optional variables are explained in `web/.env.example`. After
-`ciphercut report` has changed the results, update the website's copy from the root of the repository:
+`pnpm dev` starts it at `http://localhost:3000`, with a health check at `/api/health`. The headers in `web/vercel.json`
+only apply on Vercel. After `ciphercut report` has changed the results, update the website's copy from the root of the repository:
 
 ```bash
 uv run python web/scripts/export_data.py
 ```
+
+If the `coderabbit` CLI is installed, `coderabbit review --agent --uncommitted` reviews a change before the pull request.
 
 ---
 
@@ -90,7 +102,10 @@ uv run python web/scripts/export_data.py
 | `no saved cost for cut N` | `choose` or `report` ran before that measurement | `uv run ciphercut cost --cut N` or `uv run ciphercut experiment` |
 | `relative error ... exceeds the tolerance` | Encrypted and plaintext results disagree | Do not trust the timing. Check the parameters in `ckks.py` |
 | Timings vary a lot between runs | Other programs use the CPU | Compare `cpu_busy_percent_before` in the saved JSON files |
+| `Executable doesn't exist` from Playwright | The browser is not installed | `pnpm exec playwright install chromium` |
 | Files on `/mnt/d` are slow | WSL's bridge to Windows drives | Move the environment to the Linux home folder, as above |
+
+For hosting and releases, see [DEPLOY.md](DEPLOY.md).
 
 ---
 

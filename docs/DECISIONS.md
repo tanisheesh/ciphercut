@@ -47,6 +47,8 @@ did not mention it.
 
 **Tradeoff accepted:** Accuracy differs from ReLU. The report shows by how much.
 
+**Reversal trigger:** The accuracy gap to the ReLU twin grows beyond 5 points on another network or dataset.
+
 ---
 
 ## ADR-04 — One ciphertext, generic diagonals
@@ -59,6 +61,8 @@ did not mention it.
 | Hand-written rotation schedule per layer | Rejected. Faster in places, easier to get wrong |
 
 **Tradeoff accepted:** Not the fastest known packing, so the times are not a lower bound on CKKS cost.
+
+**Reversal trigger:** A tested packing that halves the time at cut 5.
 
 ---
 
@@ -76,6 +80,9 @@ for this mode.
 **Bug found on the way:** in this mode a value of 40 decrypted to 38, because the last modulus has about one
 bit of headroom. The last block now scales its output to at most 1/16 on calibration images.
 
+**Reversal trigger:** OpenFHE offers a larger statistical margin for one key pair, or the client stops returning
+decrypted values.
+
 ---
 
 ## ADR-06 — Pick the key-switching digits by ring size
@@ -83,38 +90,64 @@ bit of headroom. The last block now scales its output to at most 1/16 on calibra
 **Context:** More digits need a smaller auxiliary modulus, which can halve the ring. Fewer digits give smaller
 keys and faster rotations.
 
-**Decision:** Try every valid count, keep the smallest secure ring, then the fewest digits. OpenFHE still
-decides the ring for 128-bit security.
+| Option | Verdict |
+|---|---|
+| **Smallest secure ring, then the fewest digits** | **Chosen.** A fixed rule that gives the same parameters on every machine |
+| One digit count for all cuts | Rejected. It can double the ring at some depths |
+| Time every count and keep the fastest | Rejected. Laptop timings vary too much to decide it, and each try builds new keys |
+
+OpenFHE still decides the ring for 128-bit security.
 
 **Tradeoff accepted:** This is a rule, not a search over measured times. At some depths another choice could
 be faster.
+
+**Reversal trigger:** Another digit count is over 20% faster at some cut in repeated, interleaved runs.
 
 ---
 
 ## ADR-07 — The attacker trains on the model's own training data
 
-**Decision:** Decoders and probes use the 45,000 training images. The server owns that data, so this is the
-stronger and more realistic attacker. Test images only score the attacks.
+| Option | Verdict |
+|---|---|
+| **The 45,000 training images** | **Chosen.** The server owns that data, so this attacker is stronger and more realistic |
+| Other public photos | Rejected. It assumes a server without its own training data and would look better than it is |
+
+Test images only score the attacks.
 
 **Tradeoff accepted:** Activations of training images may differ slightly from those of new images. This can
 only make the attack look weaker.
+
+**Reversal trigger:** A setting where the server did not train the model. Then a second attacker is added, not swapped.
 
 ---
 
 ## ADR-08 — The worst case includes deeper cuts
 
-**Decision:** Leakage at cut k is the best attack at cut k or any later one, because the server can compute
-later activations itself. The raw per-attack numbers are reported too, so an attack that improves with depth
-stays visible.
+| Option | Verdict |
+|---|---|
+| **Best attack at cut k or any later one** | **Chosen.** The server can compute later activations itself |
+| Best attack at cut k alone | Rejected. It can make an early cut look better than a later one |
+
+The raw per-attack numbers are reported too, so an attack that improves with depth stays visible.
+
+**Tradeoff accepted:** The worst case can come from a cut other than the one in the table.
+
+**Reversal trigger:** None, as long as the server holds the later layers.
 
 ---
 
 ## ADR-09 — The website only shows saved results
 
-From cut 4 on, one encrypted image takes 5 to 11 seconds and 2 to 4 GiB of memory, which does not fit a small web
-function. The website in `web/` therefore shows measured numbers and saved reconstructions, and runs no attack or
-encryption. It never takes uploads. Reconsider this if every cut runs in under a second with less than 1 GiB. CI runs on `ubuntu-24.04` instead of `ubuntu-latest`, because the OpenFHE wheel needs
-glibc 2.39.
+**Context:** From cut 4 on, one encrypted image takes 5 to 11 seconds and 2 to 4 GiB of memory.
+
+| Option | Verdict |
+|---|---|
+| **Saved numbers and reconstructions** | **Chosen.** Static pages, and the same numbers as the report |
+| Run encryption and attacks on request | Rejected. It does not fit a small web function, and visitors would upload photos |
+
+**Tradeoff accepted:** Visitors cannot try their own image.
+
+**Reversal trigger:** Every cut runs in under a second with less than 1 GiB.
 
 ---
 
@@ -131,6 +164,29 @@ Clipping at 10 is the simplest to explain. [PROTOCOL.md](PROTOCOL.md) has the nu
 earlier runs.
 
 **Revisit when:** the network uses an activation with bounded output.
+
+---
+
+## ADR-11 — CI runs on Ubuntu 24.04
+
+**Context:** The OpenFHE wheel needs glibc 2.39.
+
+| Option | Verdict |
+|---|---|
+| **`ubuntu-24.04`** | **Chosen.** Known to have the right glibc |
+| `ubuntu-latest` | Rejected. It changes without a commit in this repository |
+
+**Reversal trigger:** An OpenFHE release that needs another system, or the end of support for that runner.
+
+---
+
+## What I'd improve next
+
+- **Several training seeds.** One seed cannot show how much the leakage varies between networks. It needs CPU time.
+- **A stronger generative attacker.** The numbers are lower bounds, and a learned image prior could raise them,
+  most of all at cut 5.
+- **A faster packing.** The generic diagonals are not the fastest known method, so a hand-tuned schedule could change
+  where a cut pays off.
 
 ---
 
