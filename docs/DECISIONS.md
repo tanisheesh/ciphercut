@@ -109,10 +109,9 @@ stays visible.
 
 ---
 
-## ADR-09 — Leave out two toolkit workflows
+## ADR-09 — Leave out the website parts of the toolkit
 
-`seo-ping.yml` needs a website, and there is none. `ai-review.yml` calls an external language model, and this
-project uses none. CI runs on `ubuntu-24.04` instead of `ubuntu-latest`, because the OpenFHE wheel needs
+There is no website, so `seo-ping.yml`, `ACCESSIBILITY.md` and the hosting files are left out. CI runs on `ubuntu-24.04` instead of `ubuntu-latest`, because the OpenFHE wheel needs
 glibc 2.39.
 
 ---

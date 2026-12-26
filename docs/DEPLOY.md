@@ -41,6 +41,8 @@ Pushing the tag publishes a release, so do it only when the four points above ho
 ## 4. After tagging
 
 - Check that the release workflow is green and the notes look right.
+- If the upload to Zenodo failed, run `gh workflow run release.yml -f tag=v0.1.0`. Do this only for
+  the newest tag, and first delete any unfinished draft in the Zenodo account.
 - If a DOI was created, add its badge and BibTeX entry to `README.md` and the DOI to `CITATION.cff`.
 
 ---
