@@ -8,7 +8,11 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and rele
 
 ## [Unreleased]
 
-First version, not released yet.
+---
+
+## [0.1.0] - 2026-12-26
+
+First version: the study, its saved results and the website.
 
 ### ✨ Added
 - `ciphercut train`: a small CIFAR-10 network with square activations, and a ReLU twin for comparison
@@ -30,7 +34,8 @@ First version, not released yet.
 
 ---
 
-[Unreleased]: https://github.com/tanisheesh/ciphercut/commits/main
+[Unreleased]: https://github.com/tanisheesh/ciphercut/compare/v0.1.0...main
+[0.1.0]: https://github.com/tanisheesh/ciphercut/releases/tag/v0.1.0
 
 ---
 
