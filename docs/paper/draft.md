@@ -1,6 +1,6 @@
 # What an encrypted prefix costs and what it leaks: a per-cut measurement with CKKS
 
-**Tanish Poddar** · Preprint, not peer reviewed, [doi:10.5281/zenodo.25660828](https://doi.org/10.5281/zenodo.25660828). Every number comes from
+**Tanish Poddar** · Preprint, [doi:10.5281/zenodo.25660828](https://doi.org/10.5281/zenodo.25660828). Every number comes from
 `results/` in this repository and can be regenerated with `ciphercut report`.
 
 **Abstract.** A client can hide an image from a server by encrypting the whole network, or save time by

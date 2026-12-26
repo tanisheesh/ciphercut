@@ -12,6 +12,11 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and rele
 
 - The paper as a preprint, [doi:10.5281/zenodo.25660828](https://doi.org/10.5281/zenodo.25660828), with its page at
   [ciphercut.tanisheesh.in/paper](https://ciphercut.tanisheesh.in/paper).
+- A 20-second demo video and links to every post about the project, on the website and in `README.md`.
+
+### Changed
+
+- The badges in `README.md` are one block, and the view counter moved into it.
 
 ---
 

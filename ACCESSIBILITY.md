@@ -13,7 +13,7 @@ We aim to conform to **WCAG 2.1 Level AA** on all pages of the website.
 
 ## What Is Tested
 
-Playwright and axe-core run in CI at 375 px and 1280 px. On the home, privacy, terms and 404 pages, in light and dark
+Playwright and axe-core run in CI at 375 px and 1280 px. On the home, paper, privacy, terms and 404 pages, in light and dark
 mode:
 
 - No violations of the WCAG 2.1 A and AA rules that axe-core can detect
@@ -44,7 +44,8 @@ The browser in these tests is Chromium. Firefox, Safari and screen readers are n
 |---|---|---|
 | Rebuilt photos | How good a reconstruction looks cannot be put fully into words | The similarity score is given as text |
 | Photos on small screens | Only four of the six photos are shown | Use a wider window |
-| Install commands on small screens | Long lines scroll sideways inside their box | The box can be focused and scrolled with the arrow keys |
+| Demo video | It has music and no speech, so there are no captions, and its on-screen text is not read out | The same numbers are in the results table |
+| Citation entry on small screens | Long lines scroll sideways inside their box | The box can be focused and scrolled with the arrow keys |
 | [API Docs](https://ciphercut.tanisheesh.in/api-docs) | Rendered by Scalar, a third-party component that we do not test with axe-core | The same content is plain JSON at [/api/openapi.json](https://ciphercut.tanisheesh.in/api/openapi.json) |
 
 ---

@@ -30,8 +30,7 @@ export default function PaperPage() {
         {PAPER.title}
       </h1>
       <p className="mt-4 text-quiet">
-        Tanish Poddar · <time dateTime={PAPER.published}>{PAPER.published}</time> · Preprint, not
-        peer reviewed
+        Tanish Poddar · <time dateTime={PAPER.published}>{PAPER.published}</time> · Preprint
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <ButtonLink href={PAPER.pdf}>Read the PDF</ButtonLink>

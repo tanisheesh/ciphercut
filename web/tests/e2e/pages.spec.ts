@@ -51,6 +51,28 @@ test("buttons and links outside of text are easy to hit", async ({ page }) => {
   expect(small).toEqual([]);
 });
 
+test("the video exists, and is only loaded on request", async ({ page }) => {
+  const loaded: string[] = [];
+  page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(loaded).not.toContain("/ciphercut-demo.mp4");
+
+  const response = await page.request.get("/ciphercut-demo.mp4");
+  expect(response.headers()["content-type"]).toBe("video/mp4");
+  expect((await response.body()).subarray(4, 8).toString()).toBe("ftyp");
+  const poster = await page.locator("video").getAttribute("poster");
+  expect((await page.request.get(poster ?? "")).headers()["content-type"]).toBe("image/jpeg");
+});
+
+test("every post about the project is linked", async ({ page }) => {
+  await page.goto("/");
+  const links = page.getByRole("link", { name: /^Read it on / });
+  await expect(links).toHaveCount(7);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute("href", /^https:\/\//);
+  }
+});
+
 test("the footer shows the year, the author, support links and the live status", async ({
   page,
 }) => {

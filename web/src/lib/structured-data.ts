@@ -1,3 +1,4 @@
+import { VIDEO } from "@/data/launch";
 import { PAPER, PAPER_DOI_URL } from "@/data/paper";
 import { DESCRIPTION, RELEASE_VERSION, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -48,6 +49,17 @@ export const homeJsonLd = {
       license: LICENSE,
       isAccessibleForFree: true,
       author: { "@id": AUTHOR_ID },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#demo-video`,
+      name: VIDEO.title,
+      description: VIDEO.description,
+      uploadDate: `${VIDEO.uploaded}T00:00:00+05:30`,
+      duration: VIDEO.duration,
+      contentUrl: `${SITE_URL}${VIDEO.src}`,
+      thumbnailUrl: `${SITE_URL}${VIDEO.poster}`,
+      publisher: { "@id": AUTHOR_ID },
     },
     {
       "@type": "Person",

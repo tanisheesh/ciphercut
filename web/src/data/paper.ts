@@ -16,5 +16,5 @@ export const PAPER_BIBTEX = `@misc{tanisheesh_ciphercut_paper,
   publisher = {Zenodo},
   doi       = {${PAPER.doi}},
   url       = {${PAPER_DOI_URL}},
-  note      = {Preprint, not peer reviewed}
+  note      = {Preprint}
 }`;

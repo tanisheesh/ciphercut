@@ -1,4 +1,5 @@
 import { OPTIONS, SPEEDUP } from "@/data/content";
+import { POSTS, VIDEO } from "@/data/launch";
 import { formatSeconds, formatSsim } from "@/lib/format";
 import {
   CONTACT_EMAIL,
@@ -16,6 +17,8 @@ const RESULTS = OPTIONS.map(({ blocks, ssim, seconds }) =>
     ? `- ${blocks} encrypted: no activation revealed, ${formatSeconds(seconds)} per photo`
     : `- ${blocks} encrypted: SSIM ${formatSsim(ssim)}, ${formatSeconds(seconds)} per photo`,
 ).join("\n");
+
+const POST_LINKS = POSTS.map(({ site, href }) => `- [Post on ${site}](${href})`).join("\n");
 
 // Keep the pages in step with sitemap.ts.
 const LLMS_TXT = `# ${SITE_NAME}
@@ -47,6 +50,11 @@ The cut after block 5 was ${SPEEDUP.lowest} to ${SPEEDUP.highest} times faster t
 - [Prior art](${docUrl("docs/research/PRIOR_ART.md")}): related work
 - [Setup](${docUrl("docs/SETUP.md")}): how to install and run it
 - [Usage](${docUrl("docs/USAGE.md")}): all commands and options
+
+## Video and posts
+
+- [${VIDEO.title}](${SITE_URL}${VIDEO.src}): ${VIDEO.description}
+${POST_LINKS}
 
 ## Source and author
 

@@ -10,7 +10,7 @@ export const TAGLINE = "What does a partly encrypted neural network give away?";
 export const DESCRIPTION =
   "ciphercut encrypts only the first layers of a neural network, then measures how well a server can rebuild the photo and how long the encryption takes.";
 export const CONTACT_EMAIL = "hi@tanisheesh.in";
-export const LAST_UPDATED = "2026-12-26";
+export const LAST_UPDATED = "2026-12-27";
 
 export function docUrl(path: string): string {
   return `${REPO_URL}/blob/main/${path}`;

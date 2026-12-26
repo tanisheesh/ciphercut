@@ -22,11 +22,6 @@
 <p align="center">
   <a href="https://github.com/tanisheesh/ciphercut/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/ciphercut/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI"></a>
   <a href="https://github.com/tanisheesh/ciphercut/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/ciphercut/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL" alt="CodeQL"></a>
-  <a href="https://doi.org/10.5281/zenodo.25660827"><img src="https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.25660827-1F6FEB?style=flat-square" alt="Preprint DOI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-0F766E?style=flat-square" alt="License"></a>
-  <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
-  <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  <br>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
   <img src="https://img.shields.io/badge/OpenFHE-1F4E79?style=flat-square" alt="OpenFHE">
@@ -34,6 +29,11 @@
   <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white" alt="uv">
+  <a href="https://doi.org/10.5281/zenodo.25660827"><img src="https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.25660827-1F6FEB?style=flat-square" alt="Preprint DOI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-0F766E?style=flat-square" alt="License"></a>
+  <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+  <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <img src="https://komarev.com/ghpvc/?username=tanisheesh-ciphercut&style=flat-square&color=06b6d4&label=views" alt="Views">
 </p>
 
 ---
@@ -58,6 +58,32 @@ recognisable after all five blocks, and that cut is only slightly cheaper than e
 > The leakage numbers are **measured leakage under these attacks**, so they are lower bounds. A stronger attack
 > may recover more. If the client may hold the first layers, ordinary split inference leaks the same activation
 > at almost no cost and is the better choice.
+
+---
+
+## Demo
+
+<p align="center">
+  <a href="https://ciphercut.tanisheesh.in/#video"><img src="web/public/ciphercut-demo.jpg" width="680" alt="Last frame of the 20-second demo video: on this network, there is no good place to cut. Click to watch it on the website."></a>
+</p>
+
+<p align="center"><a href="https://ciphercut.tanisheesh.in/#video">Watch the 20-second video</a></p>
+
+---
+
+## Posts about this project
+
+Find the blog post and the other posts about ciphercut here:
+
+<p align="center">
+  <a href="https://dev.to/tanisheesh/i-encrypted-part-of-a-neural-network-the-photos-still-leaked-4408"><img src="https://img.shields.io/badge/DEV-0A0A0A?style=flat-square&logo=devdotto&logoColor=white" alt="DEV"></a>
+  <a href="https://www.linkedin.com/feed/update/urn:li:share:7542647163873587200"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square" alt="LinkedIn"></a>
+  <a href="https://x.com/tanisheeshh/status/2136885749224230970"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://www.threads.com/@tanisheesh/post/Dha7JgmEQiE"><img src="https://img.shields.io/badge/Threads-000000?style=flat-square&logo=threads&logoColor=white" alt="Threads"></a>
+  <a href="https://bsky.app/profile/tanisheesh.bsky.social/post/3n5lkli3mik2a"><img src="https://img.shields.io/badge/Bluesky-0285FF?style=flat-square&logo=bluesky&logoColor=white" alt="Bluesky"></a>
+  <a href="https://mastodon.social/@tanisheesh/117853611472073475"><img src="https://img.shields.io/badge/Mastodon-6364FF?style=flat-square&logo=mastodon&logoColor=white" alt="Mastodon"></a>
+  <a href="https://www.reddit.com/user/tanisheesh/comments/1yu621o"><img src="https://img.shields.io/badge/Reddit-FF4500?style=flat-square&logo=reddit&logoColor=white" alt="Reddit"></a>
+</p>
 
 ---
 
@@ -93,15 +119,6 @@ recognisable after all five blocks, and that cut is only slightly cheaper than e
 
 Measured on a laptop (Ryzen 5 5625U, 8 threads, WSL 2). Intervals and all tables are in
 [RESULTS.md](docs/RESULTS.md).
-
----
-
-## Live stats
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=tanisheesh-ciphercut&style=flat-square&color=06b6d4&label=views" alt="Views">
-  <a href="https://github.com/tanisheesh/ciphercut/graphs/commit-activity"><img src="https://img.shields.io/github/commit-activity/m/tanisheesh/ciphercut?style=flat-square&label=commits&color=2563EB" alt="Commits per month"></a>
-</p>
 
 ---
 
@@ -143,7 +160,7 @@ Several training seeds, a stronger generative attacker, and a faster packing.
 
 ## Citation
 
-The paper is a preprint and has not been peer reviewed.
+The paper is a preprint:
 
 ```bibtex
 @misc{tanisheesh_ciphercut_paper,
@@ -162,7 +179,7 @@ The paper is a preprint and has not been peer reviewed.
 | Document | Description |
 |---|---|
 | [Results](docs/RESULTS.md) | Generated tables and figures |
-| [Paper](https://ciphercut.tanisheesh.in/paper) ([source](docs/paper/draft.md)) | Preprint, not peer reviewed: problem, method, results and threats to validity |
+| [Paper](https://ciphercut.tanisheesh.in/paper) ([source](docs/paper/draft.md)) | Preprint: problem, method, results and threats to validity |
 | [Protocol](docs/PROTOCOL.md) | Metrics and limits fixed before the main run |
 | [Prior art](docs/research/PRIOR_ART.md) | What already exists and what this adds |
 | [Usage](docs/USAGE.md) | Commands and examples |

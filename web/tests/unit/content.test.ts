@@ -1,7 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ENCRYPTION_FACTOR, LIMITS, NOISE, OPTIONS, SPEEDUP } from "@/data/content";
+import { POSTS, VIDEO } from "@/data/launch";
 import { PAPER } from "@/data/paper";
 import { formatSeconds, formatSsim } from "@/lib/format";
 import { RELEASE_VERSION } from "@/lib/site";
@@ -50,6 +51,14 @@ it("has a picture for every cut", () => {
     if (id === "all") expect(picture).toBeNull();
     else expect(existsSync(resolve(process.cwd(), `public${picture}`))).toBe(true);
   }
+});
+
+it("has a video under 5 MB, and the README links the same video and posts", () => {
+  const size = statSync(resolve(process.cwd(), `public${VIDEO.src}`)).size;
+  expect(size).toBeLessThan(5 * 1024 * 1024);
+  const readme = read("README.md");
+  expect(readme).toContain(`web/public${VIDEO.poster}`);
+  for (const { href } of POSTS) expect(readme).toContain(`<a href="${href}">`);
 });
 
 it("offers the version that the tool, the citation and the changelog name", () => {

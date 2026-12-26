@@ -179,13 +179,15 @@ web/
   scripts/               export_data.py, the only writer of the numbers and photos
   src/app/               pages and routes
   src/components/ui/     primitives without data
-  src/components/features/  header, footer, cut explorer, results table
-  src/data/, src/lib/    saved numbers and texts, formatting, site constants
+  src/components/features/  header, footer, cut explorer, results table, video, posts
+  src/data/, src/lib/    saved numbers, texts and post links, formatting, site constants
+  public/                rebuilt photos, the paper and the demo video
   tests/                 unit and browser tests
 ```
 
 It shows saved results only. There is no login, form, upload or database, so nothing needs a session, a cache store or
-input validation. A unit test compares its numbers with `docs/RESULTS.md`.
+input validation. A unit test compares its numbers with `docs/RESULTS.md`. The demo
+video is served from the site itself and loads only when someone plays it.
 
 | Route (all `GET`, public) | Answer | Caching |
 |---|---|---|

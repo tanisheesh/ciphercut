@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CutExplorer } from "@/components/features/cut-explorer";
+import { DemoVideo } from "@/components/features/demo-video";
+import { ProjectPosts } from "@/components/features/project-posts";
 import { ResultsTable } from "@/components/features/results-table";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
@@ -13,6 +15,7 @@ import {
   SPEEDUP,
   STEPS,
 } from "@/data/content";
+import { VIDEO } from "@/data/launch";
 import {
   RELEASE_URL,
   RELEASE_VERSION,
@@ -89,6 +92,10 @@ export default function HomePage() {
         </div>
       </Section>
 
+      <Section id="video" title="Want the short version?" intro={VIDEO.description}>
+        <DemoVideo />
+      </Section>
+
       <Section id="method" title="How is it measured?">
         <ol className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {STEPS.map(({ title, text }, index) => (
@@ -141,6 +148,14 @@ export default function HomePage() {
           <TextLink href={docUrl("docs/SETUP.md")}>setup guide</TextLink> has the steps for Linux
           and for Windows with WSL 2.
         </p>
+      </Section>
+
+      <Section
+        id="posts"
+        title="Where can I read more about it?"
+        intro="The DEV article tells the whole story. The others are short posts about the same results."
+      >
+        <ProjectPosts />
       </Section>
     </main>
   );
