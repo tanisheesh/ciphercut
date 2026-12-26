@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/RESULTS.md"><strong>Results</strong></a> ·
+  <a href="https://ciphercut.tanisheesh.in"><strong>Live demo</strong></a> ·
+  <a href="docs/RESULTS.md">Results</a> ·
   <a href="docs/USAGE.md">Usage</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/SETUP.md">Setup</a> ·
@@ -39,6 +40,8 @@ Running a whole neural network on encrypted data hides the input but is slow. En
 is cheaper, but the server then sees an intermediate result that it can try to turn back into the image.
 ciphercut measures both sides at five cut points of one small CIFAR-10 network, using real CKKS encryption and
 real reconstruction attacks, for people who study or compare such designs.
+
+> **Live demo →** [https://ciphercut.tanisheesh.in](https://ciphercut.tanisheesh.in) shows what a server can rebuild at each cut.
 
 <p align="center">
   <img src="docs/assets/figures/combined.png" width="680" alt="Leakage and encrypted time by cut: SSIM stays near 1 for cuts 1 to 3, is 0.90 at cut 4 and 0.55 at cut 5, while time rises from 0.2 to 8.7 seconds. Full encryption takes 11.3 seconds.">
@@ -109,6 +112,7 @@ Measured on a laptop (Ryzen 5 5625U, 8 threads, WSL 2). Intervals and all tables
 | Network and attacks | PyTorch on the CPU |
 | Packing | NumPy |
 | Reports | Matplotlib · Markdown · JSON |
+| Website (`web/`) | Next.js · TypeScript · Tailwind CSS · Vercel |
 | Quality | pytest · mypy · ruff · uv · GitHub Actions |
 
 ---
@@ -149,9 +153,10 @@ Several training seeds, a stronger generative attacker, and a faster packing.
 | [Architecture](docs/ARCHITECTURE.md) | Threat model, modules, packing and noise flooding |
 | [Decisions](docs/DECISIONS.md) | Choices, tradeoffs and reversal triggers |
 | [PRD](docs/PRD.md) | Requirements and edge cases |
-| [Release](docs/DEPLOY.md) | How to cut and archive a release |
+| [Deploy and release](docs/DEPLOY.md) | How the website is deployed and a version is released |
 | [Contributing](CONTRIBUTING.md) | Workflow and commit style |
 | [Changelog](CHANGELOG.md) | Release history |
+| [Accessibility](ACCESSIBILITY.md) | Accessibility of the website |
 | [Security](SECURITY.md) | Reporting, and what this software is not |
 
 ---

@@ -13,6 +13,7 @@ Follow these rules on every file you create or modify in **ciphercut**.
   - `data`, `model`, `training`, `folding`, `ckks`, `prefix`: the network and its encrypted form.
   - `attacks/`, `leakage`, `defences`, `cost`, `reach`, `microbench`: one measurement each.
   - `study`, `choose`, `summary`, `tables`, `figures`, `report`, `cli`: orchestration and output.
+- **Website:** `web/` is a Next.js app. The tool never depends on it.
 - **OpenFHE is imported only in `ckks.py`** (and in tests). Do not write cryptography here.
 
 ---
@@ -63,7 +64,29 @@ If the `coderabbit` CLI is installed: `coderabbit review --agent --uncommitted`.
 
 ---
 
-## 5. Git & Commit Rules
+## 5. Website Rules (`web/`)
+
+- Use **pnpm**, never npm, yarn or bun. Pin exact versions.
+- App Router only. Server components by default, `"use client"` only for state or browser APIs. Files are
+  `kebab-case`, exports are named, except where Next.js needs a default export.
+- No `any` and no `@ts-ignore`.
+- **Colours** come from the variables in `web/src/app/globals.css`: neutral surfaces and one accent. No gradients,
+  glows, glass effects or decorative cards.
+- **Numbers** come from `web/src/data/results.json`, which `web/scripts/export_data.py` writes. Never edit that file
+  or the pictures in `web/public/rebuilt/` by hand.
+- Every page needs one `h1`, its own title (under 60 characters), a description (150 to 160) and a canonical address.
+  A new page also goes into `sitemap.ts` and `llms.txt`.
+- Works at 375 px and 1280 px, in light and dark mode, with the keyboard, and with no accessibility violations.
+
+For changes in `web/`, run these in that folder:
+
+```bash
+pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e
+```
+
+---
+
+## 6. Git & Commit Rules
 
 - **Atomic commits:** `<emoji> [#issue] [scope:] <present tense lowercase message>` (see `CONTRIBUTING.md`).
 - **PRs:** titles follow the commit format. Include docs, results and tests in the same PR.

@@ -1,7 +1,36 @@
-# Releasing ciphercut
+# Deploying and releasing ciphercut
 
-ciphercut is a research command-line tool. There is nothing to host. This guide covers cutting a release
-and archiving it. For local use, see [SETUP.md](SETUP.md).
+The website and the tool are independent: a push to `main` updates the website, a tag releases the tool. For
+local use, see [SETUP.md](SETUP.md).
+
+---
+
+## Website
+
+| Item | Value |
+|---|---|
+| Address | https://ciphercut.tanisheesh.in |
+| Host | Vercel, project `ciphercut`, connected to this repository |
+| Root directory | `web` |
+| Node.js | 24, from `web/.nvmrc` |
+| Variables | `NEXT_PUBLIC_APP_URL` (public address), `INDEXNOW_KEY` (search indexing) |
+
+A pull request gets a preview, and a merge to `main` goes live.
+
+Check a deployment:
+
+```bash
+curl -s https://ciphercut.tanisheesh.in/api/health                # "status":"ok"
+curl -sI https://ciphercut.tanisheesh.in | grep -i content-security
+# INDEXNOW_KEY tells the tests that this site has a key. Any value works
+cd web && INDEXNOW_KEY=set BASE_URL=https://ciphercut.tanisheesh.in pnpm test:e2e
+```
+
+To go back, open the project on Vercel, choose the last good deployment and select *Instant Rollback*. Then revert
+the commit on `main`.
+
+`seo-ping.yml` tells Bing and IndexNow about a change after Vercel has deployed it. It needs the repository variable
+`INDEXNOW_KEY` with the same value as on Vercel, and the site as the homepage of the repository.
 
 ---
 

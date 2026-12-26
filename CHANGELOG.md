@@ -20,6 +20,7 @@ First version, not released yet.
 - Noise and channel-reduction defences, tested against an attacker that adapts to them
 - A count of test images whose values leave the encrypted range
 - The saving over full encryption within each round, next to the pooled one
+- A website at [ciphercut.tanisheesh.in](https://ciphercut.tanisheesh.in) that shows what a server can rebuild at each cut
 - The two deciding defence cases repeated with the full attack budget, with the limits they still meet
 
 ### 🔒 Security

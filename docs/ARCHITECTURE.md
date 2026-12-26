@@ -13,6 +13,7 @@ For the fixed metrics, see [PROTOCOL.md](PROTOCOL.md).
 | Network and attacks | PyTorch, CPU build | No GPU needed |
 | Packing | NumPy | Turns layers into slot diagonals. No encryption code |
 | Output | Matplotlib, Markdown, JSON | Every table is generated |
+| Website | Next.js, TypeScript, Tailwind CSS | In `web/`, separate from the tool, hosted on Vercel |
 | Checks | pytest, ruff, mypy, CodeQL, Gitleaks | GitHub Actions |
 
 ---
@@ -76,6 +77,10 @@ flowchart LR
 | `study.py` | Resumable units of work and their order. Decoder training also resumes after each epoch |
 | `summary.py`, `tables.py`, `figures.py`, `report.py` | Saved results to documents |
 | `guard.py` | Peak memory and a clean stop before memory runs out |
+
+`web/` holds the website: static pages and one dynamic endpoint, `/api/health`. It has no database and no login.
+It shows saved results only. `web/scripts/export_data.py` writes its numbers from `results/summary.json` and its
+photos from the galleries of the leakage runs. A test compares the numbers with `docs/RESULTS.md`.
 
 ---
 

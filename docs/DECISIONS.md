@@ -109,9 +109,11 @@ stays visible.
 
 ---
 
-## ADR-09 — Leave out the website parts of the toolkit
+## ADR-09 — The website only shows saved results
 
-There is no website, so `seo-ping.yml`, `ACCESSIBILITY.md` and the hosting files are left out. CI runs on `ubuntu-24.04` instead of `ubuntu-latest`, because the OpenFHE wheel needs
+From cut 4 on, one encrypted image takes 5 to 11 seconds and 2 to 4 GiB of memory, which does not fit a small web
+function. The website in `web/` therefore shows measured numbers and saved reconstructions, and runs no attack or
+encryption. It never takes uploads. Reconsider this if every cut runs in under a second with less than 1 GiB. CI runs on `ubuntu-24.04` instead of `ubuntu-latest`, because the OpenFHE wheel needs
 glibc 2.39.
 
 ---
