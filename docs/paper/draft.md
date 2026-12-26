@@ -349,8 +349,8 @@ private when it is not. A low score must not be read as protection.
 
 ## Use of AI
 
-The code, the experiments and the text of this paper were produced largely by an AI coding assistant (Claude
-Code), working under the author's direction. The author is responsible for the content.
+The author proposed the idea, set the scope and requirements of the study, and is responsible for the content. An AI
+coding assistant (Claude Code) wrote the code, ran the experiments and drafted the text under the author's direction.
 
 ---
 
