@@ -30,12 +30,20 @@ export function SiteFooter() {
     let mounted = true;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-    readHealth(controller.signal)
-      .catch((): HealthState => "degraded")
-      .then((state) => {
-        if (mounted) setHealth(state);
-      })
-      .finally(() => clearTimeout(timer));
+
+    async function check() {
+      let state: HealthState;
+      try {
+        state = await readHealth(controller.signal);
+      } catch {
+        state = "degraded"; // Offline, timed out or not JSON: the label tells the visitor.
+      } finally {
+        clearTimeout(timer);
+      }
+      if (mounted) setHealth(state);
+    }
+
+    void check();
     return () => {
       mounted = false;
       clearTimeout(timer);

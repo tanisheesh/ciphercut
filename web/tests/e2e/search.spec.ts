@@ -2,8 +2,6 @@ import { expect, test } from "@playwright/test";
 
 const SITE = "https://ciphercut.tanisheesh.in";
 
-test.skip(({ isMobile }) => isMobile, "These answers do not depend on the screen size");
-
 test("health answers without being cached", async ({ request }) => {
   const response = await request.get("/api/health");
   expect(response.status()).toBe(200);
@@ -56,6 +54,8 @@ test("each page has its own title, description and address", async ({ page }) =>
     const description = await page.locator('meta[name="description"]').getAttribute("content");
     expect(description?.length).toBeGreaterThanOrEqual(150);
     expect(description?.length).toBeLessThanOrEqual(160);
+    const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+    expect(robots).toBe("index, follow, max-image-preview:large");
   }
   expect(seen.size).toBe(3);
 });

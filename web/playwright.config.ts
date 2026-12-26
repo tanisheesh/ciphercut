@@ -18,6 +18,8 @@ export default defineConfig({
     },
     {
       name: "mobile",
+      // These answers do not depend on the screen size, so the desktop run covers them.
+      testIgnore: "search.spec.ts",
       use: { ...devices["Pixel 7"], viewport: { width: 375, height: 812 } },
     },
   ],
