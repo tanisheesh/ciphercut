@@ -1,6 +1,15 @@
 import { OPTIONS, SPEEDUP } from "@/data/content";
 import { formatSeconds, formatSsim } from "@/lib/format";
-import { CONTACT_EMAIL, DESCRIPTION, REPO_URL, SITE_NAME, SITE_URL, docUrl } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  DESCRIPTION,
+  RELEASE_URL,
+  RELEASE_VERSION,
+  REPO_URL,
+  SITE_NAME,
+  SITE_URL,
+  docUrl,
+} from "@/lib/site";
 
 const RESULTS = OPTIONS.map(({ blocks, ssim, seconds }) =>
   ssim === null
@@ -35,11 +44,13 @@ The cut after block 5 was ${SPEEDUP.lowest} to ${SPEEDUP.highest} times faster t
 - [Results](${docUrl("docs/RESULTS.md")}): all measured tables
 - [Paper draft](${docUrl("docs/paper/draft.md")}): method, results and threats to validity
 - [Prior art](${docUrl("docs/research/PRIOR_ART.md")}): related work
+- [Setup](${docUrl("docs/SETUP.md")}): how to install and run it
 - [Usage](${docUrl("docs/USAGE.md")}): all commands and options
 
 ## Source and author
 
 - [GitHub repository](${REPO_URL})
+- [Release ${RELEASE_VERSION}](${RELEASE_URL}): code, saved results and paper draft
 - [Tanish Poddar](https://tanisheesh.in), ${CONTACT_EMAIL}
 - [Sponsor](https://github.com/sponsors/tanisheesh)
 `;

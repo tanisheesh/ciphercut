@@ -90,7 +90,8 @@ its own index, and `ciphercut choose` needs the saved results, which are in the 
 1. All checks in [SETUP.md](SETUP.md#4-checks) pass on a fresh clone.
 2. `uv run ciphercut report` leaves `git diff docs/RESULTS.md` empty. This shows that the document
    matches the saved results.
-3. The version is the same in `pyproject.toml`, `src/ciphercut/__init__.py` and `CITATION.cff`.
+3. The version is the same in `pyproject.toml`, `src/ciphercut/__init__.py`, `CITATION.cff` and
+   `web/src/lib/site.ts`, which the release links of the website use.
 4. `CHANGELOG.md` has an entry for the version.
 
 ---

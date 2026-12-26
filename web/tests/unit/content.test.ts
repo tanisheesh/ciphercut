@@ -1,15 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  ENCRYPTION_FACTOR,
-  INSTALL_COMMANDS,
-  LIMITS,
-  NOISE,
-  OPTIONS,
-  SPEEDUP,
-} from "@/data/content";
+import { ENCRYPTION_FACTOR, LIMITS, NOISE, OPTIONS, SPEEDUP } from "@/data/content";
 import { formatSeconds, formatSsim } from "@/lib/format";
+import { RELEASE_VERSION } from "@/lib/site";
 
 const read = (path: string) =>
   readFileSync(resolve(process.cwd(), "..", path), "utf8").replaceAll("\r\n", "\n");
@@ -57,7 +51,8 @@ it("has a picture for every cut", () => {
   }
 });
 
-it("shows install commands that the docs also have", () => {
-  const docs = read("docs/SETUP.md") + read("docs/USAGE.md");
-  for (const command of INSTALL_COMMANDS) expect(docs).toContain(command);
+it("offers the version that the tool, the citation and the changelog name", () => {
+  expect(read("pyproject.toml")).toContain(`\nversion = "${RELEASE_VERSION}"\n`);
+  expect(read("CITATION.cff")).toContain(`\nversion: "${RELEASE_VERSION}"\n`);
+  expect(read("CHANGELOG.md")).toContain(`## [${RELEASE_VERSION}] - `);
 });

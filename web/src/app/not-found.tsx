@@ -13,7 +13,7 @@ export default function NotFound() {
     <MessagePage
       label="404"
       title="This page does not exist"
-      text="The link may be old or mistyped. The home page has the demo, the results and the steps to reproduce them."
+      text="The link may be old or mistyped. The home page has the demo, the results and the release."
     >
       <ButtonLink href="/">Go to the home page</ButtonLink>
       <ButtonLink href="/api/health" variant="secondary">

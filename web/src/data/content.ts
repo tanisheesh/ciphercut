@@ -83,9 +83,8 @@ export const LIMITS = [
   "The idea is not new. C2PI did it in 2023 with interactive protocols. This project adds a measurement at every cut with CKKS.",
 ] as const;
 
-export const INSTALL_COMMANDS = [
-  "git clone https://github.com/tanisheesh/ciphercut",
-  "cd ciphercut",
-  "uv sync",
-  "uv run ciphercut choose --max-leakage 0.6",
+export const RELEASE_CONTENTS = [
+  { name: "Code", text: "Training, encryption, attacks and the report generator." },
+  { name: "Saved results", text: "Every measurement behind the numbers on this page." },
+  { name: "Paper draft", text: "The method, the results and what they do not show." },
 ] as const;

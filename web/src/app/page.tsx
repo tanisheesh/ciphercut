@@ -3,18 +3,24 @@ import { CutExplorer } from "@/components/features/cut-explorer";
 import { ResultsTable } from "@/components/features/results-table";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
-import { TerminalBlock } from "@/components/ui/terminal-block";
 import { TextLink } from "@/components/ui/text-link";
 import {
   ENCRYPTION_FACTOR,
-  INSTALL_COMMANDS,
   LIMITS,
   NOISE,
+  RELEASE_CONTENTS,
   SCORED_IMAGES,
   SPEEDUP,
   STEPS,
 } from "@/data/content";
-import { REPO_URL, TAGLINE, docUrl } from "@/lib/site";
+import {
+  RELEASE_URL,
+  RELEASE_VERSION,
+  RELEASE_ZIP_URL,
+  REPO_URL,
+  TAGLINE,
+  docUrl,
+} from "@/lib/site";
 import { homeJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -43,7 +49,7 @@ export default function HomePage() {
       <section aria-label="Try each cut" className="pb-14 sm:pb-20">
         <CutExplorer />
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="#reproduce">Reproduce the results</ButtonLink>
+          <ButtonLink href="#release">Get version {RELEASE_VERSION}</ButtonLink>
           <ButtonLink href={REPO_URL} variant="secondary">
             Source on GitHub
           </ButtonLink>
@@ -113,20 +119,27 @@ export default function HomePage() {
       </Section>
 
       <Section
-        id="reproduce"
-        title="How can I reproduce the results?"
-        intro="ciphercut is a research project, not a product. To see what it found, the demo at the top of this page is enough. The steps below are for people who want to check the numbers themselves."
+        id="release"
+        title={`What is in version ${RELEASE_VERSION}?`}
+        intro="ciphercut is a research project, not an app. The release is a fixed copy of the whole study, so that others can read, check and cite the same version. To see what it found, the demo at the top of this page is enough."
       >
-        <p className={`mb-6 ${PARAGRAPH}`}>
-          You need 64-bit Linux with glibc 2.39, such as Ubuntu 24.04, and{" "}
-          <TextLink href="https://docs.astral.sh/uv/">uv</TextLink>. On Windows, use Ubuntu 24.04
-          under WSL 2.
-        </p>
-        <TerminalBlock label="Install and query the results" commands={INSTALL_COMMANDS} />
+        <ul className="max-w-3xl border-t border-line">
+          {RELEASE_CONTENTS.map(({ name, text }) => (
+            <li key={name} className="border-b border-line py-3 leading-7">
+              <strong className="font-semibold">{name}.</strong> {text}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={RELEASE_URL}>Release notes on GitHub</ButtonLink>
+          <ButtonLink href={RELEASE_ZIP_URL} variant="secondary">
+            Download as ZIP
+          </ButtonLink>
+        </div>
         <p className={`mt-6 ${PARAGRAPH}`}>
-          The last command only reads the saved results. It prints the cheapest cut whose similarity
-          stays under 0.6. To train the network and run the encryption and the attacks again, follow
-          the <TextLink href={docUrl("docs/USAGE.md")}>usage guide</TextLink>.
+          Want to run it yourself? The{" "}
+          <TextLink href={docUrl("docs/SETUP.md")}>setup guide</TextLink> has the steps for Linux
+          and for Windows with WSL 2.
         </p>
       </Section>
     </main>
