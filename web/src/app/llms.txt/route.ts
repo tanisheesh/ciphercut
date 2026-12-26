@@ -43,7 +43,7 @@ The cut after block 5 was ${SPEEDUP.lowest} to ${SPEEDUP.highest} times faster t
 ## Documentation
 
 - [Results](${docUrl("docs/RESULTS.md")}): all measured tables
-- [Paper draft](${docUrl("docs/paper/draft.md")}): method, results and threats to validity
+- [Paper source](${docUrl("docs/paper/draft.md")}): method, results and threats to validity
 - [Prior art](${docUrl("docs/research/PRIOR_ART.md")}): related work
 - [Setup](${docUrl("docs/SETUP.md")}): how to install and run it
 - [Usage](${docUrl("docs/USAGE.md")}): all commands and options

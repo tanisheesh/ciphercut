@@ -112,7 +112,10 @@ Pushing the tag publishes a release, so do it only when the four points above ho
 - Check that the release workflow is green and the notes look right.
 - If the workflow stopped before it created the release, run `gh workflow run release.yml -f tag=v0.1.0`.
 
-### Optional: a DOI
+### Optional: a DOI for the software
+
+The paper has its own DOI, [10.5281/zenodo.25660828](https://doi.org/10.5281/zenodo.25660828). [10.5281/zenodo.25660827](https://doi.org/10.5281/zenodo.25660827) always leads to its newest
+version. `docs/paper/zenodo.json` stores the record, so that a new version is added to it. The software has no DOI.
 
 A DOI is permanent, so a tag does not create one. To archive the newest release on Zenodo later:
 

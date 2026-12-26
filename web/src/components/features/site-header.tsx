@@ -1,6 +1,6 @@
 import { Scissors } from "lucide-react";
 import Link from "next/link";
-import { REPO_URL, SITE_NAME, docUrl } from "@/lib/site";
+import { REPO_URL, SITE_NAME } from "@/lib/site";
 
 const LINK = "inline-flex min-h-10 items-center text-quiet transition-colors hover:text-ink";
 

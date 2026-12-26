@@ -16,12 +16,13 @@
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/SETUP.md">Setup</a> ·
   <a href="docs/DECISIONS.md">Decisions</a> ·
-  <a href="docs/paper/draft.md">Paper draft</a>
+  <a href="https://ciphercut.tanisheesh.in/paper">Paper</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/tanisheesh/ciphercut/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/ciphercut/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI"></a>
   <a href="https://github.com/tanisheesh/ciphercut/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/tanisheesh/ciphercut/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL" alt="CodeQL"></a>
+  <a href="https://doi.org/10.5281/zenodo.25660827"><img src="https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.25660827-1F6FEB?style=flat-square" alt="Preprint DOI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-0F766E?style=flat-square" alt="License"></a>
   <a href="https://github.com/sponsors/tanisheesh"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
   <a href="https://buymeacoffee.com/tanisheesh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
@@ -143,12 +144,28 @@ Several training seeds, a stronger generative attacker, and a faster packing.
 
 ---
 
+## Citation
+
+The paper is a preprint and has not been peer reviewed.
+
+```bibtex
+@misc{tanisheesh_ciphercut_paper,
+  author    = {Poddar, Tanish},
+  title     = {What an encrypted prefix costs and what it leaks: a per-cut measurement with CKKS},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25660828}
+}
+```
+
+---
+
 ## Docs
 
 | Document | Description |
 |---|---|
 | [Results](docs/RESULTS.md) | Generated tables and figures |
-| [Paper draft](docs/paper/draft.md) | Problem, method, results and threats to validity |
+| [Paper](https://ciphercut.tanisheesh.in/paper) ([source](docs/paper/draft.md)) | Preprint, not peer reviewed: problem, method, results and threats to validity |
 | [Protocol](docs/PROTOCOL.md) | Metrics and limits fixed before the main run |
 | [Prior art](docs/research/PRIOR_ART.md) | What already exists and what this adds |
 | [Usage](docs/USAGE.md) | Commands and examples |

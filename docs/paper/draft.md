@@ -1,7 +1,7 @@
 # What an encrypted prefix costs and what it leaks: a per-cut measurement with CKKS
 
-**Tanish Poddar** · Draft, not peer reviewed. Every number comes from `results/` in this repository and
-can be regenerated with `ciphercut report`.
+**Tanish Poddar** · Preprint, not peer reviewed, [doi:10.5281/zenodo.25660828](https://doi.org/10.5281/zenodo.25660828). Every number comes from
+`results/` in this repository and can be regenerated with `ciphercut report`.
 
 **Abstract.** A client can hide an image from a server by encrypting the whole network, or save time by
 encrypting only its first layers and returning the next activation in the clear. We measure what the second
@@ -157,7 +157,7 @@ at most 1% of the root mean square of the plaintext activation. Network time is 
 40 ms round trip. The three baselines are full encryption, plaintext split inference, and fully plaintext
 inference.
 
-All runs use one laptop with an AMD Ryzen 5 5625U (8 threads), no GPU, and 7.9 GB of memory visible to Ubuntu
+All runs use one laptop with an AMD Ryzen 5 5625U (8 threads), no GPU, and 7,944 MiB of memory visible to Ubuntu
 24.04 under WSL 2, with Python 3.12.3, PyTorch 2.16.0 and OpenFHE 1.6.2. Training took 0.9 hours, the RQ1 attacks
 3.9 and the RQ4 runs 8.2. This leaves out the cost runs, interrupted work, and a first round of attacks that we
 discarded after the repair in Section 3.4.
@@ -350,7 +350,8 @@ private when it is not. A low score must not be read as protection.
 ## Use of AI
 
 The author proposed the idea, set the scope and requirements of the study, and is responsible for the content. An AI
-coding assistant (Claude Code) wrote the code, ran the experiments and drafted the text under the author's direction.
+coding assistant (Claude Code) wrote the code, ran the experiments and drafted the text under the author's direction. The
+author reviewed the results and the text.
 
 ---
 

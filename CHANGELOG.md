@@ -8,6 +8,11 @@ This format is based on [Keep a Changelog](https://keepachangelog.com), and rele
 
 ## [Unreleased]
 
+### Added
+
+- The paper as a preprint, [doi:10.5281/zenodo.25660828](https://doi.org/10.5281/zenodo.25660828), with its page at
+  [ciphercut.tanisheesh.in/paper](https://ciphercut.tanisheesh.in/paper).
+
 ---
 
 ## [0.1.0] - 2026-12-26

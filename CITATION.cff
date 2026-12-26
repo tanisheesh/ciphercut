@@ -24,3 +24,17 @@ keywords:
 license: GPL-3.0-or-later
 version: "0.1.0"
 date-released: "2026-12-26"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "What an encrypted prefix costs and what it leaks: a per-cut measurement with CKKS"
+  authors:
+    - family-names: "Poddar"
+      given-names: "Tanish"
+      orcid: "https://orcid.org/0009-0008-3809-4192"
+  year: 2026
+  month: 12
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25660828"
+  url: "https://ciphercut.tanisheesh.in/paper"
