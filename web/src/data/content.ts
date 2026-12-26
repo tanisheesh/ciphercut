@@ -19,7 +19,7 @@ export const OPTIONS: readonly Option[] = [
     ssim,
     seconds,
     peakMib,
-    picture: `/rebuilt/cut${cut}.png`,
+    picture: `/rebuilt/cut${cut}.webp`,
   })),
   {
     id: "all",

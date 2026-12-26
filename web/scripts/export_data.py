@@ -75,7 +75,7 @@ def _save_strip(pictures: torch.Tensor, path: Path) -> None:
     """Put the pictures side by side at their real size of 32 pixels."""
     strip = torch.cat(list(pictures), dim=2).permute(1, 2, 0)
     pixels = (strip.clamp(0, 1) * 255).round().to(torch.uint8).numpy()
-    Image.fromarray(pixels).save(path, optimize=True)
+    Image.fromarray(pixels).save(path, lossless=True)
 
 
 def main() -> None:
@@ -89,8 +89,8 @@ def main() -> None:
         return
     for cut, file in files.items():
         gallery = torch.load(file, weights_only=True)
-        _save_strip(gallery["original"], PICTURES / "original.png")
-        _save_strip(gallery["combined"], PICTURES / f"cut{cut}.png")
+        _save_strip(gallery["original"], PICTURES / "original.webp")
+        _save_strip(gallery["combined"], PICTURES / f"cut{cut}.webp")
     print(PICTURES.relative_to(ROOT))
 
 

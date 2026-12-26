@@ -50,7 +50,7 @@ export function CutExplorer() {
         <figure>
           <figcaption className={STRIP_LABEL}>Photos on the client</figcaption>
           <PhotoStrip
-            src="/rebuilt/original.png"
+            src="/rebuilt/original.webp"
             alt="Test photos from CIFAR-10, among them a ship, a bird and a rider on a horse"
           />
         </figure>
