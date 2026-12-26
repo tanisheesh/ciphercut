@@ -96,13 +96,13 @@ def _git_commit() -> str:
 
 
 def _cpu_name() -> str:
+    fallback = platform.processor() or "unknown"
     try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
-            if line.startswith("model name"):
-                return line.split(":", 1)[1].strip()
+        lines = Path("/proc/cpuinfo").read_text().splitlines()
     except OSError:
-        pass
-    return platform.processor() or "unknown"
+        return fallback
+    names = (line.split(":", 1)[1].strip() for line in lines if line.startswith("model name"))
+    return next(names, fallback)
 
 
 def environment() -> dict[str, Any]:
