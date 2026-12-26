@@ -139,22 +139,31 @@ def strongest(attacks: dict[str, Any]) -> tuple[str, dict[str, float]]:
     return name, attacks[name]["ssim"]
 
 
+def lowest_limit(worst: dict[str, float]) -> float | None:
+    """The strictest fixed limit that the upper end of the interval still meets."""
+    return min((limit for limit in LEAKAGE_LIMITS if worst["high"] <= limit), default=None)
+
+
 def full_budget_checks(
     store: ResultStore, plan: StudyPlan, leakage: dict[str, Any]
 ) -> list[dict[str, Any]]:
     """The deciding RQ4 cases under the smaller and the full attack budget."""
     rows = []
     for cut, defence in plan.full_budget_checks:
+        undefended = leakage["cuts"][str(cut)]["worst"]
         small = store.load(defence_name(cut, defence))
         full = store.load(defence_name(cut, defence, full_budget=True))
+        attack, worst = strongest(full["reconstruction"])
         rows.append(
             {
                 "cut": cut,
                 "defence": defence.name,
                 "small_budget": strongest(small["reconstruction"])[1],
-                "full_budget": strongest(full["reconstruction"])[1],
-                "attack": strongest(full["reconstruction"])[0],
-                "undefended": leakage["cuts"][str(cut)]["worst"],
+                "full_budget": worst,
+                "attack": attack,
+                "undefended": undefended,
+                "limit_met": lowest_limit(worst),
+                "limit_met_undefended": lowest_limit(undefended),
             }
         )
     return rows

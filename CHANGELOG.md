@@ -20,6 +20,7 @@ First version, not released yet.
 - Noise and channel-reduction defences, tested against an attacker that adapts to them
 - A count of test images whose values leave the encrypted range
 - The saving over full encryption within each round, next to the pooled one
+- The two deciding defence cases repeated with the full attack budget, with the limits they still meet
 
 ### 🔒 Security
 - Noise flooding is on whenever a decrypted value goes back to the server

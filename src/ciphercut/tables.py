@@ -20,6 +20,10 @@ def _interval(value: dict[str, float], digits: int = 3) -> str:
     return f"{value['mean']:.{digits}f} [{value['low']:.{digits}f}, {value['high']:.{digits}f}]"
 
 
+def _limit(value: float | None) -> str:
+    return "none" if value is None else f"{value:.1f}"
+
+
 def _cut_label(cut: int) -> str:
     return "full encryption" if cut == FULL_CUT else str(cut)
 
@@ -245,11 +249,21 @@ def check_table(summary: dict[str, Any]) -> str:
             row["defence"],
             _interval(row["small_budget"]),
             f"{_interval(row['full_budget'])} ({row['attack']})",
+            _limit(row["limit_met"]),
             _interval(row["undefended"]),
+            _limit(row["limit_met_undefended"]),
         ]
         for row in summary["defence_checks"]
     ]
-    header = ["Cut", "Defence", "Smaller budget", "Full budget", "No defence, full budget"]
+    header = [
+        "Cut",
+        "Defence",
+        "Smaller budget",
+        "Full budget",
+        "Lowest limit met",
+        "No defence, full budget",
+        "Lowest limit met, no defence",
+    ]
     return table(header, rows)
 
 

@@ -1,0 +1,2008 @@
+{
+ "models": {
+  "polynomial": {
+   "test_accuracy": 0.8205,
+   "val_accuracy": 0.832,
+   "epochs": 30,
+   "parameters": 113770
+  },
+  "relu": {
+   "test_accuracy": 0.8537,
+   "val_accuracy": 0.8622,
+   "epochs": 30,
+   "parameters": 113002
+  }
+ },
+ "leakage": {
+  "cuts": {
+   "1": {
+    "worst": {
+     "mean": 0.9999727714061737,
+     "low": 0.9999697370380163,
+     "high": 0.999975556626916,
+     "count": 500,
+     "attack": "combined",
+     "source_cut": 1
+    },
+    "attacks": {
+     "decoder": {
+      "ssim": {
+       "mean": 0.9962915856838226,
+       "low": 0.9959254919111729,
+       "high": 0.996617106038332,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 40.42927220535278,
+       "low": 40.135276851844786,
+       "high": 40.73507798833847,
+       "count": 500
+      }
+     },
+     "inversion": {
+      "ssim": {
+       "mean": 0.9739045933485031,
+       "low": 0.9709922820955516,
+       "high": 0.9767611824125052,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 38.430728340148924,
+       "low": 37.26336580877304,
+       "high": 39.678728608322146,
+       "count": 500
+      }
+     },
+     "combined": {
+      "ssim": {
+       "mean": 0.9999727714061737,
+       "low": 0.9999697370380163,
+       "high": 0.999975556626916,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 59.90221459960937,
+       "low": 59.830098486137395,
+       "high": 59.95146118183136,
+       "count": 500
+      }
+     },
+     "average_image": {
+      "ssim": {
+       "mean": 0.12562436611764133,
+       "low": 0.11873314501587302,
+       "high": 0.1326663050842937,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 12.579295059204101,
+       "low": 12.379626440930368,
+       "high": 12.775191159319878,
+       "count": 500
+      }
+     }
+    },
+    "attributes": {
+     "class": {
+      "baseline": 0.1,
+      "probe": {
+       "mean": 0.7686,
+       "low": 0.7605,
+       "high": 0.7766025,
+       "count": 10000
+      },
+      "model_output": {
+       "mean": 0.8205,
+       "low": 0.8132,
+       "high": 0.8279,
+       "count": 10000
+      }
+     },
+     "brightness": {
+      "baseline": 0.256,
+      "probe": {
+       "mean": 0.9719,
+       "low": 0.9685,
+       "high": 0.975,
+       "count": 10000
+      },
+      "decoder_output": {
+       "mean": 0.9945,
+       "low": 0.993,
+       "high": 0.996,
+       "count": 10000
+      }
+     }
+    },
+    "activation_shape": [
+     32,
+     16,
+     16
+    ]
+   },
+   "2": {
+    "worst": {
+     "mean": 0.9990925681591034,
+     "low": 0.9990374365448952,
+     "high": 0.999143631017208,
+     "count": 500,
+     "attack": "combined",
+     "source_cut": 2
+    },
+    "attacks": {
+     "decoder": {
+      "ssim": {
+       "mean": 0.9832006440162658,
+       "low": 0.9818655973941087,
+       "high": 0.984428969848156,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 34.34813315963745,
+       "low": 34.028669511508944,
+       "high": 34.675007864761355,
+       "count": 500
+      }
+     },
+     "inversion": {
+      "ssim": {
+       "mean": 0.9404793973565102,
+       "low": 0.9341216005027294,
+       "high": 0.9465623555898667,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 30.12817852020264,
+       "low": 29.503192944908143,
+       "high": 30.770266330432893,
+       "count": 500
+      }
+     },
+     "combined": {
+      "ssim": {
+       "mean": 0.9990925681591034,
+       "low": 0.9990374365448952,
+       "high": 0.999143631017208,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 49.158947883605954,
+       "low": 48.966668556404116,
+       "high": 49.34367601604462,
+       "count": 500
+      }
+     },
+     "average_image": {
+      "ssim": {
+       "mean": 0.12562436611764133,
+       "low": 0.11873314501587302,
+       "high": 0.1326663050842937,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 12.579295059204101,
+       "low": 12.379626440930368,
+       "high": 12.775191159319878,
+       "count": 500
+      }
+     }
+    },
+    "attributes": {
+     "class": {
+      "baseline": 0.1,
+      "probe": {
+       "mean": 0.7806,
+       "low": 0.7729,
+       "high": 0.7885025,
+       "count": 10000
+      },
+      "model_output": {
+       "mean": 0.8205,
+       "low": 0.8132,
+       "high": 0.8279,
+       "count": 10000
+      }
+     },
+     "brightness": {
+      "baseline": 0.256,
+      "probe": {
+       "mean": 0.9688,
+       "low": 0.9653,
+       "high": 0.9721,
+       "count": 10000
+      },
+      "decoder_output": {
+       "mean": 0.9846,
+       "low": 0.9821,
+       "high": 0.9869,
+       "count": 10000
+      }
+     }
+    },
+    "activation_shape": [
+     32,
+     16,
+     16
+    ]
+   },
+   "3": {
+    "worst": {
+     "mean": 0.9844423059225083,
+     "low": 0.9822666499316692,
+     "high": 0.9864151697725058,
+     "count": 500,
+     "attack": "combined",
+     "source_cut": 3
+    },
+    "attacks": {
+     "decoder": {
+      "ssim": {
+       "mean": 0.934023120880127,
+       "low": 0.9307661559283734,
+       "high": 0.9371555297523737,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 28.619320808410645,
+       "low": 28.31700384197235,
+       "high": 28.93269349794388,
+       "count": 500
+      }
+     },
+     "inversion": {
+      "ssim": {
+       "mean": 0.7615180905014276,
+       "low": 0.7514683233223856,
+       "high": 0.7715364217724651,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 22.11636881828308,
+       "low": 21.763340160369875,
+       "high": 22.461422418403625,
+       "count": 500
+      }
+     },
+     "combined": {
+      "ssim": {
+       "mean": 0.9844423059225083,
+       "low": 0.9822666499316692,
+       "high": 0.9864151697725058,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 37.1270597114563,
+       "low": 36.74614523229599,
+       "high": 37.518468100643155,
+       "count": 500
+      }
+     },
+     "average_image": {
+      "ssim": {
+       "mean": 0.12562436611764133,
+       "low": 0.11873314501587302,
+       "high": 0.1326663050842937,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 12.579295059204101,
+       "low": 12.379626440930368,
+       "high": 12.775191159319878,
+       "count": 500
+      }
+     }
+    },
+    "attributes": {
+     "class": {
+      "baseline": 0.1,
+      "probe": {
+       "mean": 0.7889,
+       "low": 0.7810975,
+       "high": 0.7968025,
+       "count": 10000
+      },
+      "model_output": {
+       "mean": 0.8205,
+       "low": 0.8132,
+       "high": 0.8279,
+       "count": 10000
+      }
+     },
+     "brightness": {
+      "baseline": 0.256,
+      "probe": {
+       "mean": 0.9393,
+       "low": 0.9347975,
+       "high": 0.944,
+       "count": 10000
+      },
+      "decoder_output": {
+       "mean": 0.9743,
+       "low": 0.9713,
+       "high": 0.9774,
+       "count": 10000
+      }
+     }
+    },
+    "activation_shape": [
+     64,
+     8,
+     8
+    ]
+   },
+   "4": {
+    "worst": {
+     "mean": 0.8952476737946272,
+     "low": 0.888241175564006,
+     "high": 0.9021651251584292,
+     "count": 500,
+     "attack": "combined",
+     "source_cut": 4
+    },
+    "attacks": {
+     "decoder": {
+      "ssim": {
+       "mean": 0.8076229547262191,
+       "low": 0.8008511112421751,
+       "high": 0.8148744954377413,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 23.349591873168944,
+       "low": 23.068189372587202,
+       "high": 23.636962681102755,
+       "count": 500
+      }
+     },
+     "inversion": {
+      "ssim": {
+       "mean": 0.5820810000747442,
+       "low": 0.5721841992594302,
+       "high": 0.5917960351318121,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 18.586107091903685,
+       "low": 18.318150747251508,
+       "high": 18.856550120830534,
+       "count": 500
+      }
+     },
+     "combined": {
+      "ssim": {
+       "mean": 0.8952476737946272,
+       "low": 0.888241175564006,
+       "high": 0.9021651251584292,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 27.593914353370668,
+       "low": 27.185891953611375,
+       "high": 28.028183925175668,
+       "count": 500
+      }
+     },
+     "average_image": {
+      "ssim": {
+       "mean": 0.12562436611764133,
+       "low": 0.11873314501587302,
+       "high": 0.1326663050842937,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 12.579295059204101,
+       "low": 12.379626440930368,
+       "high": 12.775191159319878,
+       "count": 500
+      }
+     }
+    },
+    "attributes": {
+     "class": {
+      "baseline": 0.1,
+      "probe": {
+       "mean": 0.8146,
+       "low": 0.8073,
+       "high": 0.8219025,
+       "count": 10000
+      },
+      "model_output": {
+       "mean": 0.8205,
+       "low": 0.8132,
+       "high": 0.8279,
+       "count": 10000
+      }
+     },
+     "brightness": {
+      "baseline": 0.256,
+      "probe": {
+       "mean": 0.8663,
+       "low": 0.8598975,
+       "high": 0.873,
+       "count": 10000
+      },
+      "decoder_output": {
+       "mean": 0.9209,
+       "low": 0.9158,
+       "high": 0.926,
+       "count": 10000
+      }
+     }
+    },
+    "activation_shape": [
+     64,
+     8,
+     8
+    ]
+   },
+   "5": {
+    "worst": {
+     "mean": 0.5532486936673522,
+     "low": 0.5412676658492536,
+     "high": 0.5651516396172345,
+     "count": 500,
+     "attack": "combined",
+     "source_cut": 5
+    },
+    "attacks": {
+     "decoder": {
+      "ssim": {
+       "mean": 0.5227881397157907,
+       "low": 0.5108138285715133,
+       "high": 0.5351168436251581,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 18.059641647338868,
+       "low": 17.817734783315657,
+       "high": 18.31045035481453,
+       "count": 500
+      }
+     },
+     "inversion": {
+      "ssim": {
+       "mean": 0.18372899939841592,
+       "low": 0.1717843414434814,
+       "high": 0.19569911475885893,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 12.214410902023316,
+       "low": 11.873681756043434,
+       "high": 12.530796564412116,
+       "count": 500
+      }
+     },
+     "combined": {
+      "ssim": {
+       "mean": 0.5532486936673522,
+       "low": 0.5412676658492536,
+       "high": 0.5651516396172345,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 18.792181734085084,
+       "low": 18.47429425845146,
+       "high": 19.111457470846176,
+       "count": 500
+      }
+     },
+     "average_image": {
+      "ssim": {
+       "mean": 0.12562436611764133,
+       "low": 0.11873314501587302,
+       "high": 0.1326663050842937,
+       "count": 500
+      },
+      "psnr_db": {
+       "mean": 12.579295059204101,
+       "low": 12.379626440930368,
+       "high": 12.775191159319878,
+       "count": 500
+      }
+     }
+    },
+    "attributes": {
+     "class": {
+      "baseline": 0.1,
+      "probe": {
+       "mean": 0.8158,
+       "low": 0.8081,
+       "high": 0.8232,
+       "count": 10000
+      },
+      "model_output": {
+       "mean": 0.8205,
+       "low": 0.8132,
+       "high": 0.8279,
+       "count": 10000
+      }
+     },
+     "brightness": {
+      "baseline": 0.256,
+      "probe": {
+       "mean": 0.7322,
+       "low": 0.7233,
+       "high": 0.7410025,
+       "count": 10000
+      },
+      "decoder_output": {
+       "mean": 0.7956,
+       "low": 0.7876974999999999,
+       "high": 0.8031,
+       "count": 10000
+      }
+     }
+    },
+    "activation_shape": [
+     64,
+     4,
+     4
+    ]
+   }
+  },
+  "rises_with_depth": {
+   "decoder": [],
+   "inversion": [],
+   "combined": []
+  },
+  "below_average_image": {
+   "decoder": [],
+   "inversion": [],
+   "combined": []
+  }
+ },
+ "cost": {
+  "1": {
+   "cut": 1,
+   "mode": "flooding",
+   "images": 12,
+   "online_s": 0.20979677399964203,
+   "online_low_s": 0.16248673225186394,
+   "online_high_s": 0.3907101717520618,
+   "round_online_s": [
+    0.15166224799804695,
+    0.49054819599996335,
+    0.20979677399964203
+   ],
+   "client_s": 0.05654604349956571,
+   "encode_s": 0.1831703214979825,
+   "keygen_s": 0.15265226199971949,
+   "network_s": 0.16667216,
+   "peak_mib": 892.40625,
+   "max_relative_error": 0.0020620536948390044,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.15616191149911174,
+     "rotations": 22,
+     "plain_mults": 128
+    }
+   ],
+   "setup": {
+    "mode": "flooding",
+    "ring_dimension": 16384,
+    "large_digits": 2,
+    "depth": 2,
+    "noise_bits": 4.433457905836495,
+    "keygen_s": 0.11281798799882381,
+    "rotation_keys": 22,
+    "rotation_key_mib": 66.04227638244629,
+    "encoded_weights_mib": 48.0,
+    "relinearisation_key_mib": 3.0019140243530273,
+    "input_ciphertext_mib": 0.7509450912475586,
+    "output_ciphertext_mib": 0.25101757049560547
+   }
+  },
+  "2": {
+   "cut": 2,
+   "mode": "flooding",
+   "images": 12,
+   "online_s": 0.4674768100062465,
+   "online_low_s": 0.4418161959945337,
+   "online_high_s": 0.7877809329909269,
+   "round_online_s": [
+    0.45421762149771894,
+    0.8111803014894576,
+    0.448763126504673
+   ],
+   "client_s": 0.044483816499905515,
+   "encode_s": 0.5914550289994622,
+   "keygen_s": 0.4080415219996212,
+   "network_s": 0.20864368,
+   "peak_mib": 1150.15234375,
+   "max_relative_error": 0.0014533362616469718,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.1755492105007761,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 0.2517636585052969,
+     "rotations": 55,
+     "plain_mults": 392
+    }
+   ],
+   "setup": {
+    "mode": "flooding",
+    "ring_dimension": 16384,
+    "large_digits": 5,
+    "depth": 4,
+    "noise_bits": 4.4113378819658795,
+    "keygen_s": 0.36327238800004125,
+    "rotation_keys": 55,
+    "rotation_key_mib": 316.4011564254761,
+    "encoded_weights_mib": 227.0,
+    "relinearisation_key_mib": 8.753560066223145,
+    "input_ciphertext_mib": 1.2511777877807617,
+    "output_ciphertext_mib": 0.25112438201904297
+   }
+  },
+  "3": {
+   "cut": 3,
+   "mode": "flooding",
+   "images": 12,
+   "online_s": 2.4640451280042726,
+   "online_low_s": 2.281454202511668,
+   "online_high_s": 3.263422612284785,
+   "round_online_s": [
+    2.389658863493878,
+    3.5833836620213333,
+    2.2048167270163503
+   ],
+   "client_s": 0.08419284000001426,
+   "encode_s": 2.1429814550060655,
+   "keygen_s": 1.0199739059989952,
+   "network_s": 0.41707664,
+   "peak_mib": 1438.0703125,
+   "max_relative_error": 0.0016749814302769925,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.5578620909955134,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 0.9807955019955443,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 0.8461926875033896,
+     "rotations": 58,
+     "plain_mults": 648
+    }
+   ],
+   "setup": {
+    "mode": "flooding",
+    "ring_dimension": 32768,
+    "large_digits": 2,
+    "depth": 6,
+    "noise_bits": 4.938680646615078,
+    "keygen_s": 0.9814278439998816,
+    "rotation_keys": 79,
+    "rotation_key_mib": 690.2057504653931,
+    "encoded_weights_mib": 1200.0,
+    "relinearisation_key_mib": 12.003050804138184,
+    "input_ciphertext_mib": 3.501410484313965,
+    "output_ciphertext_mib": 0.5012311935424805
+   }
+  },
+  "4": {
+   "cut": 4,
+   "mode": "flooding",
+   "images": 12,
+   "online_s": 5.207331807475384,
+   "online_low_s": 4.886634009271802,
+   "online_high_s": 6.601737053511897,
+   "round_online_s": [
+    4.986781186971257,
+    6.214158371470148,
+    5.85847018598588
+   ],
+   "client_s": 0.09974974799979464,
+   "encode_s": 5.461632575501881,
+   "keygen_s": 2.2075172949998887,
+   "network_s": 0.5009912,
+   "peak_mib": 2194.80078125,
+   "max_relative_error": 0.0017626890202677241,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.7115774740004781,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 1.3811748359948979,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 1.3559993115027282,
+     "rotations": 58,
+     "plain_mults": 648
+    },
+    {
+     "layer": 4,
+     "seconds": 1.5454836295102723,
+     "rotations": 93,
+     "plain_mults": 1575
+    }
+   ],
+   "setup": {
+    "mode": "flooding",
+    "ring_dimension": 32768,
+    "large_digits": 3,
+    "depth": 8,
+    "noise_bits": 4.919493906589871,
+    "keygen_s": 2.2075172949998887,
+    "rotation_keys": 117,
+    "rotation_key_mib": 1322.8520936965942,
+    "encoded_weights_mib": 2965.25,
+    "relinearisation_key_mib": 19.504117012023926,
+    "input_ciphertext_mib": 4.501643180847168,
+    "output_ciphertext_mib": 0.501338005065918
+   }
+  },
+  "5": {
+   "cut": 5,
+   "mode": "flooding",
+   "images": 12,
+   "online_s": 8.666435710003952,
+   "online_low_s": 8.312799900014625,
+   "online_high_s": 11.695781150043558,
+   "round_online_s": [
+    8.666435710003952,
+    8.220637557528335,
+    11.983584113504094
+   ],
+   "client_s": 0.1057286479999675,
+   "encode_s": 9.210041425020336,
+   "keygen_s": 4.485898549999547,
+   "network_s": 0.58392272,
+   "peak_mib": 4046.6171875,
+   "max_relative_error": 0.00364410374856738,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.9828120095039594,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 1.8005467519924423,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 1.9858964075006043,
+     "rotations": 58,
+     "plain_mults": 648
+    },
+    {
+     "layer": 4,
+     "seconds": 2.5976375054833625,
+     "rotations": 93,
+     "plain_mults": 1575
+    },
+    {
+     "layer": 5,
+     "seconds": 1.3445094285079904,
+     "rotations": 98,
+     "plain_mults": 1444
+    }
+   ],
+   "setup": {
+    "mode": "flooding",
+    "ring_dimension": 32768,
+    "large_digits": 6,
+    "depth": 10,
+    "noise_bits": 4.890506576104449,
+    "keygen_s": 4.485898549999547,
+    "rotation_keys": 137,
+    "rotation_key_mib": 2970.6107778549194,
+    "encoded_weights_mib": 5419.75,
+    "relinearisation_key_mib": 42.007140159606934,
+    "input_ciphertext_mib": 5.501875877380371,
+    "output_ciphertext_mib": 0.5014448165893555
+   }
+  },
+  "6": {
+   "cut": 6,
+   "mode": "standard",
+   "images": 12,
+   "online_s": 11.315347713456504,
+   "online_low_s": 9.289508954749635,
+   "online_high_s": 16.477014433014574,
+   "round_online_s": [
+    17.870409935490443,
+    9.181546868499936,
+    12.877485831946615
+   ],
+   "client_s": 0.038939254499382514,
+   "encode_s": 12.391550792999624,
+   "keygen_s": 3.5156914959998176,
+   "network_s": 0.58554976,
+   "peak_mib": 3217.62109375,
+   "max_relative_error": 6.208066357068702e-07,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.9612613284907638,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 2.0950005115023487,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 2.1577204664727105,
+     "rotations": 58,
+     "plain_mults": 648
+    },
+    {
+     "layer": 4,
+     "seconds": 3.3005197200081966,
+     "rotations": 93,
+     "plain_mults": 1575
+    },
+    {
+     "layer": 5,
+     "seconds": 1.7838143224862506,
+     "rotations": 98,
+     "plain_mults": 1444
+    },
+    {
+     "layer": 6,
+     "seconds": 0.9177651269947091,
+     "rotations": 63,
+     "plain_mults": 1033
+    }
+   ],
+   "setup": {
+    "mode": "standard",
+    "ring_dimension": 32768,
+    "large_digits": 3,
+    "depth": 11,
+    "noise_bits": null,
+    "keygen_s": 3.2870203789998413,
+    "rotation_keys": 173,
+    "rotation_key_mib": 2077.561514854431,
+    "encoded_weights_mib": 6983.0,
+    "relinearisation_key_mib": 24.00485897064209,
+    "input_ciphertext_mib": 6.00197696685791,
+    "output_ciphertext_mib": 0.5014829635620117
+   }
+  }
+ },
+ "cost_without_flooding": {
+  "1": {
+   "cut": 1,
+   "mode": "standard",
+   "images": 12,
+   "online_s": 0.12055584900053873,
+   "online_low_s": 0.10200288425107829,
+   "online_high_s": 0.18749824424685357,
+   "round_online_s": [
+    0.12055584900053873,
+    0.20260038349806564,
+    0.09933054749899384
+   ],
+   "client_s": 0.012780864000433212,
+   "encode_s": 0.143873528504173,
+   "keygen_s": 0.12669433599967306,
+   "network_s": 0.16667216,
+   "peak_mib": 887.0625,
+   "max_relative_error": 8.550111627580012e-07,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.10807853200003592,
+     "rotations": 22,
+     "plain_mults": 128
+    }
+   ],
+   "setup": {
+    "mode": "standard",
+    "ring_dimension": 16384,
+    "large_digits": 2,
+    "depth": 2,
+    "noise_bits": null,
+    "keygen_s": 0.12669433599967306,
+    "rotation_keys": 22,
+    "rotation_key_mib": 55.03833198547363,
+    "encoded_weights_mib": 48.0,
+    "relinearisation_key_mib": 2.501734733581543,
+    "input_ciphertext_mib": 0.7509450912475586,
+    "output_ciphertext_mib": 0.25101757049560547
+   }
+  },
+  "2": {
+   "cut": 2,
+   "mode": "standard",
+   "images": 12,
+   "online_s": 0.4450981049949405,
+   "online_low_s": 0.4017430962464914,
+   "online_high_s": 0.6695731054912812,
+   "round_online_s": [
+    0.4450981049949405,
+    0.687350040491765,
+    0.38880954350133834
+   ],
+   "client_s": 0.015206549499907851,
+   "encode_s": 0.6401480414951948,
+   "keygen_s": 0.3574958669996704,
+   "network_s": 0.20864368,
+   "peak_mib": 1061.1484375,
+   "max_relative_error": 5.857646798890552e-07,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.17539148000241767,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 0.25614292399814076,
+     "rotations": 55,
+     "plain_mults": 392
+    }
+   ],
+   "setup": {
+    "mode": "standard",
+    "ring_dimension": 16384,
+    "large_digits": 3,
+    "depth": 4,
+    "noise_bits": null,
+    "keygen_s": 0.3574958669996704,
+    "rotation_keys": 55,
+    "rotation_key_mib": 198.11827945709229,
+    "encoded_weights_mib": 227.0,
+    "relinearisation_key_mib": 5.252594947814941,
+    "input_ciphertext_mib": 1.2511777877807617,
+    "output_ciphertext_mib": 0.25112438201904297
+   }
+  },
+  "3": {
+   "cut": 3,
+   "mode": "standard",
+   "images": 12,
+   "online_s": 2.2827848689908024,
+   "online_low_s": 1.8692715480149218,
+   "online_high_s": 3.293235678016117,
+   "round_online_s": [
+    2.2827848689908024,
+    3.3907494080162905,
+    1.8442269910069626
+   ],
+   "client_s": 0.02809046049924291,
+   "encode_s": 2.3120025140096914,
+   "keygen_s": 1.0615844339999967,
+   "network_s": 0.41707536,
+   "peak_mib": 1328.62890625,
+   "max_relative_error": 1.1596020831853837e-06,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.48615899100059323,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 1.0205532479931207,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 0.7376359954946565,
+     "rotations": 58,
+     "plain_mults": 648
+    }
+   ],
+   "setup": {
+    "mode": "standard",
+    "ring_dimension": 32768,
+    "large_digits": 2,
+    "depth": 6,
+    "noise_bits": null,
+    "keygen_s": 1.0615844339999967,
+    "rotation_keys": 79,
+    "rotation_key_mib": 623.1920747756958,
+    "encoded_weights_mib": 1200.0,
+    "relinearisation_key_mib": 11.002856254577637,
+    "input_ciphertext_mib": 3.5014028549194336,
+    "output_ciphertext_mib": 0.5012235641479492
+   }
+  },
+  "4": {
+   "cut": 4,
+   "mode": "standard",
+   "images": 12,
+   "online_s": 4.577056403998995,
+   "online_low_s": 4.388078331020097,
+   "online_high_s": 4.9806160694688515,
+   "round_online_s": [
+    4.6706101169961585,
+    4.577056403998995,
+    4.612907790503414
+   ],
+   "client_s": 0.02876951249982085,
+   "encode_s": 4.949595867504286,
+   "keygen_s": 1.5528679680001005,
+   "network_s": 0.50098992,
+   "peak_mib": 1816.359375,
+   "max_relative_error": 1.8761020084584991e-06,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.643811377507518,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 1.2466554829925371,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 1.1682894729938198,
+     "rotations": 58,
+     "plain_mults": 648
+    },
+    {
+     "layer": 4,
+     "seconds": 1.4355491615046958,
+     "rotations": 93,
+     "plain_mults": 1575
+    }
+   ],
+   "setup": {
+    "mode": "standard",
+    "ring_dimension": 32768,
+    "large_digits": 2,
+    "depth": 8,
+    "noise_bits": null,
+    "keygen_s": 1.5132202439999674,
+    "rotation_keys": 117,
+    "rotation_key_mib": 976.3100461959839,
+    "encoded_weights_mib": 2965.25,
+    "relinearisation_key_mib": 14.003417015075684,
+    "input_ciphertext_mib": 4.501635551452637,
+    "output_ciphertext_mib": 0.5013303756713867
+   }
+  },
+  "5": {
+   "cut": 5,
+   "mode": "standard",
+   "images": 12,
+   "online_s": 8.15747440250334,
+   "online_low_s": 7.645675066233252,
+   "online_high_s": 10.973870394500864,
+   "round_online_s": [
+    8.15747440250334,
+    7.570085594993088,
+    11.1094661079851
+   ],
+   "client_s": 0.03489678649975758,
+   "encode_s": 9.055059441983303,
+   "keygen_s": 3.3216034200013382,
+   "network_s": 0.5839201599999999,
+   "peak_mib": 2851.7890625,
+   "max_relative_error": 2.3010688742372533e-06,
+   "same_prediction": 12,
+   "layers": [
+    {
+     "layer": 1,
+     "seconds": 0.8448393965054493,
+     "rotations": 22,
+     "plain_mults": 128
+    },
+    {
+     "layer": 2,
+     "seconds": 1.7548836560104064,
+     "rotations": 55,
+     "plain_mults": 392
+    },
+    {
+     "layer": 3,
+     "seconds": 1.9329174710042025,
+     "rotations": 58,
+     "plain_mults": 648
+    },
+    {
+     "layer": 4,
+     "seconds": 2.3890324694889387,
+     "rotations": 93,
+     "plain_mults": 1575
+    },
+    {
+     "layer": 5,
+     "seconds": 1.213885902495349,
+     "rotations": 98,
+     "plain_mults": 1444
+    }
+   ],
+   "setup": {
+    "mode": "standard",
+    "ring_dimension": 32768,
+    "large_digits": 3,
+    "depth": 10,
+    "noise_bits": null,
+    "keygen_s": 3.1599864969994087,
+    "rotation_keys": 137,
+    "rotation_key_mib": 1814.9603204727173,
+    "encoded_weights_mib": 5419.75,
+    "relinearisation_key_mib": 22.50460147857666,
+    "input_ciphertext_mib": 5.501860618591309,
+    "output_ciphertext_mib": 0.501429557800293
+   }
+  }
+ },
+ "plaintext": {
+  "prefix_s": {
+   "1": 0.00014806800027145073,
+   "2": 0.0002530164997551765,
+   "3": 0.00046971749998192536,
+   "4": 0.0006797064997954294,
+   "5": 0.0006608634998883645
+  },
+  "full_s": 0.0007074055001794477,
+  "repeats": 200,
+  "cpu_busy_percent_before": 2.3
+ },
+ "predictions": {
+  "layers": {
+   "ring_dimension": 16384,
+   "convolution": {
+    "evaluate_s": 0.15083999800208403,
+    "encode_s": 0.1744377509912738,
+    "rotations": 22,
+    "plain_mults": 128,
+    "max_error": 2.5585450424969736e-10
+   },
+   "dense": {
+    "evaluate_s": 0.6203623820083521,
+    "encode_s": 1.1103452409706733,
+    "rotations": 63,
+    "plain_mults": 1033,
+    "max_error": 7.773264254495871e-10
+   },
+   "activation": {
+    "evaluate_s": 0.004385799000374391,
+    "max_error": 1.9412860208234406e-10
+   }
+  },
+  "cuts": {
+   "1": {
+    "ring_dimension": 16384,
+    "depth": 2,
+    "predicted_evaluate_s": 0.10519497706991388,
+    "predicted_encode_s": 0.1282872318988666,
+    "rotation_key_mib": 66.04227638244629,
+    "predicted_peak_mib": 416.0422763824463
+   },
+   "2": {
+    "ring_dimension": 16384,
+    "depth": 4,
+    "predicted_evaluate_s": 0.41841442785516847,
+    "predicted_encode_s": 0.5359946800672333,
+    "rotation_key_mib": 316.4011564254761,
+    "predicted_peak_mib": 666.4011564254761
+   },
+   "3": {
+    "ring_dimension": 32768,
+    "depth": 6,
+    "predicted_evaluate_s": 1.6462113690540718,
+    "predicted_encode_s": 1.7553155041459831,
+    "rotation_key_mib": 690.2057504653931,
+    "predicted_peak_mib": 1040.205750465393
+   },
+   "4": {
+    "ring_dimension": 32768,
+    "depth": 8,
+    "predicted_evaluate_s": 3.906048864252625,
+    "predicted_encode_s": 5.450416270909045,
+    "rotation_key_mib": 1322.8520936965942,
+    "predicted_peak_mib": 1672.8520936965942
+   },
+   "5": {
+    "ring_dimension": 32768,
+    "depth": 10,
+    "predicted_evaluate_s": 6.946566115586393,
+    "predicted_encode_s": 8.18609525078864,
+    "rotation_key_mib": 2970.6107778549194,
+    "predicted_peak_mib": 3320.6107778549194
+   },
+   "6": {
+    "ring_dimension": 32768,
+    "depth": 11,
+    "predicted_evaluate_s": 8.228262375346276,
+    "predicted_encode_s": 9.570673505022569,
+    "rotation_key_mib": 2077.561514854431,
+    "predicted_peak_mib": 2427.561514854431
+   }
+  },
+  "peak_mib": 1607.24609375,
+  "cpu_busy_percent_before": 0.0
+ },
+ "reach": {
+  "1": {
+   "calibration_max": 38.41737747192383,
+   "limit": 614.6780395507812,
+   "test_median": 10.408288955688477,
+   "test_max": 43.93303298950195,
+   "beyond_limit": 0,
+   "images": 10000
+  },
+  "2": {
+   "calibration_max": 23.346633911132812,
+   "limit": 373.546142578125,
+   "test_median": 4.964038372039795,
+   "test_max": 32.938148498535156,
+   "beyond_limit": 0,
+   "images": 10000
+  },
+  "3": {
+   "calibration_max": 16.777629852294922,
+   "limit": 268.44207763671875,
+   "test_median": 5.995265483856201,
+   "test_max": 55.94295883178711,
+   "beyond_limit": 0,
+   "images": 10000
+  },
+  "4": {
+   "calibration_max": 17.210844039916992,
+   "limit": 275.3735046386719,
+   "test_median": 5.401244163513184,
+   "test_max": 92.33821868896484,
+   "beyond_limit": 0,
+   "images": 10000
+  },
+  "5": {
+   "calibration_max": 9.058042526245117,
+   "limit": 144.92868041992188,
+   "test_median": 1.513319492340088,
+   "test_max": 192.57521057128906,
+   "beyond_limit": 1,
+   "images": 10000
+  },
+  "6": {
+   "calibration_max": 32.73214340209961,
+   "limit": 523.7142944335938,
+   "test_median": 7.252568244934082,
+   "test_max": 206.59751892089844,
+   "beyond_limit": 0,
+   "images": 10000
+  }
+ },
+ "choices": [
+  {
+   "limit": 0.9,
+   "cut": 5,
+   "full_encryption": false,
+   "seconds": 8.666435710003952,
+   "speedup": 1.305651837974731
+  },
+  {
+   "limit": 0.8,
+   "cut": 5,
+   "full_encryption": false,
+   "seconds": 8.666435710003952,
+   "speedup": 1.305651837974731
+  },
+  {
+   "limit": 0.7,
+   "cut": 5,
+   "full_encryption": false,
+   "seconds": 8.666435710003952,
+   "speedup": 1.305651837974731
+  },
+  {
+   "limit": 0.6,
+   "cut": 5,
+   "full_encryption": false,
+   "seconds": 8.666435710003952,
+   "speedup": 1.305651837974731
+  },
+  {
+   "limit": 0.5,
+   "cut": 6,
+   "full_encryption": true,
+   "seconds": 11.315347713456504,
+   "speedup": 1.0
+  },
+  {
+   "limit": 0.4,
+   "cut": 6,
+   "full_encryption": true,
+   "seconds": 11.315347713456504,
+   "speedup": 1.0
+  },
+  {
+   "limit": 0.3,
+   "cut": 6,
+   "full_encryption": true,
+   "seconds": 11.315347713456504,
+   "speedup": 1.0
+  }
+ ],
+ "savings": [
+  {
+   "cut": 1,
+   "speedup": 53.93480317993741,
+   "by_round": [
+    117.83031157312512,
+    18.716910883310273,
+    61.38076189850559
+   ]
+  },
+  {
+   "cut": 2,
+   "speedup": 24.205153007066393,
+   "by_round": [
+    39.34327751654652,
+    11.318749791681501,
+    28.69550787794621
+   ]
+  },
+  {
+   "cut": 3,
+   "speedup": 4.592183635297804,
+   "by_round": [
+    7.478226373015616,
+    2.562256161909485,
+    5.840615083401042
+   ]
+  },
+  {
+   "cut": 4,
+   "speedup": 2.1729646067901336,
+   "by_round": [
+    3.583556058601423,
+    1.4775205779520166,
+    2.1980970156255144
+   ]
+  },
+  {
+   "cut": 5,
+   "speedup": 1.305651837974731,
+   "by_round": [
+    2.062025327766759,
+    1.1168898767579913,
+    1.0745938535563162
+   ]
+  }
+ ],
+ "defences": {
+  "rows": [
+   {
+    "cut": 1,
+    "defence": "none",
+    "accuracy": 0.8263,
+    "accuracy_untuned": 0.8205,
+    "worst_ssim": {
+     "mean": 0.9999656307697297,
+     "low": 0.999957703962922,
+     "high": 0.99997170804739,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 1,
+    "defence": "noise_0.5",
+    "accuracy": 0.8221,
+    "accuracy_untuned": 0.8126,
+    "worst_ssim": {
+     "mean": 0.9632845879793167,
+     "low": 0.9617986801326275,
+     "high": 0.9647981904685498,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 1,
+    "defence": "noise_1",
+    "accuracy": 0.8104,
+    "accuracy_untuned": 0.785,
+    "worst_ssim": {
+     "mean": 0.9368027822971344,
+     "low": 0.9343113501220942,
+     "high": 0.9392789326101542,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 1,
+    "defence": "noise_2",
+    "accuracy": 0.7726,
+    "accuracy_untuned": 0.5381,
+    "worst_ssim": {
+     "mean": 0.8835745064020157,
+     "low": 0.8791020568966865,
+     "high": 0.8879956527322531,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 1,
+    "defence": "keep_0.5",
+    "accuracy": 0.7947,
+    "accuracy_untuned": 0.4284,
+    "worst_ssim": {
+     "mean": 0.999562085390091,
+     "low": 0.9995328962177038,
+     "high": 0.9995921103686094,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 1,
+    "defence": "keep_0.25",
+    "accuracy": 0.763,
+    "accuracy_untuned": 0.2398,
+    "worst_ssim": {
+     "mean": 0.9863524847030639,
+     "low": 0.9854643667548896,
+     "high": 0.9871900385648011,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 1,
+    "defence": "keep_0.125",
+    "accuracy": 0.7244,
+    "accuracy_untuned": 0.1289,
+    "worst_ssim": {
+     "mean": 0.9531163280010223,
+     "low": 0.9505446461886168,
+     "high": 0.9556271649479866,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 2,
+    "defence": "none",
+    "accuracy": 0.8258,
+    "accuracy_untuned": 0.8205,
+    "worst_ssim": {
+     "mean": 0.9980357170104981,
+     "low": 0.9970956977039576,
+     "high": 0.9985693308383227,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 2,
+    "defence": "noise_0.5",
+    "accuracy": 0.8159,
+    "accuracy_untuned": 0.8105,
+    "worst_ssim": {
+     "mean": 0.9393152168989182,
+     "low": 0.9368399659335613,
+     "high": 0.9417285173892975,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 2,
+    "defence": "noise_1",
+    "accuracy": 0.7979,
+    "accuracy_untuned": 0.7579,
+    "worst_ssim": {
+     "mean": 0.905876476764679,
+     "low": 0.9027114100009203,
+     "high": 0.909051228567958,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 2,
+    "defence": "noise_2",
+    "accuracy": 0.7347,
+    "accuracy_untuned": 0.3762,
+    "worst_ssim": {
+     "mean": 0.834592313528061,
+     "low": 0.8296793728917837,
+     "high": 0.839733845809102,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 2,
+    "defence": "keep_0.5",
+    "accuracy": 0.7911,
+    "accuracy_untuned": 0.5238,
+    "worst_ssim": {
+     "mean": 0.9935279313325882,
+     "low": 0.9907298365443945,
+     "high": 0.995400872528553,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 2,
+    "defence": "keep_0.25",
+    "accuracy": 0.7476,
+    "accuracy_untuned": 0.2394,
+    "worst_ssim": {
+     "mean": 0.9694027668833732,
+     "low": 0.9657352770641446,
+     "high": 0.9727688864260913,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 2,
+    "defence": "keep_0.125",
+    "accuracy": 0.6633,
+    "accuracy_untuned": 0.1109,
+    "worst_ssim": {
+     "mean": 0.8983742645978927,
+     "low": 0.8934672895818948,
+     "high": 0.9029672164708376,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 3,
+    "defence": "none",
+    "accuracy": 0.8248,
+    "accuracy_untuned": 0.8205,
+    "worst_ssim": {
+     "mean": 0.941369927406311,
+     "low": 0.9370945588558913,
+     "high": 0.9454234114557505,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 3,
+    "defence": "noise_0.5",
+    "accuracy": 0.8137,
+    "accuracy_untuned": 0.8093,
+    "worst_ssim": {
+     "mean": 0.852428297817707,
+     "low": 0.8474490232005715,
+     "high": 0.8574966461449862,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 3,
+    "defence": "noise_1",
+    "accuracy": 0.7875,
+    "accuracy_untuned": 0.7726,
+    "worst_ssim": {
+     "mean": 0.8157295582294464,
+     "low": 0.8099433365255595,
+     "high": 0.8215754333525896,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 3,
+    "defence": "noise_2",
+    "accuracy": 0.7146,
+    "accuracy_untuned": 0.5711,
+    "worst_ssim": {
+     "mean": 0.7409894767403603,
+     "low": 0.733903839623928,
+     "high": 0.7482661854207515,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 3,
+    "defence": "keep_0.5",
+    "accuracy": 0.7919,
+    "accuracy_untuned": 0.6507,
+    "worst_ssim": {
+     "mean": 0.8941194494962692,
+     "low": 0.8885356212168932,
+     "high": 0.8997196392506361,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 3,
+    "defence": "keep_0.25",
+    "accuracy": 0.7448,
+    "accuracy_untuned": 0.34,
+    "worst_ssim": {
+     "mean": 0.830464690387249,
+     "low": 0.8237563762843609,
+     "high": 0.8371097274214029,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 3,
+    "defence": "keep_0.125",
+    "accuracy": 0.6989,
+    "accuracy_untuned": 0.1984,
+    "worst_ssim": {
+     "mean": 0.7857849649786949,
+     "low": 0.777264676067233,
+     "high": 0.7944207955867052,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 4,
+    "defence": "none",
+    "accuracy": 0.8081,
+    "accuracy_untuned": 0.8205,
+    "worst_ssim": {
+     "mean": 0.8039442367553711,
+     "low": 0.796281160365045,
+     "high": 0.8119504494190216,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 4,
+    "defence": "noise_0.5",
+    "accuracy": 0.8018,
+    "accuracy_untuned": 0.8168,
+    "worst_ssim": {
+     "mean": 0.7226572952568531,
+     "low": 0.7145205346003175,
+     "high": 0.7310699067816139,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 4,
+    "defence": "noise_1",
+    "accuracy": 0.7877,
+    "accuracy_untuned": 0.7984,
+    "worst_ssim": {
+     "mean": 0.6830553820431232,
+     "low": 0.6745182499431074,
+     "high": 0.6919965137436986,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 4,
+    "defence": "noise_2",
+    "accuracy": 0.7484,
+    "accuracy_untuned": 0.7249,
+    "worst_ssim": {
+     "mean": 0.6115524047911167,
+     "low": 0.6017569009765983,
+     "high": 0.6219266612358391,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 4,
+    "defence": "keep_0.5",
+    "accuracy": 0.7604,
+    "accuracy_untuned": 0.6704,
+    "worst_ssim": {
+     "mean": 0.7554374730288982,
+     "low": 0.7474198168285191,
+     "high": 0.7641457973897458,
+     "count": 500
+    },
+    "attack": "combined",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 4,
+    "defence": "keep_0.25",
+    "accuracy": 0.7115,
+    "accuracy_untuned": 0.5459,
+    "worst_ssim": {
+     "mean": 0.6678728681504726,
+     "low": 0.6573240224644542,
+     "high": 0.6784330526985228,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 4,
+    "defence": "keep_0.125",
+    "accuracy": 0.6417,
+    "accuracy_untuned": 0.2986,
+    "worst_ssim": {
+     "mean": 0.590451263293624,
+     "low": 0.5790127257343382,
+     "high": 0.6021911450285464,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 5,
+    "defence": "none",
+    "accuracy": 0.825,
+    "accuracy_untuned": 0.8205,
+    "worst_ssim": {
+     "mean": 0.4518454637527466,
+     "low": 0.44047875947654247,
+     "high": 0.4637590489581227,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 5,
+    "defence": "noise_0.5",
+    "accuracy": 0.8178,
+    "accuracy_untuned": 0.8149,
+    "worst_ssim": {
+     "mean": 0.43259142093360425,
+     "low": 0.4215352162938565,
+     "high": 0.4439256518311798,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 5,
+    "defence": "noise_1",
+    "accuracy": 0.8056,
+    "accuracy_untuned": 0.8019,
+    "worst_ssim": {
+     "mean": 0.3968488393574953,
+     "low": 0.3859950875435025,
+     "high": 0.40818153413161634,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": true
+   },
+   {
+    "cut": 5,
+    "defence": "noise_2",
+    "accuracy": 0.7608,
+    "accuracy_untuned": 0.7437,
+    "worst_ssim": {
+     "mean": 0.3248941806405783,
+     "low": 0.31399204526618124,
+     "high": 0.33611424507573245,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 5,
+    "defence": "keep_0.5",
+    "accuracy": 0.7934,
+    "accuracy_untuned": 0.7446,
+    "worst_ssim": {
+     "mean": 0.4082269098199904,
+     "low": 0.3968320852573961,
+     "high": 0.4198588280321099,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 5,
+    "defence": "keep_0.25",
+    "accuracy": 0.7479,
+    "accuracy_untuned": 0.6565,
+    "worst_ssim": {
+     "mean": 0.3525901393406093,
+     "low": 0.3409553226954304,
+     "high": 0.36444146237187086,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   },
+   {
+    "cut": 5,
+    "defence": "keep_0.125",
+    "accuracy": 0.6505,
+    "accuracy_untuned": 0.4415,
+    "worst_ssim": {
+     "mean": 0.3058129075560719,
+     "low": 0.29397566709876993,
+     "high": 0.31714842032562013,
+     "count": 500
+    },
+    "attack": "decoder",
+    "keeps_accuracy": false
+   }
+  ],
+  "earliest": [
+   {
+    "limit": 0.9,
+    "undefended_cut": 4,
+    "defended_cut": 3,
+    "defence": "noise_0.5",
+    "accuracy": 0.8137
+   },
+   {
+    "limit": 0.8,
+    "undefended_cut": 5,
+    "defended_cut": 4,
+    "defence": "noise_0.5",
+    "accuracy": 0.8018
+   },
+   {
+    "limit": 0.7,
+    "undefended_cut": 5,
+    "defended_cut": 5,
+    "defence": "noise_0.5",
+    "accuracy": 0.8178
+   },
+   {
+    "limit": 0.6,
+    "undefended_cut": 5,
+    "defended_cut": 5,
+    "defence": "noise_0.5",
+    "accuracy": 0.8178
+   },
+   {
+    "limit": 0.5,
+    "undefended_cut": 5,
+    "defended_cut": 5,
+    "defence": "noise_0.5",
+    "accuracy": 0.8178
+   },
+   {
+    "limit": 0.4,
+    "undefended_cut": null,
+    "defended_cut": null,
+    "defence": null,
+    "accuracy": null
+   },
+   {
+    "limit": 0.3,
+    "undefended_cut": null,
+    "defended_cut": null,
+    "defence": null,
+    "accuracy": null
+   }
+  ],
+  "accuracy_margin": 0.02
+ },
+ "defence_checks": [
+  {
+   "cut": 3,
+   "defence": "noise_0.5",
+   "small_budget": {
+    "mean": 0.852428297817707,
+    "low": 0.8474490232005715,
+    "high": 0.8574966461449862,
+    "count": 500
+   },
+   "full_budget": {
+    "mean": 0.9028682527542115,
+    "low": 0.8992582475095987,
+    "high": 0.9064609942048788,
+    "count": 500
+   },
+   "attack": "decoder",
+   "undefended": {
+    "mean": 0.9844423059225083,
+    "low": 0.9822666499316692,
+    "high": 0.9864151697725058,
+    "count": 500,
+    "attack": "combined",
+    "source_cut": 3
+   },
+   "limit_met": null,
+   "limit_met_undefended": null
+  },
+  {
+   "cut": 4,
+   "defence": "noise_0.5",
+   "small_budget": {
+    "mean": 0.7226572952568531,
+    "low": 0.7145205346003175,
+    "high": 0.7310699067816139,
+    "count": 500
+   },
+   "full_budget": {
+    "mean": 0.775803160071373,
+    "low": 0.7686348050937057,
+    "high": 0.7832882735431194,
+    "count": 500
+   },
+   "attack": "decoder",
+   "undefended": {
+    "mean": 0.8952476737946272,
+    "low": 0.888241175564006,
+    "high": 0.9021651251584292,
+    "count": 500,
+    "attack": "combined",
+    "source_cut": 4
+   },
+   "limit_met": 0.8,
+   "limit_met_undefended": null
+  }
+ ]
+}

@@ -94,7 +94,8 @@ it again and it continues.
 
 Each JSON file in `results/` has `config`, `environment` (versions, CPU, memory, load, seed, commit) and
 `data`. Names are `leakage/cutK`, `cost/cutK_MODE_roundN`, `defence/cutK_NAME`, `model/NAME`,
-`microbench`, `reach` and `cost/plaintext`.
+`microbench`, `reach` and `cost/plaintext`. A defence name ending in `_full_budget` was repeated with the full
+attack budget.
 
 ---
 

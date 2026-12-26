@@ -10,7 +10,7 @@ from ciphercut.leakage import depth_violations, worst_case
 from ciphercut.report import author_footer, write_report
 from ciphercut.results import MissingResultError, ResultStore
 from ciphercut.study import FULL_CUT, StudyPlan
-from ciphercut.summary import build_summary, savings_by_round, summarise_cost
+from ciphercut.summary import build_summary, lowest_limit, savings_by_round, summarise_cost
 from ciphercut.tables import table
 from tests.fake_study import fill, leakage_report
 
@@ -66,6 +66,14 @@ def test_summary_joins_every_stage(tmp_path: Path) -> None:
     assert check["small_budget"]["mean"] == pytest.approx(0.45)
     assert check["full_budget"]["mean"] == pytest.approx(0.6)
     assert check["undefended"]["mean"] == pytest.approx(0.57)
+
+
+def test_lowest_limit_uses_the_upper_end_of_the_interval() -> None:
+    assert lowest_limit({"mean": 0.775, "low": 0.76, "high": 0.78}) == 0.8
+    # The mean is below 0.9 but the interval is not.
+    assert lowest_limit({"mean": 0.895, "low": 0.888, "high": 0.902}) is None
+    assert lowest_limit({"mean": 0.89, "low": 0.88, "high": 0.9}) == 0.9
+    assert lowest_limit({"mean": 0.1, "low": 0.1, "high": 0.1}) == 0.3
 
 
 def test_a_missing_full_budget_check_is_reported(tmp_path: Path) -> None:

@@ -92,7 +92,8 @@ def render(summary: dict[str, Any], environment: dict[str, Any], gallery: bool) 
             "The attacker here is weaker than in RQ1: fewer training images, epochs and steps.",
             tables.earliest_table(summary),
             "The two cases that decide this table were repeated with RQ1's full attack budget. "
-            "Worst SSIM:",
+            "Where the answers differ, the full budget is the one to use. Worst SSIM, and the "
+            "lowest of the limits above that it meets:",
             tables.check_table(summary),
             tables.defence_table(summary),
         ),
