@@ -1,14 +1,16 @@
 # ╔══════════════════════════════════════════════════════════════════════╗
 # ║  TANISH'S SETUP TOOLKIT · tanisheesh.in                              ║
-# ║  Tag-triggered Release notes + GHCR Docker + automatic Zenodo DOI.   ║
+# ║  Tag-triggered Release notes + GHCR Docker + optional Zenodo DOI.    ║
 # ║  Goes to: <repo>/.github/workflows/release.yml                       ║
 # ╚══════════════════════════════════════════════════════════════════════╝
 #
 # Push a semver tag like `git tag v1.0.0 && git push origin v1.0.0`:
 # - Creates a GitHub Release with auto-generated notes.
 # - If a root `Dockerfile` exists, builds & publishes `ghcr.io/<owner>/<repo>`.
-# - If `.zenodo.json` exists and `ZENODO_TOKEN` is set, archives the release to
-#   Zenodo, mints a permanent DOI, and appends the DOI to the release notes.
+#
+# A tag alone never creates a DOI, because a DOI is permanent. To archive an
+# existing release on Zenodo and add its DOI to the release notes, run
+# `gh workflow run release.yml -f tag=v1.0.0 -f zenodo=true`.
 
 name: Release
 
@@ -16,13 +18,17 @@ on:
   push:
     tags:
       - "v*"
-  # Finishes a release that stopped halfway, for example because Zenodo timed out.
+  # Finishes a release that stopped halfway, or archives it on Zenodo.
   workflow_dispatch:
     inputs:
       tag:
         description: "Existing tag, for example v1.0.0"
         required: true
         type: string
+      zenodo:
+        description: "Archive on Zenodo and mint a permanent DOI"
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -91,7 +97,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Archive release and mint Zenodo DOI
-        if: hashFiles('.zenodo.json') != ''
+        if: inputs.zenodo && hashFiles('.zenodo.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}

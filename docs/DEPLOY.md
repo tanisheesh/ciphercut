@@ -78,7 +78,7 @@ Open the project on Vercel, choose the last good deployment and select *Instant 
 |---|---|
 | Source and saved results | The git tag |
 | GitHub release notes | `.github/workflows/release.yml`, on a `v*` tag |
-| Zenodo archive and DOI | The same workflow, if the `ZENODO_TOKEN` secret is set and `.zenodo.json` exists |
+| Zenodo archive and DOI | Not part of a release. The same workflow, only when started by hand with `zenodo=true` |
 
 The package is not published to PyPI. OpenFHE has a wheel only for recent Linux, the CPU build of PyTorch comes from
 its own index, and `ciphercut choose` needs the saved results, which are in the repository and not in the package.
@@ -109,9 +109,18 @@ Pushing the tag publishes a release, so do it only when the four points above ho
 ## 4. After tagging
 
 - Check that the release workflow is green and the notes look right.
-- If the upload to Zenodo failed, run `gh workflow run release.yml -f tag=v0.1.0`. Do this only for
-  the newest tag, and first delete any unfinished draft in the Zenodo account.
-- If a DOI was created, add its badge and BibTeX entry to `README.md` and the DOI to `CITATION.cff`.
+- If the workflow stopped before it created the release, run `gh workflow run release.yml -f tag=v0.1.0`.
+
+### Optional: a DOI
+
+A DOI is permanent, so a tag does not create one. To archive the newest release on Zenodo later:
+
+```bash
+gh workflow run release.yml -f tag=v0.1.0 -f zenodo=true
+```
+
+If the upload fails, delete any unfinished draft in the Zenodo account before running it again. Then add the badge
+and BibTeX entry to `README.md` and the DOI to `CITATION.cff`.
 
 ---
 
