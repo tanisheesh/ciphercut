@@ -99,12 +99,9 @@ Measured on a laptop (Ryzen 5 5625U, 8 threads, WSL 2). Intervals and all tables
 ## Live stats
 
 <p align="center">
-  <a href="https://github.com/tanisheesh/ciphercut/blob/repo-traffic/history.json"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftanisheesh%2Fciphercut%2Frepo-traffic%2Fbadges%2Fviews.json&style=flat-square" alt="Views"></a>
-  <a href="https://github.com/tanisheesh/ciphercut/blob/repo-traffic/history.json"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftanisheesh%2Fciphercut%2Frepo-traffic%2Fbadges%2Fvisitors.json&style=flat-square" alt="Unique visitors (14 days)"></a>
+  <img src="https://komarev.com/ghpvc/?username=tanisheesh-ciphercut&style=flat-square&color=06b6d4&label=views" alt="Views">
   <a href="https://github.com/tanisheesh/ciphercut/graphs/commit-activity"><img src="https://img.shields.io/github/commit-activity/m/tanisheesh/ciphercut?style=flat-square&label=commits&color=2563EB" alt="Commits per month"></a>
 </p>
-
-<p align="center"><sub>Views counted from GitHub Traffic since tracking started, refreshed daily. Visitors = unique visitors in the last 14 days.</sub></p>
 
 ---
 

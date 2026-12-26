@@ -68,7 +68,7 @@ Open the project on Vercel, choose the last good deployment and select *Instant 
 
 - `seo-ping.yml` tells Bing and IndexNow about a change after Vercel has deployed it. It needs the repository variable
   `INDEXNOW_KEY` and the site as the homepage of the repository.
-- Renovate, CodeQL, Gitleaks, a weekly maintenance report and a daily traffic count run in `.github/workflows/`.
+- Renovate, CodeQL, Gitleaks and a weekly maintenance report run in `.github/workflows/`.
 
 ---
 
