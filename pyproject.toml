@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Encrypt only the first layers of a neural network and measure, for each cut, how much input leaks and how much time encryption costs."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 authors = [{ name = "Tanish Poddar", email = "hi@tanisheesh.in" }]
 dependencies = [
     "matplotlib>=3.10",
@@ -18,7 +20,8 @@ dependencies = [
 ciphercut = "ciphercut.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/tanisheesh/ciphercut"
+Homepage = "https://ciphercut.tanisheesh.in"
+Repository = "https://github.com/tanisheesh/ciphercut"
 
 [dependency-groups]
 dev = ["mypy>=1.14", "pytest>=8.3", "ruff>=0.9", "scikit-image>=0.25", "types-psutil>=6.1"]

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/ui/legal-page";
 import { TextLink } from "@/components/ui/text-link";
-import { CONTACT_EMAIL, REPO_URL } from "@/lib/site";
+import { CONTACT_EMAIL, docUrl, REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -24,8 +24,10 @@ const SECTIONS = [
     body: (
       <>
         The source code is at <TextLink href={REPO_URL}>github.com/tanisheesh/ciphercut</TextLink>{" "}
-        under the GNU General Public License, version 3 (GPL-3.0). The photos in the demo come from
-        the CIFAR-10 dataset by Alex Krizhevsky, Vinod Nair and Geoffrey Hinton.
+        under the{" "}
+        <TextLink href={docUrl("LICENSE")}>GNU General Public License, version 3</TextLink>{" "}
+        (GPL-3.0). The photos in the demo come from the CIFAR-10 dataset by Alex Krizhevsky, Vinod
+        Nair and Geoffrey Hinton.
       </>
     ),
   },
