@@ -23,7 +23,7 @@ dist/
 htmlcov/
 
 # Data and checkpoints live in the WSL home folder, never here
-data/
+/data/
 *.pt
 *.npz
 brag-output/
