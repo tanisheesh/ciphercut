@@ -16,7 +16,7 @@ These numbers are lower bounds on leakage, for one network and one training seed
 
 ---
 
-## 1. Problem
+## 1. Introduction
 
 A client wants a server to classify a private image. The server wants to keep its model. Running the whole
 network under fully homomorphic encryption (FHE) hides the image, but it is slow. A cheaper design encrypts
@@ -39,9 +39,19 @@ split inference, and it is the better choice whenever it is allowed. The encrypt
 the server refuses to share those layers. Even then, the client sees `a_k` for images it chooses and may try
 to copy the prefix. We do not measure that.
 
-**What we claim.** This is a measurement study in a known setting. The idea of an encrypted prefix with a
-clear suffix, and the rule for choosing the boundary, are not ours (Section 2). Choosing the cut from the
-measurements is a table lookup.
+**Contributions.** This is a measurement study in a known setting. The idea of an encrypted prefix with a clear
+suffix, and the rule for choosing the boundary, come from earlier work, above all C2PI [1] (Section 2). We add:
+
+- the leakage of every cut of one network under trained, optimisation-based and combined attacks. Cuts 1 to 3
+  give the image away almost exactly, and cut 5 still scores four times the baseline (Section 4.1);
+- the time, memory and ciphertext size of the same cuts under CKKS at 128-bit security, including the price of
+  noise flooding (Section 4.2);
+- the cheapest cut for each leakage limit. Only cut 5 and full encryption are ever chosen, and cut 5 was
+  between 1.07 and 2.06 times faster (Section 4.3);
+- a test of two defences. Noise moves the cut one block earlier at two limits, and one apparent gain vanished
+  against a stronger attacker (Section 4.4);
+- the code, all saved measurements, and a record of an attack that failed silently and was repaired
+  (Sections 3.4 and 6).
 
 ---
 
@@ -84,11 +94,14 @@ from `a_k`.
 
 ### 3.2 Network
 
-CIFAR-10, split into 45,000 training, 5,000 validation and 10,000 test images. Five blocks of 3x3
+CIFAR-10 [13], split into 45,000 training, 5,000 validation and 10,000 test images. Five blocks of 3x3
 convolution, batch normalisation and the activation `a(x + b)^2 + c` with learned `a > 0`, then one dense
 layer. The channels are 32, 32, 64, 64, 64 and the strides 2, 1, 2, 1, 2. Cuts 1 to 5 fall after each block.
 There are no skip connections, so the first revealed activation determines all later ones. A twin with ReLU
 and the same recipe shows the accuracy cost of the polynomial.
+
+Both networks train for 30 epochs with AdamW, batches of 128, weight decay 0.005, a one-cycle learning rate with
+a peak of 0.006, gradient clipping at 1, and random flips and shifts of up to four pixels.
 
 ### 3.3 Encrypted prefix
 
@@ -110,14 +123,31 @@ server and runs without flooding. To separate the two effects, we also time each
 3. **Combined.** The same optimisation, started from the decoder's output.
 4. **Attribute probes.** Classifiers that predict the class, and the brightness quartile of the image border.
 
+The budget is the same at every cut.
+
+**Table 1.** Attack settings. RQ4 uses the smaller budget unless stated otherwise.
+
+| Setting | RQ1 | RQ4 |
+|---|---|---|
+| Decoder training images | 45,000 | 20,000 |
+| Decoder epochs | 8 | 3 |
+| Decoder loss | 5 MSE + 1 - SSIM | same |
+| Decoder optimiser | AdamW, batch 128, one-cycle, peak rate 0.002 | same |
+| Inversion steps | 1,500 | 500 |
+| Inversion optimiser | Adam, rate 0.02 with cosine decay | same |
+| Inversion total-variation weight | 0.001 | same |
+| Probe epochs | 6 | not used |
+
 Decoders and probes scale each channel by its median and quartiles and clip at 10 deviations. Our first version
 used batch normalisation, which a few extreme activations distorted: at cut 5 its decoder scored below the
 average image. We repaired the attack and repeated every leakage and defence run. The protocol file records
 the first results and the change.
 
-Reconstruction is scored on 500 test images with SSIM and PSNR, next to the average training image as a
-baseline. The worst case at cut `k` is the best attack at `k` or any later cut, because the server can compute
-later activations itself. Intervals are 95% bootstrap intervals over images.
+Reconstruction is scored on 500 test images with SSIM [14] and PSNR, next to the average training image as a
+baseline. SSIM is 1 for an exact copy. It stands in for what a person could recognise, which we did not measure. We
+use it because C2PI sets its limits in SSIM, and we show example images next to the scores. The worst case at cut `k` is the best attack at `k` or any later cut, because the server can compute
+later activations itself. Intervals are 95% percentile bootstrap
+intervals over images, with 2,000 resamples.
 
 ### 3.5 Cost
 
@@ -126,6 +156,11 @@ the error against plaintext. Runs are interleaved over three rounds. A run count
 at most 1% of the root mean square of the plaintext activation. Network time is modelled for 100 Mbit/s and a
 40 ms round trip. The three baselines are full encryption, plaintext split inference, and fully plaintext
 inference.
+
+All runs use one laptop with an AMD Ryzen 5 5625U (8 threads), no GPU, and 7.9 GB of memory visible to Ubuntu
+24.04 under WSL 2, with Python 3.12.3, PyTorch 2.16.0 and OpenFHE 1.6.2. Training took 0.9 hours, the RQ1 attacks
+3.9 and the RQ4 runs 8.2. This leaves out the cost runs, interrupted work, and a first round of attacks that we
+discarded after the repair in Section 3.4.
 
 Metrics, limits and exclusions were fixed before the main run, in [`docs/PROTOCOL.md`](../PROTOCOL.md). Changes
 are dated there.
@@ -137,9 +172,12 @@ are dated there.
 All tables and further figures are in [`docs/RESULTS.md`](../RESULTS.md). The polynomial network reaches 82.05%
 test accuracy and its ReLU twin 85.37%, so avoiding ReLU costs 3.3 points here.
 
-![Measured leakage against encrypted time](../assets/figures/combined.png)
+![Best measured SSIM at each cut against encrypted compute per image, on a logarithmic time axis. Lower and further left is better. The dashed line is the average training image.](../assets/figures/combined.png)
 
 ### 4.1 RQ1: leakage by cut
+
+**Table 2.** Mean SSIM of each attack on 500 test images, and the PSNR of the combined attack. The average training
+image scores 0.126.
 
 | Cut | Activation | Decoder | Optimisation | Combined [95% interval] | PSNR, combined |
 |---|---|---|---|---|---|
@@ -148,8 +186,6 @@ test accuracy and its ReLU twin 85.37%, so avoiding ReLU costs 3.3 points here.
 | 3 | 64x8x8 | 0.934 | 0.762 | 0.984 [0.982, 0.986] | 37.1 dB |
 | 4 | 64x8x8 | 0.808 | 0.582 | 0.895 [0.888, 0.902] | 27.6 dB |
 | 5 | 64x4x4 | 0.523 | 0.184 | 0.553 [0.541, 0.565] | 18.8 dB |
-
-Mean SSIM on 500 test images. The average training image scores 0.126.
 
 The combined attack is the strongest at every cut. The first three cuts give the image away almost exactly:
 three encrypted blocks lower the best SSIM by less than 0.02. The first two activations hold more numbers
@@ -166,9 +202,11 @@ anyway from its own output. The brightness quartile of the image border is not p
 decoder's output, the server gets it right for 99.5% of images at cut 1 and 79.6% at cut 5, against 25.6% for
 always guessing the most common quartile.
 
-![Reconstructions by the combined attack](../assets/figures/gallery.png)
+![Six test images and their reconstructions by the combined attack at each cut.](../assets/figures/gallery.png)
 
 ### 4.2 RQ2: cost by cut
+
+**Table 3.** Cost per image over 12 images. Online time is encryption, evaluation and decryption.
 
 | Cut | Depth | Ring | Online s, median [quartiles] | Rotation keys | Peak memory |
 |---|---|---|---|---|---|
@@ -179,8 +217,7 @@ always guessing the most common quartile.
 | 5 | 10 | 32,768 | 8.67 [8.31, 11.70] | 2,971 MiB | 4,047 MiB |
 | full | 11 | 32,768 | 11.32 [9.29, 16.48] | 2,078 MiB | 3,218 MiB |
 
-Time per image is for encryption, evaluation and decryption, over 12 images. The step from cut 2 to cut 3 is
-the largest in relative terms, because the ring doubles. After that, block 4
+The step from cut 2 to cut 3 is the largest in relative terms, because the ring doubles. After that, block 4
 adds 2.8 seconds and block 5 adds 3.5.
 
 Encrypted and plaintext activations agree within 0.4% of the activation's root mean square in every run,
@@ -196,6 +233,8 @@ Our predictions from single-operation timings were lower than the measured serve
 31%. Peak memory was about 400 to 790 MiB higher than predicted.
 
 ### 4.3 RQ3: the cheapest cut under a limit
+
+**Table 4.** Cheapest option whose measured SSIM stays under a limit.
 
 | SSIM limit | Cheapest option | Online s |
 |---|---|---|
@@ -214,7 +253,7 @@ less than the encrypted one. If the server can share the prefix, that is the bet
 
 ### 4.4 RQ4: noise and fewer channels
 
-![Leakage by cut for each defence](../assets/figures/defences.png)
+![Best measured SSIM at each cut for each defence, with the smaller attack budget.](../assets/figures/defences.png)
 
 These runs use a smaller attack budget, so the undefended values are lower than in 4.1.
 
@@ -228,6 +267,8 @@ SSIM falls by 0.02 to 0.09. With 1 deviation this holds only at cuts 1 and 5, an
 These numbers come from a weaker attacker, and with them noise appears to allow one cut earlier at two limits: cut 3
 instead of 4 at 0.9, and cut 4 instead of 5 at 0.8. Two cases carry that answer, so we repeated both with the full
 attack budget of 4.1.
+
+**Table 5.** The two deciding noise cases, repeated with the full attack budget. Mean SSIM with 95% intervals.
 
 | Cut | Noise | Smaller budget | Full budget | No defence, full budget |
 |---|---|---|---|---|
@@ -298,6 +339,14 @@ next to every reconstruction score.
 
 ---
 
+## Broader impact
+
+The attacks rebuild private inputs, so they could be misused. They belong to known families and were run only on a
+public dataset and our own network. We publish them because a design that returns activations in the clear can look
+private when it is not. A low score must not be read as protection.
+
+---
+
 ## Use of AI
 
 The code, the experiments and the text of this paper were produced largely by an AI coding assistant (Claude
@@ -308,7 +357,16 @@ Code), working under the author's direction. The author is responsible for the c
 ## Code and data
 
 The code, every saved measurement and the scripts that rebuild the tables and figures are at
-[github.com/tanisheesh/ciphercut](https://github.com/tanisheesh/ciphercut) under GPL-3.0.
+[github.com/tanisheesh/ciphercut](https://github.com/tanisheesh/ciphercut) under GPL-3.0. CIFAR-10 is
+downloaded from its authors' site and is not redistributed. On 64-bit Linux with glibc 2.39, these commands repeat the
+study:
+
+```bash
+uv sync && uv run ciphercut train
+uv run ciphercut experiment && uv run ciphercut report
+```
+
+`ciphercut report` alone rebuilds every table and figure from the saved measurements.
 
 ---
 
@@ -340,6 +398,11 @@ The code, every saved measurement and the scripts that rebuild the tables and fi
     [ePrint 2020/1533](https://eprint.iacr.org/2020/1533), 2020. *Abstract only.*
 12. B. Li, D. Micciancio, M. Schultz and J. Sorrell. Securing Approximate Homomorphic Encryption Using Differential
     Privacy. [ePrint 2022/816](https://eprint.iacr.org/2022/816), 2022. *Abstract only.*
+13. A. Krizhevsky. Learning Multiple Layers of Features from Tiny Images. Technical report, 2009.
+    [cs.toronto.edu/~kriz/cifar.html](https://www.cs.toronto.edu/~kriz/cifar.html). *Not read; cited for the dataset.*
+14. Z. Wang, A. C. Bovik, H. R. Sheikh and E. P. Simoncelli. Image Quality Assessment: From Error Visibility to
+    Structural Similarity. IEEE Trans. Image Processing 13(4), 2004.
+    [doi:10.1109/TIP.2003.819861](https://doi.org/10.1109/TIP.2003.819861). *Not read; cited for the metric.*
 
 ---
 
