@@ -3,7 +3,7 @@ name = "ciphercut"
 version = "0.1.0"
 description = "Encrypt only the first layers of a neural network and measure, for each cut, how much input leaks and how much time encryption costs."
 readme = "README.md"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.15,<3.16"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "Tanish Poddar", email = "hi@tanisheesh.in" }]
