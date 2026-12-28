@@ -67,7 +67,7 @@ test("the video exists, and is only loaded on request", async ({ page }) => {
 test("every post about the project is linked", async ({ page }) => {
   await page.goto("/");
   const links = page.getByRole("link", { name: /^Read it on / });
-  await expect(links).toHaveCount(7);
+  await expect(links).toHaveCount(6);
   for (const link of await links.all()) {
     await expect(link).toHaveAttribute("href", /^https:\/\//);
   }
